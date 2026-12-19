@@ -1,0 +1,16 @@
+name: Bulut Telegram Testi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telegram
+        env:
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          URL: ${{ secrets.URL }}
+        run: python3 telegram_test.py
