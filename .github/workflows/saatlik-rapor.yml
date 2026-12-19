@@ -25,60 +25,60 @@ jobs:
       - name: Risk raporu
         run: python saatlik_bildirim.py
 
+      - name: Otomatik renkli harita
+        run: python otomatik_harita.py
+
       - name: Telegram bildirimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           URL: ${{ secrets.URL }}
+        shell: python
         run: |
-          python - <<'PY'
           import os
           import requests
           from pathlib import Path
 
-          mesaj = Path('saatlik_rapor.txt').read_text(encoding='utf-8')
+          mesaj = Path("saatlik_rapor.txt").read_text(encoding="utf-8")
 
           for i in range(0, len(mesaj), 3500):
               r = requests.post(
-                  os.environ['URL'],
+                  os.environ["URL"],
                   data={
-                      'chat_id': os.environ['CHAT_ID'],
-                      'text': mesaj[i:i+3500]
+                      "chat_id": os.environ["CHAT_ID"],
+                      "text": mesaj[i:i+3500]
                   },
                   timeout=30
               )
-              if not r.ok or not r.json().get('ok'):
-                  raise RuntimeError('Telegram gonderim hatasi')
-          PY
+              r.raise_for_status()
+              if not r.json().get("ok"):
+                  raise RuntimeError("Telegram rapor hatasi")
 
-      - name: Otomatik renkli harita
-        run: python otomatik_harita.py
+          print("Rapor gonderildi.")
 
       - name: Telegram harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           URL: ${{ secrets.URL }}
+        shell: python
         run: |
-          python - <<'PY'
           import os
           import requests
 
-          url = os.environ['URL'].rstrip('/').rsplit('/', 1)[0] + '/sendPhoto'
+          url = os.environ["URL"].rstrip("/").rsplit("/", 1)[0] + "/sendPhoto"
 
-          with open('tekkekoy_risk_haritasi.png', 'rb') as foto:
+          with open("tekkekoy_risk_haritasi.png", "rb") as foto:
               r = requests.post(
                   url,
                   data={
-                      'chat_id': os.environ['CHAT_ID'],
-                      'caption': 'Tekkekoy Guncel Biyolojik Risk Haritasi'
+                      "chat_id": os.environ["CHAT_ID"],
+                      "caption": "Tekkekoy Guncel Biyolojik Risk Haritasi"
                   },
-                  files={'photo': foto},
+                  files={"photo": foto},
                   timeout=60
               )
 
-          if not r.ok or not r.json().get('ok'):
-              raise RuntimeError('Harita gonderim hatasi')
+          r.raise_for_status()
+          if not r.json().get("ok"):
+              raise RuntimeError("Telegram harita hatasi")
 
-          print('Renkli harita gonderildi.')
-          PY
-          print('Rapor gonderildi.')
-          PY
+          print("Renkli harita gonderildi.")
