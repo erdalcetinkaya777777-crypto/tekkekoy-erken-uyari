@@ -1,0 +1,1605 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.45,
+          41.2
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M001",
+        "Yerlesim": "Antyeri",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.44,
+        "Sicaklik_Min_C": 4.0,
+        "Sicaklik_Maks_C": 13.4,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.66,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Antyeri | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.47,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M002",
+        "Yerlesim": "Aşağıçinik",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.89,
+        "Sicaklik_Min_C": 4.4,
+        "Sicaklik_Maks_C": 13.8,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.11,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Aşağıçinik | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M003",
+        "Yerlesim": "Bakacak",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.63,
+        "Sicaklik_Min_C": 3.8,
+        "Sicaklik_Maks_C": 11.0,
+        "Nem_Ort_yuzde": 39.62,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 18.87,
+        "Ruzgar_Maks_kmh": 21.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.98,
+        "Nem_7_Gun": 76.77,
+        "Yagis_7_Gun": 37.7,
+        "Ruzgar_7_Gun": 9.67,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Bakacak | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.57,
+          41.14
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M004",
+        "Yerlesim": "Balcalı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 10.4,
+        "Sicaklik_Min_C": 4.3,
+        "Sicaklik_Maks_C": 14.7,
+        "Nem_Ort_yuzde": 36.42,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 14.5,
+        "Ruzgar_Maks_kmh": 20.2,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.61,
+        "Nem_7_Gun": 75.36,
+        "Yagis_7_Gun": 30.8,
+        "Ruzgar_7_Gun": 6.98,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Balcalı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4,
+          41.17
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M005",
+        "Yerlesim": "Başköy",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 5.51,
+        "Sicaklik_Min_C": 2.2,
+        "Sicaklik_Maks_C": 9.0,
+        "Nem_Ort_yuzde": 44.88,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 17.45,
+        "Ruzgar_Maks_kmh": 20.7,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.58,
+        "Nem_7_Gun": 80.34,
+        "Yagis_7_Gun": 34.3,
+        "Ruzgar_7_Gun": 9.05,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Başköy | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48,
+          41.15
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M006",
+        "Yerlesim": "Büyüklü",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.04,
+        "Sicaklik_Min_C": 3.6,
+        "Sicaklik_Maks_C": 13.0,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.26,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Büyüklü | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.38,
+          41.15
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M007",
+        "Yerlesim": "Çamalan",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.53,
+        "Sicaklik_Min_C": 3.7,
+        "Sicaklik_Maks_C": 10.9,
+        "Nem_Ort_yuzde": 39.62,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 18.87,
+        "Ruzgar_Maks_kmh": 21.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.88,
+        "Nem_7_Gun": 76.77,
+        "Yagis_7_Gun": 37.7,
+        "Ruzgar_7_Gun": 9.67,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Çamalan | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39,
+          41.09
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M008",
+        "Yerlesim": "Çayırçökek",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 4.85,
+        "Sicaklik_Min_C": 1.5,
+        "Sicaklik_Maks_C": 8.7,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.4,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Çayırçökek | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39,
+          41.16
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M009",
+        "Yerlesim": "Çimenli",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.08,
+        "Sicaklik_Min_C": 3.3,
+        "Sicaklik_Maks_C": 10.4,
+        "Nem_Ort_yuzde": 39.62,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 18.87,
+        "Ruzgar_Maks_kmh": 21.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.42,
+        "Nem_7_Gun": 76.77,
+        "Yagis_7_Gun": 37.7,
+        "Ruzgar_7_Gun": 9.67,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Çimenli | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M010",
+        "Yerlesim": "Çınaralan",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.09,
+        "Sicaklik_Min_C": 3.6,
+        "Sicaklik_Maks_C": 13.0,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.31,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Çınaralan | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43,
+          41.2
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M011",
+        "Yerlesim": "Çırakman",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.04,
+        "Sicaklik_Min_C": 3.6,
+        "Sicaklik_Maks_C": 13.0,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.26,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Çırakman | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.49,
+          41.17
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M012",
+        "Yerlesim": "Gökçe",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 10.39,
+        "Sicaklik_Min_C": 4.9,
+        "Sicaklik_Maks_C": 14.3,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.61,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Gökçe | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42,
+          41.07
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M013",
+        "Yerlesim": "Gökçedere",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 4.69,
+        "Sicaklik_Min_C": 1.3,
+        "Sicaklik_Maks_C": 8.5,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.25,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Gökçedere | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.52,
+          41.21
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M014",
+        "Yerlesim": "Gölceğiz",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.53,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 15.3,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.35,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Gölceğiz | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.57,
+          41.15
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M015",
+        "Yerlesim": "Güzelyurt",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 10.55,
+        "Sicaklik_Min_C": 4.5,
+        "Sicaklik_Maks_C": 14.8,
+        "Nem_Ort_yuzde": 36.42,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 14.5,
+        "Ruzgar_Maks_kmh": 20.2,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.76,
+        "Nem_7_Gun": 75.36,
+        "Yagis_7_Gun": 30.8,
+        "Ruzgar_7_Gun": 6.98,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Güzelyurt | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54,
+          41.21
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M016",
+        "Yerlesim": "Hamzalı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.53,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 15.3,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.35,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Hamzalı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.52,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M017",
+        "Yerlesim": "Kahyalı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.48,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 15.2,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.3,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Kahyalı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42,
+          41.16
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M018",
+        "Yerlesim": "Karaperçin",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.38,
+        "Sicaklik_Min_C": 3.6,
+        "Sicaklik_Maks_C": 10.7,
+        "Nem_Ort_yuzde": 39.62,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 18.87,
+        "Ruzgar_Maks_kmh": 21.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.72,
+        "Nem_7_Gun": 76.77,
+        "Yagis_7_Gun": 37.7,
+        "Ruzgar_7_Gun": 9.67,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Karaperçin | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42,
+          41.14
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M019",
+        "Yerlesim": "Kargılı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.78,
+        "Sicaklik_Min_C": 4.0,
+        "Sicaklik_Maks_C": 11.1,
+        "Nem_Ort_yuzde": 39.62,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 18.87,
+        "Ruzgar_Maks_kmh": 21.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.12,
+        "Nem_7_Gun": 76.77,
+        "Yagis_7_Gun": 37.7,
+        "Ruzgar_7_Gun": 9.67,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Kargılı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M020",
+        "Yerlesim": "Karışlar",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.17,
+        "Sicaklik_Min_C": 3.5,
+        "Sicaklik_Maks_C": 10.6,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.86,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Karışlar | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.52,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M021",
+        "Yerlesim": "Kibarlar",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.92,
+        "Sicaklik_Min_C": 5.2,
+        "Sicaklik_Maks_C": 13.4,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.98,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Kibarlar | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M022",
+        "Yerlesim": "Köprübaşı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.43,
+        "Sicaklik_Min_C": 1.3,
+        "Sicaklik_Maks_C": 15.2,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.25,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Köprübaşı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.55,
+          41.21
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M023",
+        "Yerlesim": "Küllü",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.6,
+        "Sicaklik_Min_C": 0.3,
+        "Sicaklik_Maks_C": 15.1,
+        "Nem_Ort_yuzde": 52.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.85,
+        "Ruzgar_Maks_kmh": 14.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.89,
+        "Nem_7_Gun": 81.2,
+        "Yagis_7_Gun": 29.0,
+        "Ruzgar_7_Gun": 7.14,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Küllü | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.41,
+          41.22
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M024",
+        "Yerlesim": "Kutlukent",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.49,
+        "Sicaklik_Min_C": 4.0,
+        "Sicaklik_Maks_C": 13.4,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.71,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Kutlukent | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51,
+          41.21
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M025",
+        "Yerlesim": "Ovabaşı",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.58,
+        "Sicaklik_Min_C": 1.5,
+        "Sicaklik_Maks_C": 15.3,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.41,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Ovabaşı | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M026",
+        "Yerlesim": "Sarıyurt",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.17,
+        "Sicaklik_Min_C": 3.5,
+        "Sicaklik_Maks_C": 10.6,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.86,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Sarıyurt | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48,
+          41.09
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M027",
+        "Yerlesim": "Seymenler",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.88,
+        "Sicaklik_Min_C": 4.2,
+        "Sicaklik_Maks_C": 11.3,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.56,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Seymenler | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.57,
+          41.18
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M028",
+        "Yerlesim": "Sıtmasuyu",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.78,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 15.0,
+        "Nem_Ort_yuzde": 44.54,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 9.08,
+        "Ruzgar_Maks_kmh": 16.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.13,
+        "Nem_7_Gun": 79.22,
+        "Yagis_7_Gun": 29.6,
+        "Ruzgar_7_Gun": 6.44,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Sıtmasuyu | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46,
+          41.21
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M029",
+        "Yerlesim": "Tekkeköy",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.48,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 15.2,
+        "Nem_Ort_yuzde": 45.21,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 7.75,
+        "Ruzgar_Maks_kmh": 11.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.3,
+        "Nem_7_Gun": 77.61,
+        "Yagis_7_Gun": 25.7,
+        "Ruzgar_7_Gun": 8.03,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Tekkeköy | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.55,
+          41.1
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M030",
+        "Yerlesim": "Yağbasan",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.87,
+        "Sicaklik_Min_C": 5.5,
+        "Sicaklik_Maks_C": 13.3,
+        "Nem_Ort_yuzde": 34.67,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 19.55,
+        "Ruzgar_Maks_kmh": 23.7,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.98,
+        "Nem_7_Gun": 74.84,
+        "Yagis_7_Gun": 36.6,
+        "Ruzgar_7_Gun": 8.32,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yağbasan | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.45,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M031",
+        "Yerlesim": "Yaylageriş",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 6.38,
+        "Sicaklik_Min_C": 2.7,
+        "Sicaklik_Maks_C": 9.8,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.06,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yaylageriş | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4,
+          41.06
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M032",
+        "Yerlesim": "Yaylaköy",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 6.59,
+        "Sicaklik_Min_C": 3.2,
+        "Sicaklik_Maks_C": 10.4,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.15,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yaylaköy | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44,
+          41.1
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M033",
+        "Yerlesim": "Yazılar",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 6.48,
+        "Sicaklik_Min_C": 2.8,
+        "Sicaklik_Maks_C": 9.9,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.16,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yazılar | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43,
+          41.05
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M034",
+        "Yerlesim": "Yeşildere",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.43,
+        "Sicaklik_Min_C": 3.8,
+        "Sicaklik_Maks_C": 10.9,
+        "Nem_Ort_yuzde": 40.88,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.81,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.34,
+        "Nem_7_Gun": 79.08,
+        "Yagis_7_Gun": 32.8,
+        "Ruzgar_7_Gun": 8.05,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yeşildere | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M035",
+        "Yerlesim": "Yeşilyurt",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.27,
+        "Sicaklik_Min_C": 4.6,
+        "Sicaklik_Maks_C": 12.8,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.33,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yeşilyurt | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44,
+          41.19
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M036",
+        "Yerlesim": "Yukarıçinik",
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.59,
+        "Sicaklik_Min_C": 3.1,
+        "Sicaklik_Maks_C": 12.5,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.81,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "Yukarıçinik | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54,
+          41.16
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G058",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.9,
+        "Sicaklik_Min_C": 3.8,
+        "Sicaklik_Maks_C": 14.2,
+        "Nem_Ort_yuzde": 36.42,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 14.5,
+        "Ruzgar_Maks_kmh": 20.2,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.11,
+        "Nem_7_Gun": 75.36,
+        "Yagis_7_Gun": 30.8,
+        "Ruzgar_7_Gun": 6.98,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51,
+          41.08
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G027",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 6.57,
+        "Sicaklik_Min_C": 2.9,
+        "Sicaklik_Maks_C": 10.0,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.26,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.36,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G031",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 5.36,
+        "Sicaklik_Min_C": 2.0,
+        "Sicaklik_Maks_C": 8.9,
+        "Nem_Ort_yuzde": 44.88,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 17.45,
+        "Ruzgar_Maks_kmh": 20.7,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.43,
+        "Nem_7_Gun": 80.34,
+        "Yagis_7_Gun": 34.3,
+        "Ruzgar_7_Gun": 9.05,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G048",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.82,
+        "Sicaklik_Min_C": 5.1,
+        "Sicaklik_Maks_C": 13.3,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.88,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.41,
+          41.11
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G033",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 4.79,
+        "Sicaklik_Min_C": 1.4,
+        "Sicaklik_Maks_C": 8.6,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.35,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44,
+          41.08
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G024",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 4.49,
+        "Sicaklik_Min_C": 1.1,
+        "Sicaklik_Maks_C": 8.3,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.05,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G042",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 5.81,
+        "Sicaklik_Min_C": 2.5,
+        "Sicaklik_Maks_C": 9.3,
+        "Nem_Ort_yuzde": 44.88,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 17.45,
+        "Ruzgar_Maks_kmh": 20.7,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.88,
+        "Nem_7_Gun": 80.34,
+        "Yagis_7_Gun": 34.3,
+        "Ruzgar_7_Gun": 9.05,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G045",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.37,
+        "Sicaklik_Min_C": 3.7,
+        "Sicaklik_Maks_C": 11.9,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.44,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.41,
+          41.08
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G023",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 5.09,
+        "Sicaklik_Min_C": 1.7,
+        "Sicaklik_Maks_C": 8.9,
+        "Nem_Ort_yuzde": 46.46,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.96,
+        "Ruzgar_Maks_kmh": 15.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 2.65,
+        "Nem_7_Gun": 81.33,
+        "Yagis_7_Gun": 30.4,
+        "Ruzgar_7_Gun": 7.99,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.49,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G046",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 10.22,
+        "Sicaklik_Min_C": 5.5,
+        "Sicaklik_Maks_C": 13.7,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.28,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51,
+          41.16
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G057",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 10.15,
+        "Sicaklik_Min_C": 4.1,
+        "Sicaklik_Maks_C": 14.4,
+        "Nem_Ort_yuzde": 36.42,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 14.5,
+        "Ruzgar_Maks_kmh": 20.2,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 6.36,
+        "Nem_7_Gun": 75.36,
+        "Yagis_7_Gun": 30.8,
+        "Ruzgar_7_Gun": 6.98,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46,
+          41.08
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G025",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 7.07,
+        "Sicaklik_Min_C": 3.4,
+        "Sicaklik_Maks_C": 10.5,
+        "Nem_Ort_yuzde": 41.33,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.91,
+        "Ruzgar_Maks_kmh": 18.6,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 3.76,
+        "Nem_7_Gun": 79.82,
+        "Yagis_7_Gun": 36.8,
+        "Ruzgar_7_Gun": 9.0,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51,
+          41.13
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G047",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 9.87,
+        "Sicaklik_Min_C": 5.2,
+        "Sicaklik_Maks_C": 13.4,
+        "Nem_Ort_yuzde": 36.29,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 16.69,
+        "Ruzgar_Maks_kmh": 19.5,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 5.93,
+        "Nem_7_Gun": 75.52,
+        "Yagis_7_Gun": 33.2,
+        "Ruzgar_7_Gun": 8.65,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44,
+          41.16
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G054",
+        "Yerlesim": null,
+        "Tarih": "2026-12-19",
+        "Sicaklik_Ort_C": 8.49,
+        "Sicaklik_Min_C": 3.0,
+        "Sicaklik_Maks_C": 12.4,
+        "Nem_Ort_yuzde": 38.38,
+        "Yagis_Toplam_mm": 0.0,
+        "Ruzgar_Ort_kmh": 13.98,
+        "Ruzgar_Maks_kmh": 16.4,
+        "Durum": "OK",
+        "Derece_Gun": 0.0,
+        "DD_7_Gun": 0.0,
+        "Sicaklik_7_Gun": 4.71,
+        "Nem_7_Gun": 75.3,
+        "Yagis_7_Gun": 30.7,
+        "Ruzgar_7_Gun": 8.55,
+        "Model_Durumu": "Deneysel",
+        "Kritik_Uyari": "Degerlendirilmedi",
+        "Etiket": "None | 0.0 DD"
+      }
+    }
+  ]
+}
