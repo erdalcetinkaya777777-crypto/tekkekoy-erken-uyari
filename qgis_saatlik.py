@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from datetime import datetime
 
-os.environ["QT_QPA_PLATFORM"] = "windows"
+os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
 from qgis.core import (
     QgsApplication,
