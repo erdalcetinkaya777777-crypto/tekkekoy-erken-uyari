@@ -1,0 +1,36 @@
+name: Tekkekoy Erken Uyari
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kutuphaneler
+        run: pip install pandas requests
+      - name: Risk raporu
+        run: python saatlik_bildirim.py
+      - name: Telegram bildirimi
+        env:
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          URL: ${{ secrets.URL }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+          from pathlib import Path
+          mesaj = Path('saatlik_rapor.txt').read_text(encoding='utf-8')
+          for i in range(0, len(mesaj), 3500):
+              r = requests.post(os.environ['URL'], data={'chat_id': os.environ['CHAT_ID'], 'text': mesaj[i:i+3500]}, timeout=30)
+              if not r.ok or not r.json().get('ok'):
+                  raise RuntimeError('Telegram gonderim hatasi')
+          print('Rapor gonderildi.')
+          PY
