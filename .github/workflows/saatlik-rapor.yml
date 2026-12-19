@@ -1,84 +1,16 @@
-name: Tekkekoy Erken Uyari
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '*/5 * * * *'
-
-jobs:
-  rapor:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      TZ: Europe/Istanbul
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Kutuphaneler
-        run: pip install pandas requests matplotlib
-
-      - name: Risk raporu
-        run: python saatlik_bildirim.py
-
-      - name: Otomatik renkli harita
-        run: python otomatik_harita.py
-
-      - name: Telegram bildirimi
-        env:
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-          URL: ${{ secrets.URL }}
-        shell: python
-        run: |
-          import os
-          import requests
-          from pathlib import Path
-
-          mesaj = Path("saatlik_rapor.txt").read_text(encoding="utf-8")
-
-          for i in range(0, len(mesaj), 3500):
-              r = requests.post(
-                  os.environ["URL"],
-                  data={
-                      "chat_id": os.environ["CHAT_ID"],
-                      "text": mesaj[i:i+3500]
-                  },
-                  timeout=30
-              )
-              r.raise_for_status()
-              if not r.json().get("ok"):
-                  raise RuntimeError("Telegram rapor hatasi")
-
-          print("Rapor gonderildi.")
-
-      - name: Telegram harita gonderimi
-        env:
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-          URL: ${{ secrets.URL }}
-        shell: python
-        run: |
-          import os
-          import requests
-
-          url = os.environ["URL"].rstrip("/").rsplit("/", 1)[0] + "/sendPhoto"
-
-          with open("tekkekoy_risk_haritasi.png", "rb") as foto:
-              r = requests.post(
-                  url,
-                  data={
-                      "chat_id": os.environ["CHAT_ID"],
-                      "caption": "Tekkekoy Guncel Biyolojik Risk Haritasi"
-                  },
-                  files={"photo": foto},
-                  timeout=60
-              )
-
-          r.raise_for_status()
-          if not r.json().get("ok"):
-              raise RuntimeError("Telegram harita hatasi")
-
-          print("Renkli harita gonderildi.")
+  .github/workflows/bulut-test.yml
+  .github/workflows/saatlik-rapor.yml
+  Tekkekoy_Gunluk_Analiz.qgz
+  birikimli_dd_guncelle.py
+  biyolojik_model.py
+  open_meteo_50_nokta_7gun.py
+  otomatik_harita.py
+  qgis_saatlik.py
+  saatlik_bildirim.py
+  tekkekoy_50_koordinat.csv
+  tekkekoy_birikimli_dd_2026.csv
+  tekkekoy_birlesik_sicaklik.csv
+  tekkekoy_gunluk_harita.geojson
+  tekkekoy_yillik_harita.geojson
+  telegram_test.py
