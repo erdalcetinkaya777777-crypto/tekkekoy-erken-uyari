@@ -1,0 +1,63 @@
+name: NDVI Gunluk Harita
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ndvi-gunluk
+  cancel-in-progress: false
+
+jobs:
+  ndvi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    env:
+      TZ: Europe/Istanbul
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: QGIS kurulumu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-qgis python3-venv
+
+      - name: Python kutuphaneleri
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install pandas rasterio planetary-computer pystac-client requests
+
+      - name: NDVI guncelleme
+        run: |
+          .venv/bin/python ndvi_guncelle.py
+          .venv/bin/python ndvi_koruma.py
+          .venv/bin/python ndvi_harita.py
+
+      - name: Kalici verileri kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tekkekoy_ndvi_kalici.csv tekkekoy_ndvi_harita.geojson
+          if ! git diff --cached --quiet; then
+            git commit -m "NDVI gunluk guncelleme"
+            git pull --rebase
+            git push
+          fi
+
+      - name: QGIS harita uretimi
+        run: |
+          /usr/bin/python3 qgis_ndvi_cikti.py
+
+      - name: Haritalari arsivle
+        uses: actions/upload-artifact@v4
+        with:
+          name: NDVI-Haritalari
+          path: ndvi_arsiv/
+          if-no-files-found: error
