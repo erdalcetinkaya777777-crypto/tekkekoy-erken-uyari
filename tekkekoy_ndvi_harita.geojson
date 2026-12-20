@@ -1,0 +1,1205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.412884446666666,
+          41.08232783056667
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G023",
+        "Yerlesim": "G023",
+        "Enlem": 41.08232783056667,
+        "Boylam": 36.412884446666666,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": null,
+        "NDVI": null,
+        "SCL": null,
+        "Kalite": "Veri yok",
+        "Uydu_ID": null,
+        "Veri_Yasi_Gun": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4373477437,
+          41.08232783056667
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G024",
+        "Yerlesim": "G024",
+        "Enlem": 41.08232783056667,
+        "Boylam": 36.4373477437,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.302,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46181104073333,
+          41.08232783056667
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G025",
+        "Yerlesim": "G025",
+        "Enlem": 41.08232783056667,
+        "Boylam": 36.46181104073333,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6441,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5107376348,
+          41.08232783056667
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G027",
+        "Yerlesim": "G027",
+        "Enlem": 41.08232783056667,
+        "Boylam": 36.5107376348,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-15",
+        "NDVI": 0.5081,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261215T082249_R121_T36TYL_20261215T122033",
+        "Veri_Yasi_Gun": 5.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.3639578526,
+          41.1066387351
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G031",
+        "Yerlesim": "G031",
+        "Enlem": 41.1066387351,
+        "Boylam": 36.3639578526,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-11-25",
+        "NDVI": 0.6104,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2A_MSIL2A_20261125T083211_R021_T36TYL_20261125T120407",
+        "Veri_Yasi_Gun": 25.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.412884446666666,
+          41.1066387351
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G033",
+        "Yerlesim": "G033",
+        "Enlem": 41.1066387351,
+        "Boylam": 36.412884446666666,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-05",
+        "NDVI": 0.3825,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261205T082229_R121_T36TYL_20261205T122011",
+        "Veri_Yasi_Gun": 15.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.38842114963334,
+          41.130949639633336
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G042",
+        "Yerlesim": "G042",
+        "Enlem": 41.130949639633336,
+        "Boylam": 36.38842114963334,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.5686,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46181104073333,
+          41.130949639633336
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G045",
+        "Yerlesim": "G045",
+        "Enlem": 41.130949639633336,
+        "Boylam": 36.46181104073333,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.5008,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.486274337766666,
+          41.130949639633336
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G046",
+        "Yerlesim": "G046",
+        "Enlem": 41.130949639633336,
+        "Boylam": 36.486274337766666,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7565,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5107376348,
+          41.130949639633336
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G047",
+        "Yerlesim": "G047",
+        "Enlem": 41.130949639633336,
+        "Boylam": 36.5107376348,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7679,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.53520093183333,
+          41.130949639633336
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G048",
+        "Yerlesim": "G048",
+        "Enlem": 41.130949639633336,
+        "Boylam": 36.53520093183333,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6391,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4373477437,
+          41.155260544166666
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G054",
+        "Yerlesim": "G054",
+        "Enlem": 41.155260544166666,
+        "Boylam": 36.4373477437,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6374,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5107376348,
+          41.155260544166666
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G057",
+        "Yerlesim": "G057",
+        "Enlem": 41.155260544166666,
+        "Boylam": 36.5107376348,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6471,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.53520093183333,
+          41.155260544166666
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "G058",
+        "Yerlesim": "G058",
+        "Enlem": 41.155260544166666,
+        "Boylam": 36.53520093183333,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7515,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44717,
+          41.20117
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M001",
+        "Yerlesim": "Antyeri",
+        "Enlem": 41.20117,
+        "Boylam": 36.44717,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6501,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46976,
+          41.18994
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M002",
+        "Yerlesim": "Aşağıçinik",
+        "Enlem": 41.18994,
+        "Boylam": 36.46976,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6655,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43312,
+          41.18836
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M003",
+        "Yerlesim": "Bakacak",
+        "Enlem": 41.18836,
+        "Boylam": 36.43312,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.651,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.5682,
+          41.13915
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M004",
+        "Yerlesim": "Balcalı",
+        "Enlem": 41.13915,
+        "Boylam": 36.5682,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.4944,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39762,
+          41.17192
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M005",
+        "Yerlesim": "Başköy",
+        "Enlem": 41.17192,
+        "Boylam": 36.39762,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-11-25",
+        "NDVI": 0.8699,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2A_MSIL2A_20261125T083211_R021_T36TYL_20261125T120407",
+        "Veri_Yasi_Gun": 25.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.47818,
+          41.14893
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M006",
+        "Yerlesim": "Büyüklü",
+        "Enlem": 41.14893,
+        "Boylam": 36.47818,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6948,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.38333,
+          41.15
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M007",
+        "Yerlesim": "Çamalan",
+        "Enlem": 41.15,
+        "Boylam": 36.38333,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6385,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39003,
+          41.0924
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M008",
+        "Yerlesim": "Çayırçökek",
+        "Enlem": 41.0924,
+        "Boylam": 36.39003,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-05",
+        "NDVI": 0.5755,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261205T082229_R121_T36TYL_20261205T122011",
+        "Veri_Yasi_Gun": 15.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39162,
+          41.15724
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M009",
+        "Yerlesim": "Çimenli",
+        "Enlem": 41.15724,
+        "Boylam": 36.39162,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-11-25",
+        "NDVI": 0.828,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2A_MSIL2A_20261125T083211_R021_T36TYL_20261125T120407",
+        "Veri_Yasi_Gun": 25.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43224,
+          41.19326
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M010",
+        "Yerlesim": "Çınaralan",
+        "Enlem": 41.19326,
+        "Boylam": 36.43224,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": null,
+        "NDVI": null,
+        "SCL": null,
+        "Kalite": "Veri yok",
+        "Uydu_ID": null,
+        "Veri_Yasi_Gun": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42765,
+          41.20485
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M011",
+        "Yerlesim": "Çırakman",
+        "Enlem": 41.20485,
+        "Boylam": 36.42765,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.5764,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48914,
+          41.16867
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M012",
+        "Yerlesim": "Gökçe",
+        "Enlem": 41.16867,
+        "Boylam": 36.48914,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7344,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42458,
+          41.06513
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M013",
+        "Yerlesim": "Gökçedere",
+        "Enlem": 41.06513,
+        "Boylam": 36.42458,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-12",
+        "NDVI": 0.3326,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2A_MSIL2A_20261212T082541_R121_T36TYL_20261212T130639",
+        "Veri_Yasi_Gun": 8.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.52208,
+          41.20534
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M014",
+        "Yerlesim": "Gölceğiz",
+        "Enlem": 41.20534,
+        "Boylam": 36.52208,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.4928,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.56949,
+          41.1469
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M015",
+        "Yerlesim": "Güzelyurt",
+        "Enlem": 41.1469,
+        "Boylam": 36.56949,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.607,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.53818,
+          41.20748
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M016",
+        "Yerlesim": "Hamzalı",
+        "Enlem": 41.20748,
+        "Boylam": 36.53818,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6006,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.52489,
+          41.18594
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M017",
+        "Yerlesim": "Kahyalı",
+        "Enlem": 41.18594,
+        "Boylam": 36.52489,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7337,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.416,
+          41.15686
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M018",
+        "Yerlesim": "Karaperçin",
+        "Enlem": 41.15686,
+        "Boylam": 36.416,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.8353,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.41986,
+          41.14429
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M019",
+        "Yerlesim": "Kargılı",
+        "Enlem": 41.14429,
+        "Boylam": 36.41986,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.3304,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.43665,
+          41.12738
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M020",
+        "Yerlesim": "Karışlar",
+        "Enlem": 41.12738,
+        "Boylam": 36.43665,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6541,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51687,
+          41.11444
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M021",
+        "Yerlesim": "Kibarlar",
+        "Enlem": 41.11444,
+        "Boylam": 36.51687,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.1732,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.4843,
+          41.19449
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M022",
+        "Yerlesim": "Köprübaşı",
+        "Enlem": 41.19449,
+        "Boylam": 36.4843,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7488,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54774,
+          41.21096
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M023",
+        "Yerlesim": "Küllü",
+        "Enlem": 41.21096,
+        "Boylam": 36.54774,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.565,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.41417,
+          41.21902
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M024",
+        "Yerlesim": "Kutlukent",
+        "Enlem": 41.21902,
+        "Boylam": 36.41417,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.2636,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51136,
+          41.21045
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M025",
+        "Yerlesim": "Ovabaşı",
+        "Enlem": 41.21045,
+        "Boylam": 36.51136,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7099,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48149,
+          41.10949
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M026",
+        "Yerlesim": "Sarıyurt",
+        "Enlem": 41.10949,
+        "Boylam": 36.48149,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.7228,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.47926,
+          41.09415
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M027",
+        "Yerlesim": "Seymenler",
+        "Enlem": 41.09415,
+        "Boylam": 36.47926,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6532,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.57364,
+          41.17662
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M028",
+        "Yerlesim": "Sıtmasuyu",
+        "Enlem": 41.17662,
+        "Boylam": 36.57364,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6656,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.46,
+          41.21167
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M029",
+        "Yerlesim": "Tekkeköy",
+        "Enlem": 41.21167,
+        "Boylam": 36.46,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6081,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54569,
+          41.0966
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M030",
+        "Yerlesim": "Yağbasan",
+        "Enlem": 41.0966,
+        "Boylam": 36.54569,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6822,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.45495,
+          41.10745
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M031",
+        "Yerlesim": "Yaylageriş",
+        "Enlem": 41.10745,
+        "Boylam": 36.45495,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6327,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.39916,
+          41.06123
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M032",
+        "Yerlesim": "Yaylaköy",
+        "Enlem": 41.06123,
+        "Boylam": 36.39916,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6845,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44116,
+          41.10477
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M033",
+        "Yerlesim": "Yazılar",
+        "Enlem": 41.10477,
+        "Boylam": 36.44116,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-10",
+        "NDVI": 0.0728,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2C_MSIL2A_20261210T082331_R121_T37TBF_20261210T111102",
+        "Veri_Yasi_Gun": 10.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.42724,
+          41.05012
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M034",
+        "Yerlesim": "Yeşildere",
+        "Enlem": 41.05012,
+        "Boylam": 36.42724,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.5647,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.51174,
+          41.10757
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M035",
+        "Yerlesim": "Yeşilyurt",
+        "Enlem": 41.10757,
+        "Boylam": 36.51174,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-11-25",
+        "NDVI": 0.8863,
+        "SCL": 5.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2A_MSIL2A_20261125T083211_R021_T37TBF_20261125T120407",
+        "Veri_Yasi_Gun": 25.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.44219,
+          41.18751
+        ]
+      },
+      "properties": {
+        "Nokta_ID": "M036",
+        "Yerlesim": "Yukarıçinik",
+        "Enlem": 41.18751,
+        "Boylam": 36.44219,
+        "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
+        "Saha_Dogrulama": "Bekliyor",
+        "Tarih": "2026-12-18",
+        "NDVI": 0.6026,
+        "SCL": 4.0,
+        "Kalite": "Gecerli",
+        "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
+        "Veri_Yasi_Gun": 2.0
+      }
+    }
+  ]
+}
