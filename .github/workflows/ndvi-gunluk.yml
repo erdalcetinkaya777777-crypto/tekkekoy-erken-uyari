@@ -50,6 +50,9 @@ jobs:
           path: ndvi_arsiv/
           if-no-files-found: error
       - name: Telegram NDVI harita gonderimi
+    
+
+      - name: Telegram NDVI harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           URL: ${{ secrets.URL }}
@@ -58,15 +61,36 @@ jobs:
           import os
           import requests
           from pathlib import Path
-          files = list(Path('ndvi_arsiv').rglob('*.png'))
+
+          files = list(Path("ndvi_arsiv").rglob("*.png"))
           if not files:
-              raise RuntimeError('NDVI PNG bulunamadi')
+              raise SystemExit("NDVI PNG bulunamadi")
+
           foto = max(files, key=lambda p: p.stat().st_mtime)
-          url = os.environ['URL'].rstrip('/').rsplit('/', 1)[0] + '/sendPhoto'
-          with foto.open('rb') as f:
-              r = requests.post(url, data={'chat_id': os.environ['CHAT_ID'], 'caption': 'Tekkekoy Gunluk NDVI Uydu Haritasi'}, files={'photo': f}, timeout=60)
-          r.raise_for_status()
-          if not r.json().get('ok'):
-              raise RuntimeError('Telegram gonderim hatasi')
-          print('NDVI haritasi gonderildi.')
+          print("Dosya:", foto.name)
+          print("Boyut:", foto.stat().st_size, "bayt")
+
+          url = os.environ["URL"].strip().rstrip("/").rsplit("/", 1)[0] + "/sendPhoto"
+
+          try:
+              with foto.open("rb") as f:
+                  r = requests.post(
+                      url,
+                      data={
+                          "chat_id": os.environ["CHAT_ID"].strip(),
+                          "caption": "Tekkekoy Gunluk NDVI Haritasi"
+                      },
+                      files={"photo": f},
+                      timeout=60
+                  )
+              sonuc = r.json()
+          except Exception:
+              raise SystemExit("Telegram baglanti veya yanit hatasi")
+
+          if not sonuc.get("ok"):
+              print("Telegram hata kodu:", sonuc.get("error_code"))
+              print("Telegram aciklamasi:", sonuc.get("description"))
+              raise SystemExit(1)
+
+          print("NDVI haritasi gonderildi.")
           PY
