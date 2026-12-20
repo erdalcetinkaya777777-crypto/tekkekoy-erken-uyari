@@ -1,18 +1,13 @@
-
 name: NDVI Gunluk Harita
-
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 5 * * *'
-
 permissions:
   contents: write
-
 concurrency:
   group: ndvi-gunluk
   cancel-in-progress: false
-
 jobs:
   ndvi:
     runs-on: ubuntu-24.04
@@ -20,26 +15,21 @@ jobs:
     env:
       TZ: Europe/Istanbul
       QT_QPA_PLATFORM: offscreen
-
     steps:
       - uses: actions/checkout@v4
-
       - name: QGIS kurulumu
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-qgis python3-venv
-
       - name: Python kutuphaneleri
         run: |
           python3 -m venv .venv
           .venv/bin/pip install pandas rasterio planetary-computer pystac-client requests
-
       - name: NDVI guncelleme
         run: |
           .venv/bin/python ndvi_guncelle.py
           .venv/bin/python ndvi_koruma.py
           .venv/bin/python ndvi_harita.py
-
       - name: Kalici verileri kaydet
         run: |
           git config user.name "github-actions[bot]"
@@ -50,13 +40,15 @@ jobs:
             git pull --rebase
             git push
           fi
-
       - name: QGIS harita uretimi
         run: |
           /usr/bin/python3 qgis_ndvi_cikti.py
-
       - name: Haritalari arsivle
         uses: actions/upload-artifact@v4
+        with:
+          name: NDVI-Haritalari
+          path: ndvi_arsiv/
+          if-no-files-found: error
       - name: Telegram NDVI harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
@@ -76,10 +68,5 @@ jobs:
           r.raise_for_status()
           if not r.json().get('ok'):
               raise RuntimeError('Telegram gonderim hatasi')
+          print('NDVI haritasi gonderildi.')
           PY
-
-        
-        with:
-          name: NDVI-Haritalari
-          path: ndvi_arsiv/
-          if-no-files-found: error
