@@ -49,9 +49,7 @@ jobs:
           name: NDVI-Haritalari
           path: ndvi_arsiv/
           if-no-files-found: error
-      - name: Telegram NDVI harita gonderimi
-    
-
+     
       - name: Telegram NDVI harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
@@ -68,7 +66,7 @@ jobs:
 
           foto = max(files, key=lambda p: p.stat().st_mtime)
           print("Dosya:", foto.name)
-          print("Boyut:", foto.stat().st_size, "bayt")
+          print("Boyut:", foto.stat().st_size)
 
           url = os.environ["URL"].strip().rstrip("/").rsplit("/", 1)[0] + "/sendPhoto"
 
@@ -94,3 +92,5 @@ jobs:
 
           print("NDVI haritasi gonderildi.")
           PY
+
+          
