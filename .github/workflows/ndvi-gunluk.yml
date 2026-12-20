@@ -57,6 +57,28 @@ jobs:
 
       - name: Haritalari arsivle
         uses: actions/upload-artifact@v4
+      - name: Telegram NDVI harita gonderimi
+        env:
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          URL: ${{ secrets.URL }}
+        run: |
+          .venv/bin/python - <<'PY'
+          import os
+          import requests
+          from pathlib import Path
+          files = list(Path('ndvi_arsiv').rglob('*.png'))
+          if not files:
+              raise RuntimeError('NDVI PNG bulunamadi')
+          foto = max(files, key=lambda p: p.stat().st_mtime)
+          url = os.environ['URL'].rstrip('/').rsplit('/', 1)[0] + '/sendPhoto'
+          with foto.open('rb') as f:
+              r = requests.post(url, data={'chat_id': os.environ['CHAT_ID'], 'caption': 'Tekkekoy Gunluk NDVI Uydu Haritasi'}, files={'photo': f}, timeout=60)
+          r.raise_for_status()
+          if not r.json().get('ok'):
+              raise RuntimeError('Telegram gonderim hatasi')
+          PY
+
+        
         with:
           name: NDVI-Haritalari
           path: ndvi_arsiv/
