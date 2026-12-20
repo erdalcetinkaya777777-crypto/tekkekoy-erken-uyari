@@ -41,7 +41,7 @@ jobs:
             git push
           fi
       - name: QGIS harita uretimi
-        run: |
+        run: 
           /usr/bin/python3 qgis_ndvi_cikti.py
       - name: Haritalari arsivle
         uses: actions/upload-artifact@v4
@@ -68,7 +68,7 @@ jobs:
           print("Dosya:", foto.name)
           print("Boyut:", foto.stat().st_size)
 
-          url = os.environ["URL"].strip().rstrip("/").rsplit("/", 1)[0] + "/sendPhoto"
+          url = os.environ["URL"].strip().rstrip("/").rsplit("/", 1)[0] + "/sendDocument"
 
           try:
               with foto.open("rb") as f:
@@ -78,7 +78,7 @@ jobs:
                           "chat_id": os.environ["CHAT_ID"].strip(),
                           "caption": "Tekkekoy Gunluk NDVI Haritasi"
                       },
-                      files={"photo": f},
+                      files={"document": f},
                       timeout=60
                   )
               sonuc = r.json()
@@ -92,5 +92,3 @@ jobs:
 
           print("NDVI haritasi gonderildi.")
           PY
-
-          
