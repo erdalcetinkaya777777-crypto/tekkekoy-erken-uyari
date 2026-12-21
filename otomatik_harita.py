@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -50,7 +50,7 @@ for sinif, renk in renkler.items():
         sec["Boylam"],
         sec["Enlem"],
         c=renk,
-        s=110,
+        s=170,
         edgecolors="black",
         linewidths=0.5,
         label=f"{sinif} ({len(sec)})"
@@ -58,6 +58,10 @@ for sinif, renk in renkler.items():
 
 for _, r in d.iterrows():
     ad = r.get("Yerlesim", "")
+    if str(ad).strip().casefold().replace(" ", "") in ("yaylaköy", "yaylaköyü"):
+        ad = ""
+    if str(ad).strip().casefold() == "küllü":
+        continue
     if pd.isna(ad):
         ad = ""
 
@@ -77,10 +81,15 @@ for _, r in d.iterrows():
         (r["Boylam"], r["Enlem"]),
         xytext=(4, 5),
         textcoords="offset points",
-        fontsize=6
+        fontsize=11, fontweight="bold"
     )
 
-saat = str(d["Saat"].iloc[0])
+import pandas as pd
+aylar = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+tarih = pd.Timestamp(d["Saat"].iloc[0])
+if tarih.tzinfo is not None:
+    tarih = tarih.tz_convert("Europe/Istanbul")
+saat = f"{tarih.day} {aylar[tarih.month-1]} {tarih.year} - Saat {tarih:%H:%M}"
 
 ax.set_title(
     "TEKKEKÖY KAHVERENGİ KOKARCA\n"
@@ -88,20 +97,83 @@ ax.set_title(
     fontsize=16
 )
 
-ax.set_xlabel("Boylam")
-ax.set_ylabel("Enlem")
-ax.legend(loc="best")
-ax.grid(alpha=0.2)
-ax.set_aspect(1.33)
+ax.set_xlabel("")
+ax.set_ylabel("")
+ax.legend(loc="best", fontsize=16, markerscale=1.4, framealpha=1.0)
+ax.grid(False)
+ax.set_aspect(1.33, adjustable="datalim", anchor="E"); ax.set_xticks([]); ax.set_yticks([])
 
-plt.tight_layout()
+import math
+ax.annotate("K", xy=(0.95, 0.94), xytext=(0.95, 0.83), xycoords="axes fraction", ha="center", fontsize=16, fontweight="bold", arrowprops=dict(arrowstyle="->", lw=2))
+xmin, xmax = ax.get_xlim()
+ymin, ymax = ax.get_ylim()
+km = 111.32 * math.cos(math.radians(d["Enlem"].mean()))
+x = xmax - 0.08*(xmax-xmin) - 4/km
+y = ymin + 0.06*(ymax-ymin)
+ax.plot([x,x+4/km],[y,y],color="black",lw=3)
+for k in (0,2,4):
+    ax.plot(x+k/km,y,marker="|",color="black",markersize=12)
+    ax.annotate(str(k)+(" km" if k==4 else ""), (x+k/km,y),xytext=(0,8),textcoords="offset points",ha="center",fontsize=10)
+fig.subplots_adjust(left=0.015, right=0.998, bottom=0.02, top=0.93)
 
+plt.setp(ax.spines.values(), color="#C62828", linewidth=3)
+fig.canvas.draw()
+import math
+# Otomatik etiket yerlesimi
+from matplotlib.transforms import Bbox
+fig.canvas.draw()
+renderer = fig.canvas.get_renderer()
+alan = ax.get_window_extent(renderer)
+etiketler = [t for t in ax.texts if t.get_text().endswith("/100") or t.get_text().endswith("Veri yok")]
+dolu = [t.get_window_extent(renderer).expanded(1.1, 1.2) for t in ax.texts if t not in etiketler]
+if ax.get_legend() is not None:
+    dolu.append(ax.get_legend().get_window_extent(renderer))
+# Nokta koruma alani
+for x, y in ax.transData.transform(d[["Boylam", "Enlem"]].to_numpy()):
+    dolu.append(Bbox.from_extents(x-16, y-16, x+16, y+16))
+cakisan = 0
+for t in etiketler:
+    bulundu = False
+    for mesafe in range(6, 181, 6):
+        for aci in range(0, 360, 30):
+            a = math.radians(aci)
+            t.set_position((mesafe*math.cos(a), mesafe*math.sin(a)))
+            kutu = t.get_window_extent(renderer).expanded(1.08, 1.15)
+            if alan.contains(kutu.x0, kutu.y0) and alan.contains(kutu.x1, kutu.y1) and not any(kutu.overlaps(b) for b in dolu):
+                bulundu = True
+                break
+        if bulundu:
+            break
+    if not bulundu:
+        t.set_position((4, 5))
+        cakisan += 1
+    dolu.append(t.get_window_extent(renderer).expanded(1.08, 1.15))
+print("Yerlesim kontrolu - Bos konum bulunamayan etiket:", cakisan)
 plt.savefig(
     BASE / "tekkekoy_risk_haritasi.png",
     dpi=180,
-    bbox_inches="tight"
+    bbox_inches="tight", pad_inches=0.005
 )
 
 plt.close(fig)
 
 print("Renkli risk haritasi olusturuldu.")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
