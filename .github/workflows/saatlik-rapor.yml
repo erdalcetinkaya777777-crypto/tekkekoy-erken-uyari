@@ -1,17 +1,15 @@
 name: Tekkekoy Erken Uyari
-
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *'
-
 permissions:
   contents: write
-
+  pages: write
+  id-token: write
 concurrency:
   group: tekkekoy-erken-uyari
   cancel-in-progress: false
-
 jobs:
   rapor:
     runs-on: ubuntu-latest
@@ -42,6 +40,27 @@ jobs:
         run: python saatlik_bildirim.py
       - name: Otomatik renkli harita
         run: python otomatik_harita.py
+      - name: Web yayin dosyalarini hazirla
+        run: |
+          mkdir -p web
+          cp index.html tekkekoy_gunluk_harita.geojson tekkekoy_risk_haritasi.png saatlik_rapor.txt web/
+          python - <<'PY'
+          import json
+          import pandas as pd
+          from pathlib import Path
+          d = pd.read_csv('tekkekoy_biyolojik_risk.csv')
+          features = []
+          for p in json.loads(d.to_json(orient='records')):
+              x, y = p.pop('Boylam'), p.pop('Enlem')
+              if x is not None and y is not None:
+                  features.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [x,y]}, 'properties': p})
+          Path('web/tekkekoy_saatlik_harita.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False), encoding='utf-8')
+          PY
+      - uses: actions/configure-pages@v5
+      - name: Web yayin paketini yukle
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
       - name: Telegram bildirimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
@@ -57,7 +76,6 @@ jobs:
               r.raise_for_status()
               if not r.json().get('ok'):
                   raise RuntimeError('Telegram rapor hatasi')
-          print('Rapor gonderildi.')
       - name: Telegram harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
@@ -72,4 +90,13 @@ jobs:
           r.raise_for_status()
           if not r.json().get('ok'):
               raise RuntimeError('Telegram harita hatasi')
-          print('Harita gonderildi.')
+  deploy:
+    needs: rapor
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Web sitesini yayinla
+        id: deployment
+        uses: actions/deploy-pages@v4
