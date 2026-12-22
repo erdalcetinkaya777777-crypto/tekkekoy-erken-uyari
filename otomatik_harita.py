@@ -200,4 +200,23 @@ for r in json.loads(d.to_json(orient='records')):
     json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False),
     encoding='utf-8'
 )
+print('Saatlik web hari
+
+# Saatlik web haritasi
+import json
+features = []
+for r in json.loads(d.to_json(orient='records', force_ascii=False)):
+    t = pd.Timestamp(r['Saat'])
+    if t.tzinfo is not None:
+        t = t.tz_convert('Europe/Istanbul')
+    r['Tarih'] = t.strftime('%Y-%m-%d %H:%M')
+    r['Kritik_Uyari'] = r['Sinif']
+    r['Renk'] = renkler[r['Sinif']]
+    r['Sicaklik_Ort_C'] = r.get('Sicaklik_C', r.get('Sicaklik'))
+    r['Nem_Ort_yuzde'] = r.get('Nem', r.get('Nem_yuzde'))
+    r['Yagis_Toplam_mm'] = r.get('Yagis_mm')
+    r['Ruzgar_Ort_kmh'] = r.get('Ruzgar_kmh')
+    features.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [r['Boylam'], r['Enlem']]}, 'properties': r})
+(BASE / 'tekkekoy_gunluk_harita.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False), encoding='utf-8')
 print('Saatlik web haritasi olusturuldu.')
+tasi olusturuldu.')
