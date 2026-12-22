@@ -219,4 +219,38 @@ for r in json.loads(d.to_json(orient='records', force_ascii=False)):
     features.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [r['Boylam'], r['Enlem']]}, 'properties': r})
 (BASE / 'tekkekoy_gunluk_harita.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False), encoding='utf-8')
 print('Saatlik web haritasi olusturuldu.')
-tasi olusturuldu.')
+
+
+
+# Saatlik web haritasi
+import json
+
+web_veri = pd.read_csv(BASE / 'tekkekoy_biyolojik_risk.csv')
+features = []
+for r in json.loads(web_veri.to_json(orient='records', force_ascii=False)):
+    t = pd.Timestamp(r['Saat'])
+    if t.tzinfo is not None:
+        t = t.tz_convert('Europe/Istanbul')
+    p = r.get('Biyolojik_Puan')
+    sinif = 'Degerlendirilmedi'
+    if p is not None and 0 <= p <= 100:
+        sinif = ['Cok dusuk', 'Dusuk', 'Orta', 'Yuksek', 'Cok yuksek'][min(int(p // 20), 4)]
+    features.append({
+        'type': 'Feature',
+        'geometry': {'type': 'Point', 'coordinates': [r['Boylam'], r['Enlem']]},
+        'properties': {
+            'Nokta_ID': r.get('Nokta_ID'),
+            'Yerlesim': r.get('Yerlesim'),
+            'Tarih': t.strftime('%Y-%m-%d %H:%M'),
+            'Sicaklik_Ort_C': r.get('Sicaklik_C', r.get('Sicaklik')),
+            'Nem_Ort_yuzde': r.get('Nem'),
+            'Yagis_Toplam_mm': r.get('Yagis_mm'),
+            'Ruzgar_Ort_kmh': r.get('Ruzgar_kmh'),
+            'Derece_Gun': r.get('Derece_Gun'),
+            'Biyolojik_Puan': p,
+            'Kritik_Uyari': sinif,
+            'Renk': renkler[sinif]
+        }
+    })
+(BASE / 'tekkekoy_gunluk_harita.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False), encoding='utf-8')
+print('Saatlik web haritasi guncellendi.')
