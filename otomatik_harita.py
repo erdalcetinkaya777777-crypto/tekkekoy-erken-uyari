@@ -200,7 +200,7 @@ for r in json.loads(d.to_json(orient='records')):
     json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False),
     encoding='utf-8'
 )
-print('Saatlik web hari
+print('Saatlik web haritasi olusturuldu.')
 
 # Saatlik web haritasi
 import json
