@@ -54,7 +54,7 @@ def main():
     if d[["Sicaklik_C", "Nem", "Yagis_mm", "Ruzgar_kmh", "DD_7_Gun"]].isna().any().any():
         raise ValueError("Meteorolojik veri eksik.")
 
-    d["Aktivite_Puani"] = d["Sicaklik_C"].apply(lambda t: 0 if t < 10 else 3 if t < 15 else 61 if t < 20 else 84 if t < 25 else 87 if t < 30 else float("nan"))
+    d["Aktivite_Puani"] = d["Sicaklik_C"].apply(lambda t: 0 if t < 10 else 3 if t < 15 else 61 if t < 20 else 84 if t < 25 else 87 if t < 30 else 85 if t < 32 else 70 if t < 35 else 40 if t < 38 else 15 if t <= 40 else float("nan"))
     d["Risk_Sinifi"] = d["Aktivite_Puani"].apply(lambda x: "Degerlendirilmedi" if pd.isna(x) else "Dusuk" if x < 30 else "Orta" if x < 70 else "Yuksek" if x < 85 else "Cok yuksek")
     d["Birikimli_DD"] = float("nan")
     try:
