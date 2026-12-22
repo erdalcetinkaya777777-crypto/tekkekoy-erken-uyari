@@ -51,7 +51,7 @@ labels.isExpression = True
 
 fmt = QgsTextFormat()
 fmt.setFont(QFont("Arial"))
-fmt.setSize(9)
+fmt.setSize(10)
 fmt.setColor(QColor("white"))
 
 buffer = QgsTextBufferSettings()
