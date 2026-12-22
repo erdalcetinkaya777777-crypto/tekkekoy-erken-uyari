@@ -1,24 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tekkeköy Erken Uyarı Sistemi</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <style>
-body {font-family:Arial,sans-serif;background:#f1f8e9;text-align:center;margin:0;}
-header {background:#1b5e20;color:white;padding:25px;}
-main {padding:25px;}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7f4;
+}
+header {
+  background: #14532d;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+h1 { font-size: 25px; }
+main { padding: 12px; }
+#map {
+  height: 65vh;
+  min-height: 350px;
+  border: 2px solid #14532d;
+  border-radius: 8px;
+}
+#bilgi {
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 <header>
 <h1>Tekkeköy Erken Uyarı Sistemi</h1>
 <p>Kahverengi Kokarca İzleme ve Risk Değerlendirme</p>
 </header>
+
 <main>
 <h2>Üretici Bilgilendirme Portalı</h2>
-<p>Güncel risk haritaları ve erken uyarı raporları</p>
-<p>Harita ve rapor bağlantıları yakında eklenecektir.</p>
+<div id="bilgi">Veriler yükleniyor...</div>
+<div id="map"></div>
+<p>⚪ Gri: Risk değerlendirilmedi.</p>
+<p>Bilgi almak için haritadaki gözlem noktalarına dokunun.</p>
+<p>Deneysel modeldir. Tek başına ilaçlama kararı için kullanılmamalıdır.</p>
 </main>
+
+<footer>Tekkeköy Kahverengi Kokarca Erken Uyarı Sistemi</footer>
+
+<script>
+const map = L.map('map').setView([41.15, 36.47], 11);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 19
+}).addTo(map);
+
+L.control.scale({
+  imperial: false
+}).addTo(map);
+
+function renk(risk) {
+  const renkler = {
+    'Çok düşük': '#16803C',
+    'Düşük': '#8BC34A',
+    'Orta': '#FDD835',
+    'Yüksek': '#FB8C00',
+    'Çok yüksek': '#D32F2F'
+  };
+  return renkler[risk] || '#808080';
+}
+
+function deger(v) {
+  return v ?? 'Veri yok';
+}
+
+fetch('./tekkekoy_gunluk_harita.geojson', {
+  cache: 'no-store'
+})
+.then(r => {
+  if (!r.ok) throw new Error('Dosya okunamadı');
+  return r.json();
+})
+.then(data => {
+
+  const katman = L.geoJSON(data, {
+    pointToLayer: function(feature, latlng) {
+      return L.circleMarker(latlng, {
+        radius: 8,
+        color: '#333333',
+        weight: 1,
+        fillColor: renk(feature.properties.Kritik_Uyari),
+        fillOpacity: 0.85
+      });
+    },
+
+    onEachFeature: function(feature, layer) {
+      const p = feature.properties;
+      const ad = p.Yerlesim || p.Nokta_ID;
+      const risk = p.Kritik_Uyari === 'Degerlendirilmedi'
+        ? 'Değerlendirilmedi'
+        : deger(p.Kritik_Uyari);
+
+      const popup = document.createElement('div');
+      popup.style.whiteSpace = 'pre-line';
+      popup.textContent = [
+        ad,
+        'Tarih: ' + deger(p.Tarih),
+        'Sıcaklık: ' + deger(p.Sicaklik_Ort_C) + ' °C',
+        'Nem: %' + deger(p.Nem_Ort_yuzde),
+        'Yağış: ' + deger(p.Yagis_Toplam_mm) + ' mm',
+        'Rüzgâr: ' + deger(p.Ruzgar_Ort_kmh) + ' km/sa',
+        'Derece-gün: ' + deger(p.Derece_Gun),
+        'Risk: ' + risk
+      ].join('\n');
+
+      layer.bindPopup(popup);
+    }
+  }).addTo(map);
+
+  if (katman.getBounds().isValid()) {
+    map.fitBounds(katman.getBounds(), {
+      padding: [25, 25]
+    });
+  }
+
+  const tarihler = [...new Set(
+    data.features.map(f => f.properties.Tarih).filter(Boolean)
+  )].sort();
+
+  document.getElementById('bilgi').textContent =
+    'Veri tarihi: ' + (tarihler.join(', ') || 'Bilinmiyor') +
+    ' | Gözlem noktası: ' + data.features.length;
+
+})
+.catch(() => {
+  document.getElementById('bilgi').textContent =
+    'Harita verileri yüklenemedi.';
+});
+</script>
 </body>
 </html>
