@@ -177,3 +177,27 @@ print("Renkli risk haritasi olusturuldu.")
 
 
 
+
+# Saatlik web haritasi
+import json
+
+features = []
+for r in json.loads(d.to_json(orient='records')):
+    lon = r.pop('Boylam')
+    lat = r.pop('Enlem')
+    if lon is None or lat is None:
+        continue
+    features.append({
+        'type': 'Feature',
+        'geometry': {
+            'type': 'Point',
+            'coordinates': [lon, lat]
+        },
+        'properties': r
+    })
+
+(BASE / 'tekkekoy_saatlik_harita.geojson').write_text(
+    json.dumps({'type': 'FeatureCollection', 'features': features}, ensure_ascii=False, allow_nan=False),
+    encoding='utf-8'
+)
+print('Saatlik web haritasi olusturuldu.')
