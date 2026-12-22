@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from qgis.core import *
 from qgis.PyQt.QtGui import QFont, QColor
 
@@ -42,26 +42,7 @@ m = QgsLayoutItemMap(layout)
 layout.addLayoutItem(m)
 m.attemptMove(QgsLayoutPoint(10, 20))
 m.attemptResize(QgsLayoutSize(220, 175))
-# Kuzey oku
-north = QgsLayoutItemLabel(layout)
-north.setText("K\n↑")
-north.setFont(QFont("Arial", 22))
-layout.addLayoutItem(north)
-north.attemptMove(QgsLayoutPoint(255, 105))
-north.attemptResize(QgsLayoutSize(25, 25))
 
-# Ölçek çubuğu
-scale = QgsLayoutItemScaleBar(layout)
-scale.setStyle("Single Box")
-scale.setLinkedMap(m)
-scale.setUnits(Qgis.DistanceUnit.Kilometers)
-scale.setUnitsPerSegment(2)
-scale.setNumberOfSegments(2)
-scale.setNumberOfSegmentsLeft(0)
-scale.setUnitLabel("km")
-scale.setFont(QFont("Arial", 10))
-layout.addLayoutItem(scale)
-scale.attemptMove(QgsLayoutPoint(235, 150))
 layers = [layer] + [k for k in p.layerTreeRoot().checkedLayers() if k.id() != layer.id()]
 m.setLayers(layers)
 m.setKeepLayerSet(True)
@@ -79,6 +60,34 @@ legend.model().rootGroup().removeAllChildren()
 legend.model().rootGroup().addLayer(layer)
 layout.addLayoutItem(legend)
 legend.attemptMove(QgsLayoutPoint(235, 25))
+
+north = QgsLayoutItemLabel(layout)
+north.setText("K\n\u2191")
+north.setFont(QFont("Arial", 22))
+layout.addLayoutItem(north)
+north.attemptMove(QgsLayoutPoint(255, 105))
+north.attemptResize(QgsLayoutSize(25, 25))
+
+scale = QgsLayoutItemScaleBar(layout)
+scale.setStyle("Single Box")
+scale.setLinkedMap(m)
+scale.setUnits(Qgis.DistanceUnit.Kilometers)
+scale.setUnitsPerSegment(2)
+scale.setNumberOfSegments(2)
+scale.setNumberOfSegmentsLeft(0)
+scale.setUnitLabel("km")
+layout.addLayoutItem(scale)
+scale.attemptMove(QgsLayoutPoint(235, 150))
+
+from datetime import datetime, timezone, timedelta
+now = datetime.now(timezone(timedelta(hours=3)))
+aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+tarih = QgsLayoutItemLabel(layout)
+tarih.setText(f"{now.day} {aylar[now.month-1]} {now.year} – Saat {now:%H:%M}")
+tarih.setFont(QFont("Arial", 11))
+layout.addLayoutItem(tarih)
+tarih.attemptMove(QgsLayoutPoint(10, 196))
+tarih.attemptResize(QgsLayoutSize(220, 10))
 
 old = p.layoutManager().layoutByName(layout.name())
 if old:
