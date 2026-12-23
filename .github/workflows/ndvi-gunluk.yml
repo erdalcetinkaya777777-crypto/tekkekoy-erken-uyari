@@ -1,55 +1,75 @@
 name: NDVI Gunluk Harita
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 5 * * *'
+
 permissions:
   contents: write
+
 concurrency:
   group: ndvi-gunluk
   cancel-in-progress: false
+
 jobs:
   ndvi:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+
     env:
       TZ: Europe/Istanbul
       QT_QPA_PLATFORM: offscreen
+
     steps:
       - uses: actions/checkout@v4
+
       - name: QGIS kurulumu
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-qgis python3-venv
+
       - name: Python kutuphaneleri
         run: |
           python3 -m venv .venv
           .venv/bin/pip install pandas rasterio planetary-computer pystac-client requests
+
       - name: NDVI guncelleme
         run: |
           .venv/bin/python ndvi_guncelle.py
           .venv/bin/python ndvi_koruma.py
           .venv/bin/python ndvi_harita.py
-      - name: Kalici verileri kaydet
+
+      - name: QGIS harita uretimi
+        run: |
+          /usr/bin/python3 qgis_ndvi_cikti.py
+
+      - name: Portal haritasini guncelle
+        run: |
+          test -s ndvi_arsiv/NDVI_Guncel.png
+          cp ndvi_arsiv/NDVI_Guncel.png "NDVI_Guncel (7).png"
+
+      - name: Kalici verileri ve haritayi kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tekkekoy_ndvi_kalici.csv tekkekoy_ndvi_harita.geojson
+          git add tekkekoy_ndvi_kalici.csv
+          git add tekkekoy_ndvi_harita.geojson
+          git add "NDVI_Guncel (7).png"
+          git restore -- Tekkekoy_NDVI_Analiz.qgz
           if ! git diff --cached --quiet; then
-            git commit -m "NDVI gunluk guncelleme"
-            git pull --rebase
+            git commit -m "NDVI veri ve portal haritasi guncelleme"
+            git pull --rebase --autostash
             git push
           fi
-      - name: QGIS harita uretimi
-        run: 
-          /usr/bin/python3 qgis_ndvi_cikti.py
+
       - name: Haritalari arsivle
         uses: actions/upload-artifact@v4
         with:
           name: NDVI-Haritalari
           path: ndvi_arsiv/
           if-no-files-found: error
-     
+
       - name: Telegram NDVI harita gonderimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
@@ -60,13 +80,10 @@ jobs:
           import requests
           from pathlib import Path
 
-          files = list(Path("ndvi_arsiv").rglob("*.png"))
-          if not files:
-              raise SystemExit("NDVI PNG bulunamadi")
+          foto = Path("ndvi_arsiv/NDVI_Guncel.png")
 
-          foto = max(files, key=lambda p: p.stat().st_mtime)
-          print("Dosya:", foto.name)
-          print("Boyut:", foto.stat().st_size)
+          if not foto.is_file():
+              raise SystemExit("NDVI PNG bulunamadi")
 
           url = os.environ["URL"].strip().rstrip("/").rsplit("/", 1)[0] + "/sendDocument"
 
