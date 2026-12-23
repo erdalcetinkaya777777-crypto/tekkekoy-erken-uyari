@@ -1,31 +1,41 @@
 name: Tekkekoy Erken Uyari
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *'
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency:
   group: tekkekoy-erken-uyari
   cancel-in-progress: false
+
 jobs:
   rapor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     env:
       TZ: Europe/Istanbul
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - run: pip install pandas requests matplotlib
+
       - name: Meteoroloji
         run: |
           python open_meteo_50_nokta_7gun.py
           python birikimli_dd_guncelle.py
+
       - name: Arsiv
         run: |
           git config user.name 'github-actions[bot]'
@@ -33,10 +43,14 @@ jobs:
           git add tekkekoy_birlesik_sicaklik.csv tekkekoy_birikimli_dd_*.csv
           if ! git diff --cached --quiet; then
             git commit -m 'Otomatik veri guncellemesi'
+            git pull --rebase --autostash
             git push
           fi
+
       - run: python saatlik_bildirim.py
+
       - run: python otomatik_harita.py
+
       - name: Web haritasi
         shell: python
         run: |
@@ -44,47 +58,107 @@ jobs:
           import json
           import shutil
           from pathlib import Path
+
           d = pd.read_csv('tekkekoy_biyolojik_risk.csv')
           features = []
+
           for p in json.loads(d.to_json(orient='records', force_ascii=False)):
               t = pd.Timestamp(p['Saat'])
               if pd.isna(t):
                   raise ValueError('Gecersiz veri tarihi')
               if t.tzinfo is not None:
                   t = t.tz_convert('Europe/Istanbul')
+
               p['Tarih'] = t.strftime('%Y-%m-%d %H:%M')
               s = p.get('Biyolojik_Puan')
+
               p['Kritik_Uyari'] = 'Degerlendirilmedi' if s is None or not 0 <= s <= 100 else ['Cok dusuk','Dusuk','Orta','Yuksek','Cok yuksek'][min(int(s//20),4)]
+
               for hedef, kaynaklar in {'Sicaklik_Ort_C':['Sicaklik_C','Sicaklik'],'Nem_Ort_yuzde':['Nem','Nem_yuzde'],'Yagis_Toplam_mm':['Yagis_mm'],'Ruzgar_Ort_kmh':['Ruzgar_kmh']}.items():
                   p[hedef] = next((p[k] for k in kaynaklar if p.get(k) is not None), p.get(hedef))
-              features.append({'type':'Feature','geometry':{'type':'Point','coordinates':[float(p['Boylam']),float(p['Enlem'])]},'properties':p})
+
+              features.append({
+                  'type': 'Feature',
+                  'geometry': {
+                      'type': 'Point',
+                      'coordinates': [
+                          float(p['Boylam']),
+                          float(p['Enlem'])
+                      ]
+                  },
+                  'properties': p
+              })
+
           if not features:
               raise ValueError('Harita verisi bos')
+
           Path('web').mkdir(exist_ok=True)
-          Path('web/tekkekoy_gunluk_harita.geojson').write_text(json.dumps({'type':'FeatureCollection','features':features},ensure_ascii=False,allow_nan=False),encoding='utf-8')
-          for f in ['index.html','tekkekoy_risk_haritasi.png','saatlik_rapor.txt']:
-              shutil.copy(f,'web')
+
+          Path('web/tekkekoy_gunluk_harita.geojson').write_text(
+              json.dumps(
+                  {'type':'FeatureCollection','features':features},
+                  ensure_ascii=False,
+                  allow_nan=False
+              ),
+              encoding='utf-8'
+          )
+
+          for f in [
+              'index.html',
+              'tekkekoy_risk_haritasi.png',
+              'saatlik_rapor.txt',
+              'ndvi.html',
+              'NDVI_Guncel (7).png',
+              'tekkekoy_ndvi_harita.geojson'
+          ]:
+              shutil.copy(f, 'web')
+
+          print('Biyolojik risk ve NDVI portal dosyalari hazirlandi.')
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+
       - name: Telegram bildirimi
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           URL: ${{ secrets.URL }}
         shell: python
         run: |
-          import os, requests
+          import os
+          import requests
           from pathlib import Path
+
           mesaj = Path('saatlik_rapor.txt').read_text(encoding='utf-8')
-          for i in range(0,len(mesaj),3500):
-              r = requests.post(os.environ['URL'],data={'chat_id':os.environ['CHAT_ID'],'text':mesaj[i:i+3500]},timeout=30)
+
+          for i in range(0, len(mesaj), 3500):
+              r = requests.post(
+                  os.environ['URL'],
+                  data={
+                      'chat_id': os.environ['CHAT_ID'],
+                      'text': mesaj[i:i+3500]
+                  },
+                  timeout=30
+              )
               r.raise_for_status()
               assert r.json().get('ok')
-          url = os.environ['URL'].rstrip('/').rsplit('/',1)[0]+'/sendPhoto'
+
+          url = os.environ['URL'].rstrip('/').rsplit('/',1)[0] + '/sendPhoto'
+
           with open('tekkekoy_risk_haritasi.png','rb') as foto:
-              r = requests.post(url,data={'chat_id':os.environ['CHAT_ID'],'caption':'Tekkekoy Guncel Biyolojik Risk Haritasi'},files={'photo':foto},timeout=60)
+              r = requests.post(
+                  url,
+                  data={
+                      'chat_id': os.environ['CHAT_ID'],
+                      'caption': 'Tekkekoy Guncel Biyolojik Risk Haritasi'
+                  },
+                  files={'photo':foto},
+                  timeout=60
+              )
+
           r.raise_for_status()
           assert r.json().get('ok')
+
   deploy:
     needs: rapor
     runs-on: ubuntu-latest
