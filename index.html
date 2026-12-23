@@ -19,6 +19,14 @@ header {
   padding: 20px;
 }
 main { padding: 12px; }
+.risk-baslik {
+  color: #1b5e20;
+  font-size: 22px;
+}
+.risk-aciklama {
+  color: #444;
+  font-size: 15px;
+}
 #bugun {
   font-size: 20px;
   font-weight: bold;
@@ -97,9 +105,20 @@ main { padding: 12px; }
 </header>
 <main>
 <h2>Üretici Bilgilendirme Portalı</h2>
+
+<h2 class="risk-baslik">
+Kahverengi Kokarca (<i>Halyomorpha halys</i>)
+Biyolojik Risk Erken Uyarı Haritası
+</h2>
+
+<p class="risk-aciklama">
+Meteorolojik koşullara ve biyolojik gelişim modeline göre tahmini risk düzeyini gösterir.
+</p>
+
 <p id="bugun"></p>
 <p id="guncelleme">Güncelleme bilgisi yükleniyor...</p>
 <p id="durum">Harita yükleniyor...</p>
+
 <div class="map-container">
 <div id="map"></div>
 <div class="legend">
@@ -112,6 +131,7 @@ main { padding: 12px; }
 <i style="background:#9E9E9E"></i>Değerlendirilmedi
 </div>
 </div>
+
 <p>Deneysel erken uyarı sistemi</p>
 
 <section class="ndvi-section">
@@ -149,6 +169,7 @@ function bugunuGoster() {
 }
 bugunuGoster();
 setInterval(bugunuGoster, 1000);
+
 function tarihYaz(tarih) {
   if (!tarih) return 'Belirsiz';
   const d = new Date(tarih);
@@ -168,6 +189,7 @@ function guncellemeYaz(zaman) {
   return tarihBicimi.format(d) +
     ' – Saat ' + saatBicimi.format(d);
 }
+
 const map = L.map('map').setView([41.15, 36.46], 11);
 L.tileLayer(
   'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -176,7 +198,9 @@ L.tileLayer(
     maxZoom: 19
   }
 ).addTo(map);
+
 L.control.scale({imperial:false}).addTo(map);
+
 function riskPuani(p) {
   const raw = p.Biyolojik_Puan;
   if (raw === null || raw === undefined ||
@@ -201,6 +225,7 @@ function riskSinifi(n) {
   if (n <= 80) return 'Yüksek';
   return 'Çok yüksek';
 }
+
 fetch('./tekkekoy_gunluk_harita.geojson', {
   cache: 'no-store'
 })
@@ -247,16 +272,20 @@ fetch('./tekkekoy_gunluk_harita.geojson', {
       layer.bindPopup(popup);
     }
   }).addTo(map);
+
   if (layer.getBounds().isValid()) {
     map.fitBounds(layer.getBounds(), {
       padding: [20, 20]
     });
   }
+
   document.getElementById('guncelleme').textContent =
     'Son veri güncellemesi: ' +
     guncellemeYaz(data.Guncelleme_Zamani);
+
   const veriTarihi =
     data.features[0]?.properties?.Tarih;
+
   document.getElementById('durum').textContent =
     'İzleme noktası: ' + data.features.length +
     (tarihYaz(veriTarihi) !== tarihBicimi.format(new Date())
