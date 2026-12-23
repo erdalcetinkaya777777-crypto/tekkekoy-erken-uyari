@@ -47,73 +47,53 @@ jobs:
             git push
           fi
 
-      - run: python saatlik_bildirim.py
+      - name: Biyolojik risk hesaplama
+        run: python saatlik_bildirim.py
 
-      - run: python otomatik_harita.py
+      - name: Otomatik harita
+        run: python otomatik_harita.py
 
       - name: Web haritasi
         shell: python
         run: |
-          import pandas as pd
           import json
           import shutil
+          import pandas as pd
           from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
 
-          d = pd.read_csv('tekkekoy_biyolojik_risk.csv')
-          features = []
+          kaynak = Path('tekkekoy_gunluk_harita.geojson')
+          veri = json.loads(kaynak.read_text(encoding='utf-8'))
+          features = veri['features']
 
-          for p in json.loads(d.to_json(orient='records', force_ascii=False)):
-              t = pd.Timestamp(p['Saat'])
-              if pd.isna(t):
-                  raise ValueError('Gecersiz veri tarihi')
-              if t.tzinfo is not None:
-                  t = t.tz_convert('Europe/Istanbul')
+          if len(features) != 50:
+              raise ValueError('50 izleme noktasi gerekli.')
 
-              p['Tarih'] = t.strftime('%Y-%m-%d %H:%M')
-              s = p.get('Biyolojik_Puan')
+          bugun = datetime.now(ZoneInfo('Europe/Istanbul')).date()
 
-              p['Kritik_Uyari'] = 'Degerlendirilmedi' if s is None or not 0 <= s <= 100 else ['Cok dusuk','Dusuk','Orta','Yuksek','Cok yuksek'][min(int(s//20),4)]
-
-              for hedef, kaynaklar in {'Sicaklik_Ort_C':['Sicaklik_C','Sicaklik'],'Nem_Ort_yuzde':['Nem','Nem_yuzde'],'Yagis_Toplam_mm':['Yagis_mm'],'Ruzgar_Ort_kmh':['Ruzgar_kmh']}.items():
-                  p[hedef] = next((p[k] for k in kaynaklar if p.get(k) is not None), p.get(hedef))
-
-              features.append({
-                  'type': 'Feature',
-                  'geometry': {
-                      'type': 'Point',
-                      'coordinates': [
-                          float(p['Boylam']),
-                          float(p['Enlem'])
-                      ]
-                  },
-                  'properties': p
-              })
-
-          if not features:
-              raise ValueError('Harita verisi bos')
+          for f in features:
+              t = pd.Timestamp(f['properties']['Tarih'])
+              if pd.isna(t) or t.date() != bugun:
+                  raise ValueError('Harita verisi guncel degil.')
 
           Path('web').mkdir(exist_ok=True)
 
-          Path('web/tekkekoy_gunluk_harita.geojson').write_text(
-              json.dumps(
-                  {'type':'FeatureCollection','features':features},
-                  ensure_ascii=False,
-                  allow_nan=False
-              ),
-              encoding='utf-8'
-          )
-
           for f in [
               'index.html',
+              'tekkekoy_gunluk_harita.geojson',
+              'tekkekoy_saatlik_harita.geojson',
               'tekkekoy_risk_haritasi.png',
               'saatlik_rapor.txt',
               'ndvi.html',
               'NDVI_Guncel (7).png',
               'tekkekoy_ndvi_harita.geojson'
           ]:
-              shutil.copy(f, 'web')
+              shutil.copy2(f, 'web')
 
-          print('Biyolojik risk ve NDVI portal dosyalari hazirlandi.')
+          print('Toplam izleme noktasi:', len(features))
+          print('Guncelleme:', veri.get('Guncelleme_Zamani'))
+          print('Portal dosyalari hazirlandi.')
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -152,7 +132,7 @@ jobs:
                       'chat_id': os.environ['CHAT_ID'],
                       'caption': 'Tekkekoy Guncel Biyolojik Risk Haritasi'
                   },
-                  files={'photo':foto},
+                  files={'photo': foto},
                   timeout=60
               )
 
@@ -164,5 +144,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+
     steps:
       - uses: actions/deploy-pages@v4
