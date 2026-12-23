@@ -18,7 +18,12 @@ header {
   color: white;
   padding: 20px;
 }
-main { padding: 12px; }
+main {
+  padding: 12px;
+}
+.map-container {
+  position: relative;
+}
 #map {
   height: 65vh;
   min-height: 350px;
@@ -26,11 +31,18 @@ main { padding: 12px; }
   border-radius: 8px;
 }
 .legend {
+  position: absolute;
+  bottom: 30px;
+  right: 10px;
+  z-index: 1000;
   background: white;
-  padding: 12px;
+  color: #222;
+  padding: 10px;
+  border: 1px solid #555;
   border-radius: 6px;
   box-shadow: 0 1px 5px #999;
   text-align: left;
+  font-size: 12px;
   line-height: 23px;
 }
 .legend i {
@@ -48,10 +60,25 @@ main { padding: 12px; }
 <h1>Tekkeköy Erken Uyarı Sistemi</h1>
 <p>Kahverengi Kokarca İzleme ve Risk Değerlendirme</p>
 </header>
+
 <main>
 <h2>Üretici Bilgilendirme Portalı</h2>
 <p id="durum">Harita yükleniyor...</p>
+
+<div class="map-container">
 <div id="map"></div>
+
+<div class="legend">
+<strong>Biyolojik Risk Skalası</strong><br>
+<i style="background:#16803C"></i>0–20 Çok düşük<br>
+<i style="background:#8BC34A"></i>20–40 Düşük<br>
+<i style="background:#FDD835"></i>40–60 Orta<br>
+<i style="background:#FB8C00"></i>60–80 Yüksek<br>
+<i style="background:#D32F2F"></i>80–100 Çok yüksek<br>
+<i style="background:#9E9E9E"></i>Değerlendirilmedi
+</div>
+
+</div>
 <p>Deneysel erken uyarı sistemi</p>
 </main>
 
@@ -74,7 +101,9 @@ function riskPuani(p) {
   const raw = p.Biyolojik_Puan;
   if (raw === null || raw === undefined ||
       String(raw).trim() === '') return null;
+
   const n = Number(raw);
+
   return Number.isFinite(n) && n >= 0 && n <= 100
     ? n : null;
 }
@@ -96,24 +125,6 @@ function riskSinifi(n) {
   if (n <= 80) return 'Yüksek';
   return 'Çok yüksek';
 }
-
-const legend = L.control({position:'bottomright'});
-
-legend.onAdd = function() {
-  const div = L.DomUtil.create('div', 'legend');
-  div.innerHTML = `
-    <strong>Biyolojik Risk</strong><br>
-    <i style="background:#16803C"></i>0–20 Çok düşük<br>
-    <i style="background:#8BC34A"></i>20–40 Düşük<br>
-    <i style="background:#FDD835"></i>40–60 Orta<br>
-    <i style="background:#FB8C00"></i>60–80 Yüksek<br>
-    <i style="background:#D32F2F"></i>80–100 Çok yüksek<br>
-    <i style="background:#9E9E9E"></i>Değerlendirilmedi
-  `;
-  return div;
-};
-
-legend.addTo(map);
 
 fetch('./tekkekoy_gunluk_harita.geojson', {
   cache: 'no-store'
@@ -138,6 +149,7 @@ fetch('./tekkekoy_gunluk_harita.geojson', {
       }),
 
     onEachFeature: (feature, layer) => {
+
       const p = feature.properties || {};
       const n = riskPuani(p);
       const popup = document.createElement('div');
