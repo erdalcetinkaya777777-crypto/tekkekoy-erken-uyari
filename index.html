@@ -1,14 +1,276 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekkeköy Erken Uyarı Sistemi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f8e9;
+  text-align: center;
+  margin: 0;
+}
+header {
+  background: #1b5e20;
+  color: white;
+  padding: 20px;
+}
+main { padding: 12px; }
+#bugun {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b5e20;
+}
+#guncelleme {
+  font-size: 15px;
+  color: #444;
+}
+.map-container {
+  position: relative;
+}
+#map {
+  height: 65vh;
+  min-height: 350px;
+  border: 2px solid #1b5e20;
+  border-radius: 8px;
+}
+.legend {
+  position: absolute;
+  bottom: 30px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  color: #222;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px #999;
+  text-align: left;
+  font-size: 12px;
+  line-height: 23px;
+}
+.legend i {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border: 1px solid #555;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Tekkeköy Erken Uyarı Sistemi</h1>
+<p>Kahverengi Kokarca İzleme ve Risk Değerlendirme</p>
+</header>
+
+<main>
+<h2>Üretici Bilgilendirme Portalı</h2>
+
+<p id="bugun"></p>
+<p id="guncelleme">Güncelleme bilgisi yükleniyor...</p>
+<p id="durum">Harita yükleniyor...</p>
+
+<div class="map-container">
+<div id="map"></div>
+
+<div class="legend">
+<strong>Biyolojik Risk Skalası</strong><br>
+<i style="background:#16803C"></i>0–20 Çok düşük<br>
+<i style="background:#8BC34A"></i>20–40 Düşük<br>
+<i style="background:#FDD835"></i>40–60 Orta<br>
+<i style="background:#FB8C00"></i>60–80 Yüksek<br>
+<i style="background:#D32F2F"></i>80–100 Çok yüksek<br>
+<i style="background:#9E9E9E"></i>Değerlendirilmedi
+</div>
+</div>
+
+<p>Deneysel erken uyarı sistemi</p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const tarihBicimi = new Intl.DateTimeFormat('tr-TR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Istanbul'
+});
+
+const saatBicimi = new Intl.DateTimeFormat('tr-TR', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'Europe/Istanbul'
+});
+
 function bugunuGoster() {
   const simdi = new Date();
-
-  const saat = simdi.toLocaleTimeString('tr-TR', {
-    timeZone: 'Europe/Istanbul',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  });
-
   document.getElementById('bugun').textContent =
-    tarihBicimi.format(simdi) + ' – Saat ' + saat;
+    tarihBicimi.format(simdi) +
+    ' – Saat ' + saatBicimi.format(simdi);
 }
+
+bugunuGoster();
+setInterval(bugunuGoster, 1000);
+
+function tarihYaz(tarih) {
+  if (!tarih) return 'Belirsiz';
+  const d = new Date(tarih);
+  return Number.isNaN(d.getTime())
+    ? 'Belirsiz'
+    : tarihBicimi.format(d);
+}
+
+function guncellemeYaz(zaman) {
+  if (!zaman) return 'Henüz kaydedilmedi';
+
+  if (!/T\d{2}:\d{2}.*(Z|[+-]\d{2}:\d{2})$/.test(String(zaman))) {
+    return 'Kesin güncelleme saati kaydedilmedi';
+  }
+
+  const d = new Date(zaman);
+
+  if (Number.isNaN(d.getTime())) {
+    return 'Belirsiz';
+  }
+
+  return tarihBicimi.format(d) +
+    ' – Saat ' + saatBicimi.format(d);
+}
+
+const map = L.map('map').setView([41.15, 36.46], 11);
+
+L.tileLayer(
+  'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }
+).addTo(map);
+
+L.control.scale({imperial:false}).addTo(map);
+
+function riskPuani(p) {
+  const raw = p.Biyolojik_Puan;
+
+  if (raw === null || raw === undefined ||
+      String(raw).trim() === '') return null;
+
+  const n = Number(raw);
+
+  return Number.isFinite(n) && n >= 0 && n <= 100
+    ? n : null;
+}
+
+function riskRengi(n) {
+  if (n === null) return '#9E9E9E';
+  if (n <= 20) return '#16803C';
+  if (n <= 40) return '#8BC34A';
+  if (n <= 60) return '#FDD835';
+  if (n <= 80) return '#FB8C00';
+  return '#D32F2F';
+}
+
+function riskSinifi(n) {
+  if (n === null) return 'Değerlendirilmedi';
+  if (n <= 20) return 'Çok düşük';
+  if (n <= 40) return 'Düşük';
+  if (n <= 60) return 'Orta';
+  if (n <= 80) return 'Yüksek';
+  return 'Çok yüksek';
+}
+
+fetch('./tekkekoy_gunluk_harita.geojson', {
+  cache: 'no-store'
+})
+.then(response => {
+  if (!response.ok) {
+    throw new Error('Veri bulunamadı');
+  }
+  return response.json();
+})
+.then(data => {
+
+  const layer = L.geoJSON(data, {
+
+    pointToLayer: (feature, latlng) =>
+      L.circleMarker(latlng, {
+        radius: 8,
+        color: '#444444',
+        fillColor: riskRengi(
+          riskPuani(feature.properties || {})
+        ),
+        fillOpacity: 0.9,
+        weight: 1
+      }),
+
+    onEachFeature: (feature, layer) => {
+
+      const p = feature.properties || {};
+      const n = riskPuani(p);
+      const popup = document.createElement('div');
+
+      const rows = [
+        p.Yerlesim || p.Nokta_ID,
+        'Veri tarihi: ' + tarihYaz(p.Tarih),
+        'Sıcaklık: ' + p.Sicaklik_Ort_C + ' °C',
+        'Nem: %' + p.Nem_Ort_yuzde,
+        'Yağış: ' + p.Yagis_Toplam_mm + ' mm',
+        'Rüzgâr: ' + p.Ruzgar_Ort_kmh + ' km/sa',
+        'Derece-gün: ' + p.Derece_Gun,
+        'Biyolojik puan: ' +
+          (n === null ? 'Veri yok' : n.toFixed(2)),
+        'Biyolojik risk: ' + riskSinifi(n),
+        'Risk uyarısı: ' + p.Kritik_Uyari
+      ];
+
+      rows.forEach(value => {
+        const row = document.createElement('div');
+        row.textContent = value;
+        popup.appendChild(row);
+      });
+
+      layer.bindPopup(popup);
+    }
+
+  }).addTo(map);
+
+  if (layer.getBounds().isValid()) {
+    map.fitBounds(layer.getBounds(), {
+      padding: [20, 20]
+    });
+  }
+
+  document.getElementById('guncelleme').textContent =
+    'Son veri güncellemesi: ' +
+    guncellemeYaz(data.Guncelleme_Zamani);
+
+  const veriTarihi =
+    data.features[0]?.properties?.Tarih;
+
+  document.getElementById('durum').textContent =
+    'İzleme noktası: ' + data.features.length +
+    (tarihYaz(veriTarihi) !== tarihBicimi.format(new Date())
+      ? ' | Dikkat: Veriler güncel olmayabilir.'
+      : '');
+
+})
+.catch(() => {
+  document.getElementById('durum').textContent =
+    'Harita verileri yüklenemedi.';
+
+  document.getElementById('guncelleme').textContent =
+    'Son veri güncellemesi: Belirsiz';
+});
+
+</script>
+</body>
+</html>
