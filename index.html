@@ -21,6 +21,11 @@ header {
 main {
   padding: 12px;
 }
+#bugun {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1b5e20;
+}
 .map-container {
   position: relative;
 }
@@ -60,14 +65,13 @@ main {
 <h1>Tekkeköy Erken Uyarı Sistemi</h1>
 <p>Kahverengi Kokarca İzleme ve Risk Değerlendirme</p>
 </header>
-
 <main>
 <h2>Üretici Bilgilendirme Portalı</h2>
+<p id="bugun"></p>
 <p id="durum">Harita yükleniyor...</p>
 
 <div class="map-container">
 <div id="map"></div>
-
 <div class="legend">
 <strong>Biyolojik Risk Skalası</strong><br>
 <i style="background:#16803C"></i>0–20 Çok düşük<br>
@@ -77,13 +81,36 @@ main {
 <i style="background:#D32F2F"></i>80–100 Çok yüksek<br>
 <i style="background:#9E9E9E"></i>Değerlendirilmedi
 </div>
-
 </div>
+
 <p>Deneysel erken uyarı sistemi</p>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+
+const tarihBicimi = new Intl.DateTimeFormat('tr-TR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Istanbul'
+});
+
+function bugunuGoster() {
+  document.getElementById('bugun').textContent =
+    tarihBicimi.format(new Date());
+}
+
+bugunuGoster();
+setInterval(bugunuGoster, 60000);
+
+function tarihYaz(tarih) {
+  if (!tarih) return 'Belirsiz';
+  const d = new Date(tarih);
+  return Number.isNaN(d.getTime())
+    ? String(tarih)
+    : tarihBicimi.format(d);
+}
 
 const map = L.map('map').setView([41.15, 36.46], 11);
 
@@ -101,9 +128,7 @@ function riskPuani(p) {
   const raw = p.Biyolojik_Puan;
   if (raw === null || raw === undefined ||
       String(raw).trim() === '') return null;
-
   const n = Number(raw);
-
   return Number.isFinite(n) && n >= 0 && n <= 100
     ? n : null;
 }
@@ -149,14 +174,13 @@ fetch('./tekkekoy_gunluk_harita.geojson', {
       }),
 
     onEachFeature: (feature, layer) => {
-
       const p = feature.properties || {};
       const n = riskPuani(p);
       const popup = document.createElement('div');
 
       const rows = [
         p.Yerlesim || p.Nokta_ID,
-        'Tarih: ' + p.Tarih,
+        'Tarih: ' + tarihYaz(p.Tarih),
         'Sıcaklık: ' + p.Sicaklik_Ort_C + ' °C',
         'Nem: %' + p.Nem_Ort_yuzde,
         'Yağış: ' + p.Yagis_Toplam_mm + ' mm',
@@ -186,8 +210,9 @@ fetch('./tekkekoy_gunluk_harita.geojson', {
 
   document.getElementById('durum').textContent =
     'Veri tarihi: ' +
-    (data.features[0]?.properties?.Tarih || 'Belirsiz') +
+    tarihYaz(data.features[0]?.properties?.Tarih) +
     ' | İzleme noktası: ' + data.features.length;
+
 })
 .catch(() => {
   document.getElementById('durum').textContent =
