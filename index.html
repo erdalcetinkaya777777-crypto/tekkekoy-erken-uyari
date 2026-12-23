@@ -19,20 +19,6 @@ header {
   padding: 20px;
 }
 main { padding: 12px; }
-.ndvi-button {
-  display: inline-block;
-  background: #2e7d32;
-  color: white;
-  padding: 14px 24px;
-  margin: 10px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 17px;
-}
-.ndvi-button:hover {
-  background: #1b5e20;
-}
 #bugun {
   font-size: 20px;
   font-weight: bold;
@@ -74,6 +60,34 @@ main { padding: 12px; }
   vertical-align: middle;
   border: 1px solid #555;
 }
+.ndvi-section {
+  margin-top: 30px;
+  padding: 20px;
+  border-top: 2px solid #1b5e20;
+  background: #ffffff;
+  border-radius: 8px;
+}
+.ndvi-section h2 {
+  color: #1b5e20;
+}
+.ndvi-button {
+  display: inline-block;
+  background: #2e7d32;
+  color: white;
+  padding: 14px 24px;
+  margin: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 17px;
+}
+.ndvi-button:hover {
+  background: #1b5e20;
+}
+.ndvi-note {
+  color: #555;
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
@@ -83,11 +97,6 @@ main { padding: 12px; }
 </header>
 <main>
 <h2>Üretici Bilgilendirme Portalı</h2>
-
-<a class="ndvi-button" href="./ndvi.html">
-🌿 Sentinel-2 NDVI Haritası
-</a>
-
 <p id="bugun"></p>
 <p id="guncelleme">Güncelleme bilgisi yükleniyor...</p>
 <p id="durum">Harita yükleniyor...</p>
@@ -104,6 +113,19 @@ main { padding: 12px; }
 </div>
 </div>
 <p>Deneysel erken uyarı sistemi</p>
+
+<section class="ndvi-section">
+<h2>Bitki Örtüsü ve Uydu İzleme</h2>
+<p>Sentinel-2 uydu verileri ile bitki örtüsünün izlenmesi.</p>
+<a class="ndvi-button" href="./ndvi.html">
+🌿 Sentinel-2 NDVI Haritası
+</a>
+<p class="ndvi-note">
+Bu harita doğrudan kahverengi kokarca riskini göstermez.
+Bitki örtüsünün yeşillik durumunu değerlendirmek amacıyla hazırlanmıştır.
+</p>
+</section>
+
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
