@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tekkeköy NDVI Haritası</title>
+<title>Tekkeköy Sentinel-2 NDVI Haritası</title>
 <style>
 body {
   margin: 0;
@@ -18,8 +19,10 @@ header {
 }
 img {
   width: 98%;
+  max-width: 1400px;
   height: auto;
   margin-top: 15px;
+  border-radius: 8px;
 }
 a {
   display: inline-block;
@@ -30,13 +33,44 @@ a {
   border-radius: 8px;
   text-decoration: none;
 }
+.aciklama {
+  padding: 10px;
+  color: #444;
+}
+#hata {
+  color: #b71c1c;
+  padding: 15px;
+}
 </style>
 </head>
 <body>
+
 <header>
 <h2>Tekkeköy Sentinel-2 NDVI Haritası</h2>
+<p>Bitki Örtüsü ve Uydu İzleme Sistemi</p>
 </header>
-<a href="index.html">Ana Sayfaya Dön</a>
-<img src="NDVI_Guncel%20(7).webp" alt="NDVI Haritası">
+
+<a href="./index.html">Ana Sayfaya Dön</a>
+
+<p class="aciklama">
+Sentinel-2 uydu verilerine göre bitki örtüsünün
+yeşillik durumunu gösterir.
+</p>
+
+<img
+  src="./NDVI_Guncel%20%287%29.webp"
+  alt="Tekkeköy NDVI Haritası"
+  onerror="this.style.display='none'; document.getElementById('hata').hidden=false;"
+>
+
+<p id="hata" hidden>
+NDVI haritası yüklenemedi.
+Görsel dosyasının adı ve konumu kontrol edilmelidir.
+</p>
+
+<p class="aciklama">
+Bu harita doğrudan kahverengi kokarca riskini göstermez.
+</p>
+
 </body>
 </html>
