@@ -6,9 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekkeköy Sentinel-2 NDVI Haritası</title>
 
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <style>
@@ -25,12 +23,12 @@ header {
 }
 #map {
   width: 98%;
-  height: 70vh;
+  height: 72vh;
   margin: 10px auto;
   border: 3px solid #c62828;
   box-sizing: border-box;
 }
-a.buton {
+.buton {
   display: inline-block;
   background: #2e7d32;
   color: white;
@@ -39,12 +37,30 @@ a.buton {
   border-radius: 8px;
   text-decoration: none;
 }
+.mahalle-etiketi {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+.mahalle-yazi {
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow:
+    -1px -1px 2px black,
+     1px -1px 2px black,
+    -1px 1px 2px black,
+     1px 1px 2px black;
+}
 .legend {
   background: white;
-  padding: 12px;
+  padding: 10px;
   text-align: left;
   border-radius: 6px;
-  line-height: 24px;
+  line-height: 23px;
+  font-size: 12px;
 }
 .legend i {
   display: inline-block;
@@ -55,18 +71,13 @@ a.buton {
 .kuzey {
   background: white;
   padding: 8px;
-  font-weight: bold;
   font-size: 22px;
-}
-.yerlesim-etiketi {
-  background: rgba(255,255,255,0.9);
-  color: #111;
-  border: none;
-  border-radius: 3px;
-  box-shadow: none;
-  font-size: 12px;
   font-weight: bold;
-  padding: 2px 4px;
+}
+#durum {
+  color: #1b5e20;
+  font-weight: bold;
+  padding: 8px;
 }
 </style>
 </head>
@@ -78,22 +89,17 @@ a.buton {
 <p>Bitki Örtüsü ve Uydu İzleme Sistemi</p>
 </header>
 
-<a class="buton" href="./index.html">
-Ana Sayfaya Dön
-</a>
+<a class="buton" href="./index.html">Ana Sayfaya Dön</a>
 
-<p id="durum">NDVI verileri yükleniyor...</p>
+<p id="durum">Veriler yükleniyor...</p>
 
 <div id="map"></div>
 
-<p>
-Bu harita bitki örtüsünün yeşillik durumunu gösterir.
-Doğrudan kahverengi kokarca riskini göstermez.
-</p>
+<p>Bu harita bitki örtüsünün yeşillik durumunu gösterir. Doğrudan kahverengi kokarca riskini göstermez.</p>
 
 <script>
 
-const map = L.map('map').setView([41.21, 36.46], 11);
+const map = L.map('map').setView([41.15, 36.46], 11);
 
 L.tileLayer(
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -103,8 +109,20 @@ L.tileLayer(
   }
 ).addTo(map);
 
+map.createPane('mahalleIsimleri');
+map.getPane('mahalleIsimleri').style.zIndex = 650;
+map.getPane('mahalleIsimleri').style.pointerEvents = 'none';
+
+const noktalar = L.layerGroup().addTo(map);
+const isimler = L.layerGroup().addTo(map);
+
+L.control.layers(null, {
+  'NDVI noktaları': noktalar,
+  'Mahalle isimleri': isimler
+}).addTo(map);
+
 function renk(v) {
-  if (v === null || v === undefined || v === '' ||
+  if (v == null || v === '' ||
       !Number.isFinite(Number(v))) return '#9e9e9e';
 
   v = Number(v);
@@ -116,18 +134,18 @@ function renk(v) {
   return '#004d00';
 }
 
-const legend = L.control({position: 'bottomright'});
+const legend = L.control({position:'bottomright'});
 
 legend.onAdd = function() {
-  const div = L.DomUtil.create('div', 'legend');
+  const div = L.DomUtil.create('div','legend');
 
   div.innerHTML = `
     <b>NDVI Yeşillik İndeksi</b><br>
-    <i style="background:#e8e5d5"></i> Çok düşük (&lt;0.2)<br>
-    <i style="background:#c5e1a5"></i> Düşük (0.2–0.4)<br>
-    <i style="background:#7cb342"></i> Orta (0.4–0.6)<br>
-    <i style="background:#388e3c"></i> Yüksek (0.6–0.8)<br>
-    <i style="background:#004d00"></i> Çok yüksek (≥0.8)<br>
+    <i style="background:#e8e5d5"></i> Çok düşük<br>
+    <i style="background:#c5e1a5"></i> Düşük<br>
+    <i style="background:#7cb342"></i> Orta<br>
+    <i style="background:#388e3c"></i> Yüksek<br>
+    <i style="background:#004d00"></i> Çok yüksek<br>
     <i style="background:#9e9e9e"></i> Veri yok
   `;
 
@@ -151,10 +169,26 @@ kuzey.onAdd = function() {
 
 kuzey.addTo(map);
 
-let katman;
+let ilkYukleme = true;
+
+function tarihYaz(t) {
+  if (!t) return 'Veri yok';
+
+  const d = new Date(t + 'T12:00:00');
+
+  return Number.isNaN(d.getTime())
+    ? t
+    : d.toLocaleDateString('tr-TR', {
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+      });
+}
 
 async function guncelle() {
+
   try {
+
     const response = await fetch(
       './tekkekoy_ndvi_harita.geojson?t=' + Date.now(),
       {cache:'no-store'}
@@ -164,90 +198,147 @@ async function guncelle() {
 
     const data = await response.json();
 
-    const yeniKatman = L.geoJSON(data, {
-      pointToLayer: function(feature, latlng) {
-        return L.circleMarker(latlng, {
-          radius: 7,
-          color: '#ffffff',
-          weight: 1.5,
-          fillColor: renk(feature.properties.NDVI),
-          fillOpacity: 0.95
-        });
-      },
+    const yeniNoktalar = [];
+    const yeniIsimler = [];
+    const koordinatlar = [];
+    const tarihler = [];
 
-      onEachFeature: function(feature, layer) {
-        const p = feature.properties;
+    let gecerli = 0;
+    let eksik = 0;
 
-        const isim = String(
-          p.Yerlesim || p.Nokta_ID || ''
+    data.features.forEach(function(f) {
+
+      const p = f.properties || {};
+      const c = f.geometry.coordinates;
+
+      const lat = Number(c[1]);
+      const lon = Number(c[0]);
+
+      if (!Number.isFinite(lat) ||
+          !Number.isFinite(lon)) return;
+
+      const isim = String(
+        p.Yerlesim || p.Nokta_ID || ''
+      ).trim();
+
+      const v = p.NDVI;
+
+      const veriVar = v != null &&
+        v !== '' && Number.isFinite(Number(v));
+
+      if (veriVar) {
+        gecerli++;
+        if (p.Tarih) tarihler.push(p.Tarih);
+      } else {
+        eksik++;
+      }
+
+      koordinatlar.push([lat,lon]);
+
+      const nokta = L.circleMarker([lat,lon], {
+        radius: 7,
+        color: 'white',
+        weight: 1.5,
+        fillColor: renk(v),
+        fillOpacity: 0.95
+      });
+
+      const popup = document.createElement('div');
+
+      const bilgiler = [
+        isim,
+        'NDVI: ' + (
+          veriVar ? Number(v).toFixed(3) : 'Veri yok'
+        ),
+        'Uydu çekim tarihi: ' + tarihYaz(p.Tarih),
+        'Veri yaşı: ' + (
+          p.Veri_Yasi_Gun != null
+          ? p.Veri_Yasi_Gun + ' gün'
+          : 'Bilinmiyor'
+        ),
+        'Kalite: ' + (p.Kalite || 'Bilinmiyor')
+      ];
+
+      bilgiler.forEach(function(bilgi) {
+        const satir = document.createElement('div');
+        satir.textContent = bilgi;
+        popup.appendChild(satir);
+      });
+
+      nokta.bindPopup(popup);
+      yeniNoktalar.push(nokta);
+
+      if (isim && !/^[GM]\d+$/i.test(isim)) {
+
+        const yazi = document.createElement('div');
+        yazi.className = 'mahalle-yazi';
+        yazi.textContent = isim;
+
+        yeniIsimler.push(
+          L.marker([lat,lon], {
+            pane: 'mahalleIsimleri',
+            interactive: false,
+            keyboard: false,
+            icon: L.divIcon({
+              className: 'mahalle-etiketi',
+              html: yazi,
+              iconSize: [140,20],
+              iconAnchor: [70,28]
+            })
+          })
         );
-
-        const icerik = document.createElement('div');
-        const baslik = document.createElement('strong');
-
-        baslik.textContent = isim;
-        icerik.appendChild(baslik);
-        icerik.appendChild(document.createElement('br'));
-
-        const v = p.NDVI;
-
-        const deger = v !== null && v !== undefined &&
-          v !== '' && Number.isFinite(Number(v))
-          ? Number(v).toFixed(3) : 'Veri yok';
-
-        icerik.appendChild(
-          document.createTextNode('NDVI: ' + deger)
-        );
-
-        layer.bindPopup(icerik);
-
-        const etiket = document.createElement('span');
-        etiket.textContent = isim;
-
-        layer.bindTooltip(etiket, {
-          permanent: true,
-          direction: 'top',
-          offset: [0, -8],
-          opacity: 1,
-          className: 'yerlesim-etiketi'
-        });
       }
     });
 
-    const ilkYukleme = !katman;
+    noktalar.clearLayers();
+    isimler.clearLayers();
 
-    if (katman) map.removeLayer(katman);
+    yeniNoktalar.forEach(n => noktalar.addLayer(n));
+    yeniIsimler.forEach(n => isimler.addLayer(n));
 
-    katman = yeniKatman.addTo(map);
-
-    if (ilkYukleme && katman.getBounds().isValid()) {
-      map.fitBounds(katman.getBounds(), {
-        padding: [30,30]
-      });
+    if (ilkYukleme && koordinatlar.length) {
+      map.fitBounds(
+        L.latLngBounds(koordinatlar),
+        {padding:[35,35]}
+      );
+      ilkYukleme = false;
     }
 
-    const saat = new Date().toLocaleString('tr-TR', {
+    const simdi = new Date();
+
+    const tarih = simdi.toLocaleDateString('tr-TR', {
       timeZone:'Europe/Istanbul',
       day:'numeric',
       month:'long',
-      year:'numeric',
+      year:'numeric'
+    });
+
+    const saat = simdi.toLocaleTimeString('tr-TR', {
+      timeZone:'Europe/Istanbul',
       hour:'2-digit',
       minute:'2-digit'
     });
 
+    tarihler.sort();
+
     document.getElementById('durum').textContent =
       'İzleme noktası: ' + data.features.length +
-      ' | Son veri kontrolü: ' + saat;
+      ' | Geçerli NDVI: ' + gecerli +
+      ' | Eksik: ' + eksik +
+      ' | Yerleşim etiketi: ' + yeniIsimler.length +
+      ' | En yeni uydu verisi: ' +
+      tarihYaz(tarihler[tarihler.length-1]) +
+      ' | Son kontrol: ' + tarih + ' – Saat ' + saat;
 
-  } catch (error) {
+  } catch(error) {
     document.getElementById('durum').textContent =
-      'NDVI verileri alınamadı. Daha sonra tekrar denenecek.';
+      'NDVI verileri alınamadı. Tekrar denenecek.';
+    console.error(error);
   }
 }
 
 guncelle();
-
-setInterval(guncelle, 300000);
+setInterval(guncelle,300000);
 
 </script>
 </body>
