@@ -27,7 +27,7 @@ header {
   width: 98%;
   height: 70vh;
   margin: 10px auto;
-  border: 2px solid #c62828;
+  border: 3px solid #c62828;
   box-sizing: border-box;
 }
 a.buton {
@@ -57,6 +57,16 @@ a.buton {
   padding: 8px;
   font-weight: bold;
   font-size: 22px;
+}
+.yerlesim-etiketi {
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 4px;
 }
 </style>
 </head>
@@ -157,7 +167,7 @@ async function guncelle() {
     const yeniKatman = L.geoJSON(data, {
       pointToLayer: function(feature, latlng) {
         return L.circleMarker(latlng, {
-          radius: 9,
+          radius: 7,
           color: '#ffffff',
           weight: 1.5,
           fillColor: renk(feature.properties.NDVI),
@@ -167,14 +177,20 @@ async function guncelle() {
 
       onEachFeature: function(feature, layer) {
         const p = feature.properties;
+
+        const isim = String(
+          p.Yerlesim || p.Nokta_ID || ''
+        );
+
         const icerik = document.createElement('div');
         const baslik = document.createElement('strong');
 
-        baslik.textContent = p.Yerlesim || p.Nokta_ID || '';
+        baslik.textContent = isim;
         icerik.appendChild(baslik);
         icerik.appendChild(document.createElement('br'));
 
         const v = p.NDVI;
+
         const deger = v !== null && v !== undefined &&
           v !== '' && Number.isFinite(Number(v))
           ? Number(v).toFixed(3) : 'Veri yok';
@@ -184,6 +200,17 @@ async function guncelle() {
         );
 
         layer.bindPopup(icerik);
+
+        const etiket = document.createElement('span');
+        etiket.textContent = isim;
+
+        layer.bindTooltip(etiket, {
+          permanent: true,
+          direction: 'top',
+          offset: [0, -8],
+          opacity: 1,
+          className: 'yerlesim-etiketi'
+        });
       }
     });
 
@@ -195,7 +222,7 @@ async function guncelle() {
 
     if (ilkYukleme && katman.getBounds().isValid()) {
       map.fitBounds(katman.getBounds(), {
-        padding: [25,25]
+        padding: [30,30]
       });
     }
 
