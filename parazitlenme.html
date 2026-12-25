@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Tekkeköy Yumurta Parazitlenme Haritası</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f1f8e9;
+margin:0;
+text-align:center;
+}
+
+header{
+background:#7B1FA2;
+color:white;
+padding:20px;
+}
+
+main{padding:12px}
+
+h2{color:#7B1FA2}
+
+#bugun{
+font-size:20px;
+font-weight:bold;
+color:#7B1FA2;
+}
+
+.map-container{
+position:relative;
+}
+
+#map{
+height:65vh;
+min-height:350px;
+border:2px solid #7B1FA2;
+border-radius:8px;
+}
+
+.kuzey{
+position:absolute;
+top:15px;
+right:15px;
+z-index:1000;
+color:white;
+font-size:25px;
+font-weight:bold;
+text-shadow:1px 1px 4px black;
+pointer-events:none;
+}
+
+.legend{
+position:absolute;
+bottom:35px;
+right:10px;
+z-index:1000;
+background:white;
+padding:12px;
+border:1px solid #555;
+border-radius:6px;
+text-align:left;
+font-size:13px;
+line-height:24px;
+}
+
+.legend i{
+display:inline-block;
+width:16px;
+height:16px;
+margin-right:6px;
+border:1px solid #555;
+vertical-align:middle;
+}
+
+.ozet{
+background:white;
+border-radius:8px;
+padding:15px;
+margin:15px 0;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+}
+
+th{
+background:#7B1FA2;
+color:white;
+}
+
+.tablo{
+overflow-x:auto;
+}
+
+.button{
+display:inline-block;
+background:#1b5e20;
+color:white;
+padding:14px 24px;
+margin:20px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.note{
+font-size:14px;
+color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Tekkeköy Biyolojik Mücadele İzleme Sistemi</h1>
+
+<p>Kahverengi Kokarca Yumurta Parazitlenme Oranı</p>
+
+</header>
+
+<main>
+
+<h2>Yumurta Parazitlenme Oranı Haritası</h2>
+
+<p id="bugun"></p>
+
+<p id="guncelleme">
+Son veri güncellemesi: Henüz kaydedilmedi
+</p>
+
+<div class="ozet">
+
+<p>Geçerli örnekleme noktası:
+<strong id="nokta">0</strong>
+</p>
+
+<p>İncelenen yumurta paketi:
+<strong id="paket">Veri yok</strong>
+</p>
+
+<p>Toplam yumurta:
+<strong id="toplam">Veri yok</strong>
+</p>
+
+<p>Parazitlenmiş yumurta:
+<strong id="parazit">Veri yok</strong>
+</p>
+
+<p>Genel parazitlenme oranı:
+<strong id="oran">Değerlendirilmedi</strong>
+</p>
+
+</div>
+
+<div class="map-container">
+
+<div id="map"></div>
+
+<div class="kuzey">K<br>↑</div>
+
+<div class="legend">
+
+<strong>Parazitlenme Oranı</strong><br>
+
+<i style="background:#F3E5F5"></i>0–20% Çok düşük<br>
+
+<i style="background:#CE93D8"></i>20–40% Düşük<br>
+
+<i style="background:#AB47BC"></i>40–60% Orta<br>
+
+<i style="background:#7B1FA2"></i>60–80% Yüksek<br>
+
+<i style="background:#4A148C"></i>80–100% Çok yüksek<br>
+
+<i style="background:#9E9E9E"></i>Değerlendirilmedi
+
+</div>
+
+</div>
+
+<h2>Yumurta Parazitlenme Gözlem Tablosu</h2>
+
+<div class="tablo">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Mahalle</th>
+
+<th>Kontrol Tarihi</th>
+
+<th>Yumurta Paketi</th>
+
+<th>Toplam Yumurta</th>
+
+<th>Parazitlenmiş Yumurta</th>
+
+<th>Parazitlenme Oranı</th>
+
+<th>Parazitoit Türü</th>
+
+</tr>
+
+</thead>
+
+<tbody id="sayimlar">
+
+<tr>
+<td colspan="7">
+Henüz saha verisi girilmedi.
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<h2>Parazitlenme Oranı Hesaplama Yöntemi</h2>
+
+<div class="ozet">
+
+<p>
+
+Parazitlenme Oranı (%) =
+
+(Parazitlenmiş Yumurta Sayısı / Toplam Yumurta Sayısı) × 100
+
+</p>
+
+</div>
+
+<p class="note">
+
+Samuray arısı (Trissolcus japonicus) ve diğer yumurta
+parazitoitlerinin doğal biyolojik mücadele etkinliğinin
+izlenmesi amaçlanmaktadır.
+
+</p>
+
+<p class="note">
+
+Yüksek parazitlenme oranı olumlu bir biyolojik mücadele
+göstergesidir. Tek başına zararlı yoğunluğunu veya
+ilaçlama gerekliliğini belirlemez.
+
+</p>
+
+<a class="button" href="./index.html">
+
+🏠 Ana Sayfaya Dön
+
+</a>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const tarih=new Intl.DateTimeFormat('tr-TR',{
+
+day:'numeric',
+
+month:'long',
+
+year:'numeric',
+
+timeZone:'Europe/Istanbul'
+
+});
+
+const saat=new Intl.DateTimeFormat('tr-TR',{
+
+hour:'2-digit',
+
+minute:'2-digit',
+
+hourCycle:'h23',
+
+timeZone:'Europe/Istanbul'
+
+});
+
+function bugun(){
+
+const d=new Date();
+
+document.getElementById('bugun').textContent=
+
+tarih.format(d)+' – Saat '+saat.format(d);
+
+}
+
+bugun();
+
+setInterval(bugun,1000);
+
+const map=L.map('map').setView([41.15,36.46],11);
+
+L.tileLayer(
+
+'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+
+{
+
+attribution:'Imagery &copy; Esri and imagery providers',
+
+maxZoom:19
+
+}
+
+).addTo(map);
+
+L.control.scale({
+
+imperial:false
+
+}).addTo(map);
+
+const renkler=[
+
+'#F3E5F5',
+
+'#CE93D8',
+
+'#AB47BC',
+
+'#7B1FA2',
+
+'#4A148C'
+
+];
+
+function sayi(v){
+
+if(v===null||v===undefined||String(v).trim()===''){
+
+return null;
+
+}
+
+const n=Number(v);
+
+return Number.isInteger(n)&&n>=0?n:null;
+
+}
+
+function oranHesapla(p){
+
+const toplam=sayi(p.Toplam_Yumurta);
+
+const parazit=sayi(p.Parazitlenmis_Yumurta);
+
+if(toplam===null||parazit===null||
+
+toplam===0||parazit>toplam){
+
+return null;
+
+}
+
+return parazit/toplam*100;
+
+}
+
+function renk(n){
+
+if(n===null)return '#9E9E9E';
+
+return renkler[
+
+Math.max(0,Math.min(4,Math.ceil(n/20)-1))
+
+];
+
+}
+
+fetch('./parazitlenme.geojson',{cache:'no-store'})
+
+.then(r=>{
+
+if(!r.ok)throw Error('Veri bulunamadı');
+
+return r.json();
+
+})
+
+.then(data=>{
+
+const tbody=document.getElementById('sayimlar');
+
+tbody.replaceChildren();
+
+let toplamYumurta=0;
+
+let toplamParazit=0;
+
+let toplamPaket=0;
+
+let paketKaydi=0;
+
+let gecerliNokta=0;
+
+const layer=L.geoJSON(data,{
+
+pointToLayer:(f,ll)=>{
+
+const n=oranHesapla(f.properties||{});
+
+return L.circleMarker(ll,{
+
+radius:11,
+
+color:'#ffffff',
+
+weight:2,
+
+fillColor:renk(n),
+
+fillOpacity:0.95
+
+});
+
+},
+
+onEachFeature:(f,l)=>{
+
+const p=f.properties||{};
+
+const n=oranHesapla(p);
+
+const paket=sayi(p.Yumurta_Paketi);
+
+const toplam=sayi(p.Toplam_Yumurta);
+
+const parazit=sayi(p.Parazitlenmis_Yumurta);
+
+if(n!==null){
+
+toplamYumurta+=toplam;
+
+toplamParazit+=parazit;
+
+gecerliNokta++;
+
+if(paket!==null){
+
+toplamPaket+=paket;
+
+paketKaydi++;
+
+}
+
+}
+
+const bilgiler=[
+
+p.Yerlesim||'Belirsiz',
+
+p.Tarih||'Belirsiz',
+
+paket??'Veri yok',
+
+toplam??'Veri yok',
+
+parazit??'Veri yok',
+
+n===null?'Değerlendirilmedi':'%'+n.toFixed(2),
+
+p.Parazitoit_Turu||'Belirlenmedi'
+
+];
+
+const tr=document.createElement('tr');
+
+bilgiler.forEach(v=>{
+
+const td=document.createElement('td');
+
+td.textContent=v;
+
+tr.appendChild(td);
+
+});
+
+tbody.appendChild(tr);
+
+const popup=document.createElement('div');
+
+[
+
+'Mahalle: '+bilgiler[0],
+
+'Kontrol tarihi: '+bilgiler[1],
+
+'Yumurta paketi: '+bilgiler[2],
+
+'Toplam yumurta: '+bilgiler[3],
+
+'Parazitlenmiş yumurta: '+bilgiler[4],
+
+'Parazitlenme oranı: '+bilgiler[5],
+
+'Parazitoit türü: '+bilgiler[6]
+
+].forEach(v=>{
+
+const e=document.createElement('div');
+
+e.textContent=v;
+
+popup.appendChild(e);
+
+});
+
+l.bindPopup(popup);
+
+}
+
+}).addTo(map);
+
+if(layer.getBounds().isValid()){
+
+map.fitBounds(layer.getBounds(),{
+
+padding:[30,30],
+
+maxZoom:14
+
+});
+
+}
+
+document.getElementById('nokta').textContent=
+
+gecerliNokta;
+
+document.getElementById('paket').textContent=
+
+paketKaydi?toplamPaket+' adet':'Veri yok';
+
+document.getElementById('toplam').textContent=
+
+gecerliNokta?toplamYumurta+' adet':'Veri yok';
+
+document.getElementById('parazit').textContent=
+
+gecerliNokta?toplamParazit+' adet':'Veri yok';
+
+document.getElementById('oran').textContent=
+
+toplamYumurta>0?
+
+'%'+(toplamParazit/toplamYumurta*100).toFixed(2):
+
+'Değerlendirilmedi';
+
+if(data.Guncelleme_Zamani){
+
+const d=new Date(data.Guncelleme_Zamani);
+
+if(!isNaN(d.getTime())){
+
+document.getElementById('guncelleme').textContent=
+
+'Son veri güncellemesi: '+
+
+tarih.format(d)+' – Saat '+saat.format(d);
+
+}
+
+}
+
+if(!data.features.length){
+
+const tr=document.createElement('tr');
+
+const td=document.createElement('td');
+
+td.colSpan=7;
+
+td.textContent='Henüz saha verisi girilmedi.';
+
+tr.appendChild(td);
+
+tbody.appendChild(tr);
+
+}
+
+})
+
+.catch(()=>{
+
+document.getElementById('guncelleme').textContent=
+
+'Parazitlenme verileri henüz yüklenmedi veya okunamadı.';
+
+});
+
+</script>
+
+</body>
+
+</html>
