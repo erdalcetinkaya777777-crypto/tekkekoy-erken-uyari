@@ -70,6 +70,10 @@ jobs:
       - name: Otomatik harita
         run: python otomatik_harita.py
 
+      - name: 72 Saatlik Biyolojik Risk Tahmini
+        continue-on-error: true
+        run: python risk_tahmin_72saat.py
+
       - name: Web haritasi
         shell: python
         run: |
@@ -109,6 +113,15 @@ jobs:
               'saha_ozet.json'
           ]:
               shutil.copy2(f, 'web')
+
+          for f in [
+              'tahmin72.html',
+              'risk_tahmin_72saat.json'
+          ]:
+              if Path(f).exists():
+                  shutil.copy2(f, 'web')
+              else:
+                  print('UYARI: Tahmin dosyasi hazir degil:', f)
 
           print('Toplam izleme noktasi:', len(features))
           print('Guncelleme:', veri.get('Guncelleme_Zamani'))
