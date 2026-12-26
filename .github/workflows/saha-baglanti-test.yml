@@ -41,3 +41,5 @@ jobs:
         run: python3 parazitlenme_analiz.py
       - name: Yumurta Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
+      - name: Saha Risk Eslestirme
+        run: python3 saha_risk_eslestirme.py
