@@ -37,3 +37,5 @@ jobs:
         run: python3 saha_veri_guncelle.py
       - name: Feromon Tuzagi Analizi
         run: python3 feromon_analiz.py
+      - name: Yumurta Parazitlenme Analizi
+        run: python3 parazitlenme_analiz.py
