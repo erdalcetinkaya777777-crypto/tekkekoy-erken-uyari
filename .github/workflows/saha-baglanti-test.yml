@@ -35,3 +35,5 @@ jobs:
           SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
+      - name: Feromon Tuzagi Analizi
+        run: python3 feromon_analiz.py
