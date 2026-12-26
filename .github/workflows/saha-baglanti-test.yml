@@ -1,0 +1,74 @@
+name: Saha Veri Baglanti Testi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  baglanti-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Google Cloud Kimlik Dogrulama
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/787331537419/locations/global/workloadIdentityPools/github-erken-uyari/providers/github-actions
+          service_account: kokarca-saha-okuyucu@tekkekoy-erken-uyari-sistemi.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
+          access_token_lifetime: '300s'
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Google Sheets Baglanti Testi
+        env:
+          SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+          import urllib.error
+
+          sheet_id = os.environ["SHEET_ID"]
+          token = os.environ["ACCESS_TOKEN"]
+
+          if not sheet_id or not token:
+              raise SystemExit("Baglanti bilgisi eksik.")
+
+          alan = urllib.parse.quote(
+              "'Form Yanıtları 1'!A1:U1",
+              safe=""
+          )
+
+          url = (
+              "https://sheets.googleapis.com/v4/spreadsheets/"
+              + sheet_id + "/values/" + alan
+          )
+
+          request = urllib.request.Request(
+              url,
+              headers={"Authorization": "Bearer " + token}
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit("Google Sheets HTTP hata: " + str(error.code))
+
+          headers = data.get("values", [[]])[0]
+
+          if "Gözlem Türü" not in headers:
+              raise SystemExit("Beklenen saha tablosu bulunamadi.")
+
+          print("GOOGLE SHEETS BAGLANTISI BASARILI")
+          print("Sutun sayisi:", len(headers))
+          PY
