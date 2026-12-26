@@ -1,0 +1,26 @@
+
+name: 72 Saatlik Risk Tahmin Testi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tahmin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Kutuphaneleri Yukle
+        run: pip install pandas requests
+
+      - name: 72 Saatlik Risk Tahmini
+        run: python risk_tahmin_72saat.py
