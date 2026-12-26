@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - name: GitHub Dosyalarini Al
+        uses: actions/checkout@v4
+
       - name: Google Cloud Kimlik Dogrulama
         id: auth
         uses: google-github-actions/auth@v3
@@ -25,50 +28,16 @@ jobs:
           create_credentials_file: false
           export_environment_variables: false
 
-      - name: Google Sheets Baglanti Testi
+      - name: Saha Verilerini Google Sheets Uzerinden Al
         env:
-          SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import json
-          import urllib.request
-          import urllib.parse
-          import urllib.error
+          SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 saha_veri_guncelle.py
 
-          sheet_id = os.environ["SHEET_ID"]
-          token = os.environ["ACCESS_TOKEN"]
-
-          if not sheet_id or not token:
-              raise SystemExit("Baglanti bilgisi eksik.")
-
-          alan = urllib.parse.quote(
-              "'Form Yanıtları 1'!A1:U1",
-              safe=""
-          )
-
-          url = (
-              "https://sheets.googleapis.com/v4/spreadsheets/"
-              + sheet_id + "/values/" + alan
-          )
-
-          request = urllib.request.Request(
-              url,
-              headers={"Authorization": "Bearer " + token}
-          )
-
-          try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  data = json.load(response)
-          except urllib.error.HTTPError as error:
-              raise SystemExit("Google Sheets HTTP hata: " + str(error.code))
-
-          headers = data.get("values", [[]])[0]
-
-          if "Gözlem Türü" not in headers:
-              raise SystemExit("Beklenen saha tablosu bulunamadi.")
-
-          print("GOOGLE SHEETS BAGLANTISI BASARILI")
-          print("Sutun sayisi:", len(headers))
-          PY
+      - name: Saha Verilerini Arsivle
+        uses: actions/upload-artifact@v4
+        with:
+          name: tekkekoy-saha-verileri
+          path: tekkekoy_saha_verileri.csv
+          retention-days: 7
+          if-no-files-found: error
