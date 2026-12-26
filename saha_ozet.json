@@ -1,0 +1,23 @@
+{
+  "ilce": "Tekkekoy",
+  "guncelleme_zamani": "2026-12-26T10:18:13+03:00",
+  "kapsam": "Tum gecerli saha gozlemleri",
+  "feromon": {
+    "gozlem_sayisi": 0,
+    "toplam_tuzak": 3,
+    "verili_tuzak": 0,
+    "toplam_ergin": null,
+    "toplam_nimf": null,
+    "tuzak_gunu": 0,
+    "gunluk_ortalama": null
+  },
+  "parazitlenme": {
+    "gozlem_sayisi": 0,
+    "toplam_yumurta": null,
+    "parazitlenmis": null,
+    "parazitlenmemis": null,
+    "belirsiz": null,
+    "dogrulanmis_yuzde": null,
+    "belirlenenlerde_yuzde": null
+  }
+}
