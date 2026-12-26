@@ -50,6 +50,22 @@ jobs:
       - name: Biyolojik risk hesaplama
         run: python saatlik_bildirim.py
 
+      - name: Biyolojik Risk Arsivi
+        continue-on-error: true
+        run: |
+          python biyolojik_risk_arsiv.py
+          git add risk_arsiv/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Saatlik biyolojik risk arsivi'
+            if ! git push; then
+              git pull --rebase --autostash || {
+                git rebase --abort || true
+                exit 1
+              }
+              git push
+            fi
+          fi
+
       - name: Otomatik harita
         run: python otomatik_harita.py
 
