@@ -2,6 +2,8 @@ name: Saha Veri Baglanti Testi
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '15 * * * *'
 
 permissions:
   contents: read
@@ -21,7 +23,7 @@ jobs:
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/787331537419/locations/global/workloadIdentityPools/github-erken-uyari/providers/github-actions
-          service_account: kokarca-saha-okuyucu@tekkekoy-erken-uyari-sistemi.iam.gserviceaccount.com
+          service_account: kokarca-saha-okuyucu@tekkoy-erken-uyari-sistemi.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
           access_token_lifetime: '300s'
@@ -33,11 +35,3 @@ jobs:
           SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
-
-      - name: Saha Verilerini Arsivle
-        uses: actions/upload-artifact@v4
-        with:
-          name: tekkekoy-saha-verileri
-          path: tekkekoy_saha_verileri.csv
-          retention-days: 7
-          if-no-files-found: error
