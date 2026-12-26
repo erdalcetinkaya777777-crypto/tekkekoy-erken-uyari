@@ -2,6 +2,8 @@ import os
 import csv
 import json
 import urllib.request
+import urllib.parse
+import urllib.error
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -15,18 +17,31 @@ if not sheet_id:
 if not token:
     raise SystemExit("Google erisim belirteci eksik.")
 
+alan = urllib.parse.quote(
+    "'Form Yanıtları 1'!A:U",
+    safe=""
+)
+
 url = (
-    f"https://sheets.googleapis.com/v4/"
-    f"spreadsheets/{sheet_id}/values/A:U"
+    "https://sheets.googleapis.com/v4/spreadsheets/"
+    + sheet_id + "/values/" + alan
 )
 
 request = urllib.request.Request(
     url,
-    headers={"Authorization": f"Bearer {token}"}
+    headers={"Authorization": "Bearer " + token}
 )
 
-with urllib.request.urlopen(request, timeout=60) as response:
-    data = json.load(response)
+try:
+    with urllib.request.urlopen(
+        request, timeout=60
+    ) as response:
+        data = json.load(response)
+
+except urllib.error.HTTPError as error:
+    raise SystemExit(
+        "Google Sheets HTTP hata: " + str(error.code)
+    )
 
 rows = data.get("values", [])
 
@@ -34,7 +49,14 @@ if not rows:
     raise SystemExit("Google Sheets tablosu bos.")
 
 headers = rows[0]
-records = rows[1:]
+
+if "Gözlem Türü" not in headers:
+    raise SystemExit("Beklenen saha tablosu bulunamadi.")
+
+records = [
+    row for row in rows[1:]
+    if any(str(value).strip() for value in row)
+]
 
 output = BASE / "tekkekoy_saha_verileri.csv"
 
@@ -50,6 +72,6 @@ with output.open(
         writer.writerow(row)
 
 print("SAHA VERILERI BASARIYLA AKTARILDI")
-print(f"Sutun sayisi: {len(headers)}")
-print(f"Gozlem sayisi: {len(records)}")
-print(f"Olusturulan dosya: {output.name}")
+print("Sutun sayisi:", len(headers))
+print("Gozlem sayisi:", len(records))
+print("Olusturulan dosya:", output.name)
