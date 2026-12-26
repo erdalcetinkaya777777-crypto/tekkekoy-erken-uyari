@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekkeköy Saha Gözlem Paneli</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f1f5f2;
+  font-family: Arial, sans-serif;
+  color: #203529;
+}
+header {
+  background: #155b36;
+  color: white;
+  text-align: center;
+  padding: 24px 15px;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px;
+}
+section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid #dce6de;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+.kart {
+  background: #edf5ee;
+  border-left: 4px solid #27844e;
+  padding: 16px;
+  border-radius: 8px;
+}
+.deger {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+button, .buton {
+  display: inline-block;
+  background: #155b36;
+  color: white;
+  padding: 12px 20px;
+  margin: 5px;
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.not {
+  background: #fff4d5;
+  padding: 14px;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Tekkeköy Saha Gözlem Paneli</h1>
+  <p>Kahverengi Kokarca – Halyomorpha halys</p>
+</header>
+
+<main>
+
+<a class="buton" href="index.html">Ana Sayfaya Dön</a>
+<button onclick="guncelle()">Verileri Yenile</button>
+
+<p id="tarih">Veriler yükleniyor...</p>
+
+<section>
+<h2>Feromon Tuzağı İzleme</h2>
+<p id="feromonDurum"></p>
+
+<div class="grid">
+<div class="kart">Geçerli gözlem<span class="deger" id="f1">—</span></div>
+<div class="kart">Veri gelen tuzak<span class="deger" id="f2">—</span></div>
+<div class="kart">Toplam ergin<span class="deger" id="f3">—</span></div>
+<div class="kart">Toplam nimf<span class="deger" id="f4">—</span></div>
+<div class="kart">Toplam tuzak-günü<span class="deger" id="f5">—</span></div>
+<div class="kart">Günlük ortalama / tuzak<span class="deger" id="f6">—</span></div>
+</div>
+</section>
+
+<section>
+<h2>Yumurta Parazitlenme İzleme</h2>
+<p id="parazitDurum"></p>
+
+<div class="grid">
+<div class="kart">Geçerli gözlem<span class="deger" id="p1">—</span></div>
+<div class="kart">Toplam yumurta<span class="deger" id="p2">—</span></div>
+<div class="kart">Parazitlenmiş<span class="deger" id="p3">—</span></div>
+<div class="kart">Parazitlenmemiş<span class="deger" id="p4">—</span></div>
+<div class="kart">Belirsiz<span class="deger" id="p5">—</span></div>
+<div class="kart">Doğrulanmış parazitlenme<span class="deger" id="p6">—</span></div>
+<div class="kart">Durumu belirlenenlerde parazitlenme<span class="deger" id="p7">—</span></div>
+</div>
+</section>
+
+<p class="not">
+Sonuçlar tüm geçerli saha kayıtlarının birikimli özetidir.
+Deneysel izleme amaçlıdır. Veri bulunmaması, zararlının
+bulunmadığı anlamına gelmez. İlaçlama önerisi değildir.
+</p>
+
+</main>
+
+<script>
+function yaz(id, deger, ek = "") {
+  document.getElementById(id).textContent =
+    deger == null
+    ? "—"
+    : Number(deger).toLocaleString("tr-TR", {
+        maximumFractionDigits: 2
+      }) + ek;
+}
+
+async function guncelle() {
+  try {
+    const r = await fetch(
+      "saha_ozet.json?t=" + Date.now(),
+      {cache: "no-store"}
+    );
+
+    if (!r.ok) throw new Error("Veri yok");
+
+    const d = await r.json();
+    const f = d.feromon;
+    const p = d.parazitlenme;
+
+    document.getElementById("tarih").textContent =
+      "Son özet güncellemesi: " +
+      new Date(d.guncelleme_zamani).toLocaleString("tr-TR", {
+        timeZone: "Europe/Istanbul"
+      });
+
+    document.getElementById("feromonDurum").textContent =
+      f.gozlem_sayisi > 0
+      ? "Geçerli saha gözlemlerinin özeti."
+      : "Henüz geçerli saha gözlemi bulunmuyor.";
+
+    document.getElementById("parazitDurum").textContent =
+      p.gozlem_sayisi > 0
+      ? "Geçerli saha gözlemlerinin özeti."
+      : "Henüz geçerli saha gözlemi bulunmuyor.";
+
+    yaz("f1", f.gozlem_sayisi);
+    yaz("f2", f.verili_tuzak, " / " + f.toplam_tuzak);
+    yaz("f3", f.toplam_ergin);
+    yaz("f4", f.toplam_nimf);
+    yaz("f5", f.tuzak_gunu);
+    yaz("f6", f.gunluk_ortalama);
+
+    yaz("p1", p.gozlem_sayisi);
+    yaz("p2", p.toplam_yumurta);
+    yaz("p3", p.parazitlenmis);
+    yaz("p4", p.parazitlenmemis);
+    yaz("p5", p.belirsiz);
+    yaz("p6", p.dogrulanmis_yuzde, "%");
+    yaz("p7", p.belirlenenlerde_yuzde, "%");
+
+  } catch (e) {
+    document.getElementById("tarih").textContent =
+      "Saha özeti alınamadı.";
+    document.querySelectorAll(".deger").forEach(
+      el => el.textContent = "—"
+    );
+    document.getElementById("feromonDurum").textContent = "";
+    document.getElementById("parazitDurum").textContent = "";
+  }
+}
+
+guncelle();
+setInterval(guncelle, 60000);
+</script>
+</body>
+</html>
