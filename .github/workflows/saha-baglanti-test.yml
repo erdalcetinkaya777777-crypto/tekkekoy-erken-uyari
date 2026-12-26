@@ -45,6 +45,9 @@ jobs:
       - name: Saha Risk Eslestirme
         run: python3 saha_risk_eslestirme.py
 
+      - name: Kalibrasyon Hazirlik Kontrolu
+        run: python3 kalibrasyon_hazirlik.py
+
       - name: Bilimsel Hesaplama Testi
         if: github.event_name == 'workflow_dispatch'
         run: python3 bilimsel_test.py
