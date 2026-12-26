@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekkeköy 72 Saatlik Biyolojik Risk Tahmini</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f8e9;
+  text-align:center;
+  color:#203529;
+}
+header{
+  background:#1b5e20;
+  color:white;
+  padding:20px;
+}
+main{padding:15px;max-width:1400px;margin:auto}
+#map{
+  height:65vh;
+  min-height:350px;
+  border:3px solid #c62828;
+  border-radius:8px;
+}
+.panel{
+  background:white;
+  padding:16px;
+  margin:15px 0;
+  border-radius:10px;
+}
+input[type=range]{width:95%;accent-color:#1b5e20}
+button,.buton{
+  display:inline-block;
+  background:#1b5e20;
+  color:white;
+  padding:12px 18px;
+  border:0;
+  border-radius:7px;
+  text-decoration:none;
+  cursor:pointer;
+  margin:4px;
+}
+.legend{
+  background:white;
+  padding:10px;
+  border-radius:6px;
+  text-align:left;
+  line-height:23px;
+}
+.legend i{
+  display:inline-block;
+  width:15px;
+  height:15px;
+  margin-right:5px;
+}
+.etiket{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  color:white;
+  font-weight:bold;
+  text-shadow:1px 1px 3px black,-1px -1px 3px black;
+}
+.etiket:before{display:none}
+#saat{font-size:22px;color:#1b5e20}
+.not{background:#fff4d5;padding:12px;border-radius:8px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Tekkeköy Erken Uyarı Sistemi</h1>
+<h2>72 Saatlik Biyolojik Risk Tahmini</h2>
+<p>Kahverengi Kokarca – Halyomorpha halys</p>
+</header>
+
+<main>
+
+<a class="buton" href="index.html">Ana Sayfaya Dön</a>
+
+<p id="guncelleme">Tahmin verileri yükleniyor...</p>
+
+<div class="panel">
+
+<h2 id="saat">—</h2>
+
+<input type="range" id="slider"
+       min="0" max="71" value="0" disabled>
+
+<p id="indeks">Saat 1 / 72</p>
+
+<button onclick="ilerle(-1)">◀ Önceki Saat</button>
+<button onclick="ilerle(1)">Sonraki Saat ▶</button>
+
+<p id="ozet"></p>
+<p id="durum"></p>
+
+</div>
+
+<div id="map"></div>
+
+<p class="not">
+Bu harita Open-Meteo meteorolojik tahminleri ve deneysel
+biyolojik model kullanılarak hazırlanmıştır.
+Kesin zararlı görülme veya ürün zararı tahmini değildir.
+Fenoloji takvimsel bir varsayımdır.
+İlaçlama önerisi olarak kullanılmamalıdır.
+</p>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const map = L.map("map").setView([41.15,36.46],11);
+
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {
+    attribution:"Imagery &copy; Esri and imagery providers",
+    maxZoom:19
+  }
+).addTo(map);
+
+L.control.scale({imperial:false}).addTo(map);
+
+const kuzey = L.control({position:"topright"});
+kuzey.onAdd = function(){
+  const div = L.DomUtil.create("div","legend");
+  div.innerHTML = "<b>K<br>↑</b>";
+  return div;
+};
+kuzey.addTo(map);
+
+const renkler = {
+  "Cok dusuk":"#16803C",
+  "Dusuk":"#8BC34A",
+  "Orta":"#FDD835",
+  "Yuksek":"#FB8C00",
+  "Cok yuksek":"#D32F2F",
+  "Degerlendirilmedi":"#9E9E9E"
+};
+
+const isimler = {
+  "Cok dusuk":"Çok düşük",
+  "Dusuk":"Düşük",
+  "Orta":"Orta",
+  "Yuksek":"Yüksek",
+  "Cok yuksek":"Çok yüksek",
+  "Degerlendirilmedi":"Değerlendirilmedi"
+};
+
+const legend = L.control({position:"bottomright"});
+
+legend.onAdd = function(){
+  const div = L.DomUtil.create("div","legend");
+  div.innerHTML = "<b>Biyolojik Risk</b><br>";
+
+  for(const key in renkler){
+    div.innerHTML +=
+      '<i style="background:'+renkler[key]+'"></i>'+
+      isimler[key]+'<br>';
+  }
+  return div;
+};
+
+legend.addTo(map);
+
+const layer = L.layerGroup().addTo(map);
+const slider = document.getElementById("slider");
+
+let saatler = [];
+let veriler = [];
+let ilkCizim = true;
+
+function tarihYaz(t){
+  return new Date(t).toLocaleString("tr-TR",{
+    day:"numeric",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    timeZone:"Europe/Istanbul"
+  });
+}
+
+function format(v, ek=""){
+  return v == null ? "Veri yok" :
+    Number(v).toLocaleString("tr-TR",{
+      maximumFractionDigits:2
+    }) + ek;
+}
+
+function goster(i){
+
+  if(!saatler.length) return;
+
+  layer.clearLayers();
+
+  const saat = saatler[i];
+  const secilen = veriler.filter(r=>r.Saat===saat);
+  const sinifSayim = {};
+
+  let yuksek = 0;
+  let eksik = 0;
+  let donemDisi = 0;
+
+  document.getElementById("saat").textContent =
+    tarihYaz(saat);
+
+  document.getElementById("indeks").textContent =
+    "Saat "+(i+1)+" / "+saatler.length;
+
+  secilen.forEach(p=>{
+
+    const risk = p.Risk_Sinifi;
+
+    sinifSayim[risk] = (sinifSayim[risk]||0)+1;
+
+    if(risk==="Yuksek" || risk==="Cok yuksek")
+      yuksek++;
+
+    if(p.Biyolojik_Puan == null) eksik++;
+
+    if(p.Saha_Kontrol_Onceligi==="Meyve donemi disi")
+      donemDisi++;
+
+    const marker = L.circleMarker(
+      [p.Enlem,p.Boylam],
+      {
+        radius:8,
+        color:"white",
+        weight:1.5,
+        fillColor:renkler[risk]||"#9E9E9E",
+        fillOpacity:0.9
+      }
+    ).addTo(layer);
+
+    const popup = document.createElement("div");
+
+    [
+      p.Yerlesim || p.Nokta_ID,
+      "Sıcaklık: "+format(p.Sicaklik_C," °C"),
+      "Nem: "+format(p.Nem,"%"),
+      "Yağış: "+format(p.Yagis_mm," mm"),
+      "Rüzgâr: "+format(p.Ruzgar_kmh," km/sa"),
+      "Birikimli DD: "+format(p.Birikimli_DD),
+      "Biyolojik puan: "+format(p.Biyolojik_Puan),
+      "Risk: "+(isimler[risk]||"Değerlendirilmedi"),
+      "Saha kontrolü: "+p.Saha_Kontrol_Onceligi
+    ].forEach(v=>{
+      const satir=document.createElement("div");
+      satir.textContent=v;
+      popup.appendChild(satir);
+    });
+
+    marker.bindPopup(popup);
+
+    if(p.Yerlesim){
+      const isim=document.createElement("span");
+      isim.textContent=p.Yerlesim;
+      marker.bindTooltip(isim,{
+        permanent:true,
+        direction:"top",
+        className:"etiket",
+        offset:[0,-8]
+      });
+    }
+  });
+
+  document.getElementById("ozet").textContent =
+    "İzleme noktası: "+secilen.length+
+    " | Yüksek ve çok yüksek: "+yuksek+
+    " | Değerlendirilmedi: "+eksik;
+
+  const uyarilar = [];
+
+  if(donemDisi>0)
+    uyarilar.push("Tahmini meyve dönemi dışında.");
+
+  if(eksik>0)
+    uyarilar.push("Eksik risk verisi bulunuyor.");
+
+  if(new Date(saat).getTime()<Date.now())
+    uyarilar.push("Seçilen tahmin saati geçmişte kaldı.");
+
+  document.getElementById("durum").textContent =
+    uyarilar.join(" ");
+
+  if(ilkCizim && secilen.length){
+    map.fitBounds(
+      secilen.map(p=>[p.Enlem,p.Boylam]),
+      {padding:[25,25]}
+    );
+    ilkCizim=false;
+  }
+}
+
+function ilerle(adim){
+  slider.value=Math.max(
+    0,Math.min(saatler.length-1,
+    Number(slider.value)+adim)
+  );
+  goster(Number(slider.value));
+}
+
+slider.addEventListener("input",()=>{
+  goster(Number(slider.value));
+});
+
+fetch("risk_tahmin_72saat.json",{cache:"no-store"})
+.then(r=>{
+  if(!r.ok) throw new Error("Tahmin verisi yok");
+  return r.json();
+})
+.then(d=>{
+
+  veriler=d.veriler;
+  saatler=[...new Set(veriler.map(r=>r.Saat))].sort();
+
+  if(
+    saatler.length!==72 ||
+    veriler.length!==3600 ||
+    saatler.some(s=>
+      veriler.filter(r=>r.Saat===s).length!==50
+    )
+  ){
+    throw new Error("Tahmin kayitlari eksik");
+  }
+
+  document.getElementById("guncelleme").textContent =
+    "Tahmin güncellemesi: "+tarihYaz(d.guncelleme_zamani);
+
+  slider.max=saatler.length-1;
+  slider.disabled=false;
+
+  const gelecek=saatler.findIndex(
+    s=>new Date(s).getTime()>=Date.now()
+  );
+
+  slider.value=gelecek>=0 ? gelecek : 71;
+
+  goster(Number(slider.value));
+
+})
+.catch(()=>{
+  document.getElementById("guncelleme").textContent =
+    "Güncel tahmin verisi yüklenemedi.";
+  slider.disabled=true;
+});
+
+</script>
+</body>
+</html>
