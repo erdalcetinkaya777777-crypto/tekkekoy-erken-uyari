@@ -1,3 +1,4 @@
+
 name: Tekkekoy Erken Uyari
 
 on:
@@ -103,11 +104,9 @@ jobs:
               'saatlik_rapor.txt',
               'ndvi.html',
               'NDVI_Guncel (7).png',
-              'tekkekoy_ndv
               'tekkekoy_ndvi_harita.geojson',
               'saha.html',
               'saha_ozet.json'
-i_harita.geojson'
           ]:
               shutil.copy2(f, 'web')
 
