@@ -1,3 +1,4 @@
+
 name: Saha Veri Baglanti Testi
 
 on:
@@ -6,7 +7,7 @@ on:
     - cron: '15 * * * *'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -15,8 +16,7 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: GitHub Dosyalarini Al
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Google Cloud Kimlik Dogrulama
         id: auth
@@ -30,19 +30,33 @@ jobs:
           create_credentials_file: false
           export_environment_variables: false
 
-      - name: Saha Verilerini Google Sheets Uzerinden Al
+      - name: Saha Verilerini Al
         env:
           SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
-      - name: Feromon Tuzagi Analizi
+
+      - name: Feromon Analizi
         run: python3 feromon_analiz.py
-      - name: Yumurta Parazitlenme Analizi
+
+      - name: Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
-      - name: Yumurta Parazitlenme Analizi
-        run: python3 parazitlenme_analiz.py
+
       - name: Saha Risk Eslestirme
         run: python3 saha_risk_eslestirme.py
+
       - name: Bilimsel Hesaplama Testi
         if: github.event_name == 'workflow_dispatch'
         run: python3 bilimsel_test.py
+
+      - name: Saha Ozetini Olustur ve Kaydet
+        run: |
+          python3 saha_ozet.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add saha_ozet.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Otomatik saha ozeti'
+            git pull --rebase --autostash
+            git push
+          fi
