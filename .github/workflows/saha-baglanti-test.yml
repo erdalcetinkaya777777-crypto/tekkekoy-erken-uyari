@@ -1,23 +1,17 @@
-
 name: Saha Veri Baglanti Testi
-
 on:
   workflow_dispatch:
   schedule:
     - cron: '15 * * * *'
-
 permissions:
   contents: write
   id-token: write
-
 jobs:
   baglanti-test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-
     steps:
       - uses: actions/checkout@v4
-
       - name: Google Cloud Kimlik Dogrulama
         id: auth
         uses: google-github-actions/auth@v3
@@ -39,6 +33,9 @@ jobs:
       - name: Feromon Analizi
         run: python3 feromon_analiz.py
 
+      - name: Feromon Haritasi Guncelleme
+        run: python3 feromon_geojson.py
+
       - name: Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
 
@@ -57,9 +54,9 @@ jobs:
           python3 saha_ozet.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add saha_ozet.json
+          git add saha_ozet.json feromon.geojson
           if ! git diff --cached --quiet; then
-            git commit -m 'Otomatik saha ozeti'
+            git commit -m 'Otomatik saha ozeti ve feromon haritasi'
             git pull --rebase --autostash
             git push
           fi
