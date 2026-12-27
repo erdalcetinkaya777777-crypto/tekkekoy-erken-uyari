@@ -40,15 +40,18 @@ with KAYNAK.open(encoding='utf-8-sig', newline='') as f:
     eksik = gerekli - set(okuyucu.fieldnames or [])
     if eksik:
         raise ValueError(f'Eksik sütunlar: {eksik}')
-    for s in okuyucu:
+    for satir, s in enumerate(okuyucu, start=2):
         s = {k: (v or '').strip() for k, v in s.items() if k is not None}
         if s['Gözlem Türü'] != 'Feromon Tuzağı Sayımı':
+            print(f'Satır {satir}: feromon gözlemi değil')
             continue
         test = s['Gözlem Notları'].upper().startswith('TEST')
         if test and not TEST_GOSTER:
+            print(f'Satır {satir}: test gösterimi kapalı')
             continue
         tuzak = s['Tuzak Numarası']
         if tuzak not in TUZAKLAR:
+            print(f'Satır {satir}: geçersiz tuzak numarası')
             continue
         enlem = koordinat(s['Enlem (Latitude)'])
         boylam = koordinat(s['Boylam (Longitude)'])
@@ -56,9 +59,15 @@ with KAYNAK.open(encoding='utf-8-sig', newline='') as f:
         nimf = tam_sayi(s['Nimf Kokarca Sayısı'])
         gun = tam_sayi(s['Tuzak Kontrol Aralığı (Gün)'])
         tarih = tarih_oku(s['Gözlem Tarihi'])
-        if None in (enlem, boylam, ergin, nimf, gun, tarih):
+        alanlar = {'Enlem': enlem, 'Boylam': boylam, 'Ergin': ergin, 'Nimf': nimf, 'Kontrol aralığı': gun, 'Tarih': tarih}
+        hatalar = [k for k, v in alanlar.items() if v is None]
+        if hatalar:
+            print(f'Satır {satir}: geçersiz alanlar: {", ".join(hatalar)}')
+            if tarih is None:
+                print('Tarih biçimi:', repr(s['Gözlem Tarihi']))
             continue
         if not (-90 <= enlem <= 90 and -180 <= boylam <= 180) or gun < 1:
+            print(f'Satır {satir}: koordinat veya kontrol aralığı sınır dışında')
             continue
         zaman = None
         for fmt in ('%H:%M:%S', '%H:%M', '%I:%M:%S %p', '%I:%M %p'):
@@ -68,7 +77,9 @@ with KAYNAK.open(encoding='utf-8-sig', newline='') as f:
             except ValueError:
                 continue
         if zaman is None:
+            print(f'Satır {satir}: geçersiz saat biçimi:', repr(s['Gözlem Saati']))
             continue
+        print(f'Satır {satir}: doğrulama başarılı, TEST={test}')
         kontrol = datetime.combine(tarih.date(), zaman)
         feature = {'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [boylam, enlem]}, 'properties': {
             'Tuzak_ID': tuzak + ' - TEST' if test else tuzak,
