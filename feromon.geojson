@@ -1,29 +1,5 @@
 {
   "type": "FeatureCollection",
-  "Guncelleme_Zamani": "2026-12-27T14:36:42.054812+00:00",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          37.0,
-          41.0
-        ]
-      },
-      "properties": {
-        "Tuzak_ID": "Tuzak 01 - TEST",
-        "Yerlesim": "sarıyurt - TEST / Deneme Verisi (yaklaşık konum)",
-        "Tarih": "27.12.2026 16:01",
-        "Ergin": 1,
-        "Nimf": 1,
-        "Toplam": 2,
-        "Kontrol_Gunu": 4,
-        "Gunluk_Ortalama": 0.5,
-        "Risk_Puani": null,
-        "Test_Kaydi": true,
-        "Veri_Durumu": "Deneme Verisi"
-      }
-    }
-  ]
+  "Guncelleme_Zamani": "2026-12-27T15:01:59.447992+00:00",
+  "features": []
 }
