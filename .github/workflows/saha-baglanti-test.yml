@@ -34,7 +34,7 @@ jobs:
         run: python3 feromon_analiz.py
 
       - name: Feromon Haritasi Guncelleme
-        run: python3 feromon_geojson.py
+        run: python3 feromon_harita.py
 
       - name: Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
