@@ -1,4 +1,3 @@
-
 import json
 import time
 import requests
@@ -44,7 +43,6 @@ try:
     )
 
     if len(dd) == 50 and dd.Son_Tarih.eq(str(dun)).all():
-
         dd = dd.rename(columns={
             "enlem": "Enlem",
             "boylam": "Boylam"
@@ -64,8 +62,8 @@ try:
 except (OSError, ValueError, KeyError):
     print("Birikimli DD verisi eksik.")
 
-def veri_al(grup):
 
+def veri_al(grup):
     params = {
         "latitude": ",".join(grup.Enlem.astype(str)),
         "longitude": ",".join(grup.Boylam.astype(str)),
@@ -78,30 +76,31 @@ def veri_al(grup):
         "wind_speed_unit": "kmh"
     }
 
-    for deneme in range(1,4):
-
+    for deneme in range(1, 4):
         try:
+            print(f"Open-Meteo deneme: {deneme}/3")
+
             r = requests.get(
                 "https://api.open-meteo.com/v1/forecast",
                 params=params,
-                timeout=(15,45)
+                timeout=(30, 60)
             )
 
             r.raise_for_status()
             data = r.json()
 
-            if isinstance(data,dict):
+            if isinstance(data, dict):
                 data = [data]
 
             if len(data) != len(grup):
                 raise ValueError("Nokta sayisi uyusmuyor.")
 
+            print("Meteorolojik veri basariyla alindi.")
             return data
 
         except (requests.RequestException, ValueError) as e:
-
             response = getattr(e, "response", None)
-            bekleme = deneme * 5
+            bekleme = deneme * 10
 
             if response is not None:
                 kod = response.status_code
@@ -126,20 +125,21 @@ def veri_al(grup):
             print(f"Baglanti denemesi {deneme}: {e}")
 
             if deneme == 3:
+                print("Open-Meteo baglantisi basarisiz.")
                 raise
 
+            print(f"{bekleme} saniye sonra tekrar denenecek.")
             time.sleep(bekleme)
+
 
 data = []
 
-for i in range(0,len(p),10):
-
+for i in range(0, len(p), 10):
     grup = p.iloc[i:i+10]
 
     print(f"Koordinatlar: {i+1}-{i+len(grup)}")
 
     data.extend(veri_al(grup))
-
     time.sleep(1)
 
 if len(data) != 50:
@@ -147,7 +147,7 @@ if len(data) != 50:
 
 satirlar = []
 
-for (_, nokta), item in zip(p.iterrows(),data):
+for (_, nokta), item in zip(p.iterrows(), data):
 
     h = pd.DataFrame(item["hourly"])
     h["time"] = pd.to_datetime(h["time"])
@@ -185,7 +185,7 @@ for (_, nokta), item in zip(p.iterrows(),data):
 
         satirlar.append({
             "Nokta_ID": nokta["Nokta_ID"],
-            "Yerlesim": nokta.get("Yerlesim",""),
+            "Yerlesim": nokta.get("Yerlesim", ""),
             "Enlem": nokta["Enlem"],
             "Boylam": nokta["Boylam"],
             "Saat": saat,
@@ -198,9 +198,11 @@ for (_, nokta), item in zip(p.iterrows(),data):
 
 d = pd.DataFrame(satirlar)
 
+
 def aktivite(t):
     if pd.isna(t):
         return float("nan")
+
     if t < 10: return 0
     if t < 15: return 3
     if t < 20: return 61
@@ -210,7 +212,9 @@ def aktivite(t):
     if t < 35: return 70
     if t < 38: return 40
     if t <= 40: return 15
+
     return float("nan")
+
 
 d["Aktivite_Puani"] = d.Sicaklik_C.apply(aktivite)
 
@@ -225,14 +229,14 @@ for saat, grup in d.groupby("Saat"):
 
     sonuclar.append(sonuc)
 
-d = pd.concat(sonuclar,ignore_index=True)
+d = pd.concat(sonuclar, ignore_index=True)
 
 d["Risk_Sinifi"] = pd.cut(
     d["Biyolojik_Puan"],
-    bins=[0,20,40,60,80,101],
+    bins=[0, 20, 40, 60, 80, 101],
     labels=[
-        "Cok dusuk","Dusuk",
-        "Orta","Yuksek","Cok yuksek"
+        "Cok dusuk", "Dusuk",
+        "Orta", "Yuksek", "Cok yuksek"
     ],
     right=False
 ).astype(object)
@@ -264,7 +268,7 @@ ozet = {
     "nokta_sayisi": 50,
     "kayit_sayisi": len(d),
     "veriler": json.loads(
-        d.to_json(orient="records",force_ascii=False)
+        d.to_json(orient="records", force_ascii=False)
     )
 }
 
