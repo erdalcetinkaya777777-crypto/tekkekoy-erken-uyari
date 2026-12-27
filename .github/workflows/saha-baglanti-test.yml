@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 * * * *'
+concurrency:
+  group: saha-veri-main
+  cancel-in-progress: false
 permissions:
   contents: write
   id-token: write
@@ -12,6 +15,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Google Cloud Kimlik Dogrulama
         id: auth
         uses: google-github-actions/auth@v3
@@ -23,40 +29,44 @@ jobs:
           access_token_lifetime: '300s'
           create_credentials_file: false
           export_environment_variables: false
-
       - name: Saha Verilerini Al
         env:
           SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
-
       - name: Feromon Analizi
         run: python3 feromon_analiz.py
-
       - name: Feromon Haritasi Guncelleme
         run: python3 feromon_harita.py
-
       - name: Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
-
       - name: Saha Risk Eslestirme
         run: python3 saha_risk_eslestirme.py
-
       - name: Kalibrasyon Hazirlik Kontrolu
         run: python3 kalibrasyon_hazirlik.py
-
       - name: Bilimsel Hesaplama Testi
         if: github.event_name == 'workflow_dispatch'
         run: python3 bilimsel_test.py
-
       - name: Saha Ozetini Olustur ve Kaydet
         run: |
           python3 saha_ozet.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add saha_ozet.json feromon.geojson
-          if ! git diff --cached --quiet; then
+          tmp=$(mktemp -d)
+          cp saha_ozet.json feromon.geojson "$tmp/"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$tmp/saha_ozet.json" "$tmp/feromon.geojson" .
+            git add saha_ozet.json feromon.geojson
+            if git diff --cached --quiet; then
+              exit 0
+            fi
             git commit -m 'Otomatik saha ozeti ve feromon haritasi'
-            git pull --rebase --autostash
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Kaydetme basarisiz: uc deneme tamamlandi.'
+          exit 1
