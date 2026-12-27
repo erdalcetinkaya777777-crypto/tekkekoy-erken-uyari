@@ -9,7 +9,7 @@ BASE = Path(__file__).resolve().parent
 KAYNAK = BASE / 'tekkekoy_saha_verileri.csv'
 CIKTI = BASE / 'feromon.geojson'
 TUZAKLAR = {'Tuzak 01', 'Tuzak 02', 'Tuzak 03'}
-TEST_GOSTER = True
+TEST_GOSTER = False
 
 def tam_sayi(v):
     v = str(v or '').strip()
