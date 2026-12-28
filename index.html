@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -263,6 +262,13 @@ function sinif(n){
 return Math.max(0,Math.min(4,Math.ceil(n/20)-1));
 }
 
+function ddGoster(v, signed=false, unit=' DD'){
+if(v==null || String(v).trim()==='') return 'Veri yok';
+const n=Number(v);
+if(!Number.isFinite(n)) return 'Veri yok';
+return (signed && n>0 ? '+' : '')+n.toFixed(2)+unit;
+}
+
 function popupOlustur(satirlar){
 const popup=document.createElement('div');
 satirlar.forEach(v=>{
@@ -305,7 +311,15 @@ p.Yerlesim||p.Nokta_ID,
 'Nem: %'+p.Nem_Ort_yuzde,
 'Yağış: '+p.Yagis_Toplam_mm+' mm',
 'Rüzgâr: '+p.Ruzgar_Ort_kmh+' km/sa',
-'Derece-gün: '+p.Derece_Gun,
+'Son 7 gün derece-gün: '+ddGoster(p.Derece_Gun),
+'Yılbaşından itibaren birikimli DD: '+ddGoster(p.Birikimli_DD),
+'2020–2025 DD ortalaması: '+ddGoster(p.Gecmis_DD_Ort),
+'Geçmiş DD minimum: '+ddGoster(p.Gecmis_DD_Min),
+'Geçmiş DD maksimum: '+ddGoster(p.Gecmis_DD_Max),
+'Referans yıl sayısı: '+(p.Referans_Yil_Sayisi ?? 'Veri yok'),
+'DD sapması: '+ddGoster(p.DD_Sapma, true),
+'DD yüzdelik sapması: '+ddGoster(p.DD_Sapma_Yuzde, true, '%'),
+'Not: DD sapması doğrudan kokarca riskini göstermez.',
 'Biyolojik puan: '+(n===null?'Veri yok':n.toFixed(2)),
 'Biyolojik risk: '+(n===null?'Değerlendirilmedi':siniflar[sinif(n)]),
 'Risk uyarısı: '+p.Kritik_Uyari
