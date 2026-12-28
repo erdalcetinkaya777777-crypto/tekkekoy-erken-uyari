@@ -72,3 +72,23 @@ print("Birikimli derece-gun guncellendi.")
 print("Koordinat:", len(sonuc))
 print("Son tarih:", dun.date())
 print("Ortalama DD:", round(sonuc.Birikimli_DD.mean(), 2))
+# 2020-2026 birikimli derece-gun arsivi
+gecmis = d.copy()
+gecmis["Yil"] = gecmis.time.dt.year
+gecmis["DD"] = (
+    gecmis.temperature_2m_mean - 13
+).clip(lower=0)
+
+grup = ["enlem", "boylam", "Yil"]
+gecmis = gecmis.sort_values(grup + ["time"])
+
+gecmis["Birikimli_DD"] = (
+    gecmis.groupby(grup)["DD"].cumsum().round(2)
+)
+
+kaydet(
+    gecmis,
+    BASE / "tekkekoy_derece_gun_2020_2026.csv"
+)
+
+print("2020-2026 derece-gun arsivi hazir.")
