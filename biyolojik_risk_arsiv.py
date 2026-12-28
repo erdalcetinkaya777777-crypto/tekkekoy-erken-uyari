@@ -1,3 +1,4 @@
+
 import os
 import pandas as pd
 from pathlib import Path
@@ -7,7 +8,6 @@ BASE = Path(__file__).resolve().parent
 
 source = BASE / "tekkekoy_biyolojik_risk.csv"
 archive = BASE / "risk_arsiv"
-
 archive.mkdir(exist_ok=True)
 
 columns = [
@@ -24,7 +24,13 @@ columns = [
     "Birikimli_DD",
     "Aktivite_Puani",
     "Biyolojik_Puan",
-    "Saha_Kontrol_Onceligi"
+    "Saha_Kontrol_Onceligi",
+    "Gecmis_DD_Ort",
+    "Gecmis_DD_Min",
+    "Gecmis_DD_Max",
+    "Referans_Yil_Sayisi",
+    "DD_Sapma",
+    "DD_Sapma_Yuzde"
 ]
 
 d = pd.read_csv(
@@ -84,6 +90,7 @@ if output.exists():
     )
 
     eski_sayi = len(old)
+
     d = pd.concat([old, d], ignore_index=True)
 
 d = d.drop_duplicates(
