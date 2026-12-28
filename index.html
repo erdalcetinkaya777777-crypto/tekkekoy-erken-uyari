@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -259,13 +260,9 @@ return Number.isFinite(n)&&n>=0&&n<=100?n:null;
 }
 
 function sinif(n){
-return Math.max(0,Math.min(4,Math.floor(n/20)));
+return Math.max(0,Math.min(4,Math.ceil(n/20)-1));
 }
 
-function ddYaz(v, ek=''){
-if(v==null||String(v).trim()===''||!Number.isFinite(Number(v)))return 'Veri yok';
-return Number(v).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+ek;
-}
 function popupOlustur(satirlar){
 const popup=document.createElement('div');
 satirlar.forEach(v=>{
@@ -279,7 +276,6 @@ return popup;
 // NDVI HALKALARI ICIN AYRI KATMAN
 map.createPane('ndviPane');
 map.getPane('ndviPane').style.zIndex=390;
-const ndviRenderer=L.svg({pane:'ndviPane'});
 
 // BIYOLOJIK RISK HARITASI
 fetch('./tekkekoy_gunluk_harita.geojson',{cache:'no-store'})
@@ -309,11 +305,7 @@ p.Yerlesim||p.Nokta_ID,
 'Nem: %'+p.Nem_Ort_yuzde,
 'Yağış: '+p.Yagis_Toplam_mm+' mm',
 'Rüzgâr: '+p.Ruzgar_Ort_kmh+' km/sa',
-'7 günlük derece-gün: '+ddYaz(p.Derece_Gun),
-'Yıl başından birikimli DD: '+ddYaz(p.Birikimli_DD),
-'2020–2025 aynı dönem ortalaması: '+(Number(p.Referans_Yil_Sayisi)===6?ddYaz(p.Gecmis_DD_Ort):'Veri yok'),
-'DD sapması: '+(Number(p.Referans_Yil_Sayisi)===6?ddYaz(p.DD_Sapma):'Veri yok'),
-'Yüzdesel sapma: '+(Number(p.Referans_Yil_Sayisi)===6?ddYaz(p.DD_Sapma_Yuzde,'%'):'Veri yok'),
+'Derece-gün: '+p.Derece_Gun,
 'Biyolojik puan: '+(n===null?'Veri yok':n.toFixed(2)),
 'Biyolojik risk: '+(n===null?'Değerlendirilmedi':siniflar[sinif(n)]),
 'Risk uyarısı: '+p.Kritik_Uyari
@@ -498,7 +490,6 @@ gecerli++;
 
 return L.circleMarker(ll,{
 pane:'ndviPane',
-renderer:ndviRenderer,
 radius:13,
 color:ndviRenk(n),
 weight:4,
