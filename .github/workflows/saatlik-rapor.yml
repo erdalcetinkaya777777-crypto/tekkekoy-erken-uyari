@@ -1,6 +1,4 @@
-
 name: Tekkekoy Erken Uyari
-
 on:
   workflow_dispatch:
   schedule:
@@ -19,7 +17,6 @@ jobs:
   rapor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-
     env:
       TZ: Europe/Istanbul
 
@@ -41,9 +38,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add tekkekoy_birlesik_sicaklik.csv tekkekoy_birikimli_dd_*.csv
+          git add tekkekoy_birlesik_sicaklik.csv tekkekoy_birikimli_dd_*.csv tekkekoy_derece_gun_2020_2026.csv
           if ! git diff --cached --quiet; then
-            git commit -m 'Otomatik veri guncellemesi'
+            git commit -m 'Otomatik veri ve derece-gun arsivi guncellemesi'
             git pull --rebase --autostash
             git push
           fi
@@ -110,18 +107,21 @@ jobs:
               'NDVI_Guncel (7).png',
               'tekkekoy_ndvi_harita.geojson',
               'saha.html',
-              'saha_ozet.json'
+              'saha_ozet.json',
+              'feromon.geojson'
           ]:
               shutil.copy2(f, 'web')
 
           for f in [
               'tahmin72.html',
-              'risk_tahmin_72saat.json'
+              'risk_tahmin_72saat.json',
+              'feromon.html',
+              'parazitlenme.html'
           ]:
               if Path(f).exists():
                   shutil.copy2(f, 'web')
               else:
-                  print('UYARI: Tahmin dosyasi hazir degil:', f)
+                  print('UYARI: Portal dosyasi hazir degil:', f)
 
           print('Toplam izleme noktasi:', len(features))
           print('Guncelleme:', veri.get('Guncelleme_Zamani'))
@@ -176,6 +176,5 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-
     steps:
       - uses: actions/deploy-pages@v4
