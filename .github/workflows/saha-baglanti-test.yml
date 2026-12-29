@@ -1,23 +1,29 @@
 name: Saha Veri Baglanti Testi
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '15 * * * *'
+
 concurrency:
   group: saha-veri-main
   cancel-in-progress: false
+
 permissions:
   contents: write
   id-token: write
+
 jobs:
   baglanti-test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+
       - name: Google Cloud Kimlik Dogrulama
         id: auth
         uses: google-github-actions/auth@v3
@@ -29,44 +35,139 @@ jobs:
           access_token_lifetime: '300s'
           create_credentials_file: false
           export_environment_variables: false
+
       - name: Saha Verilerini Al
         env:
           SAHA_SHEET_ID: ${{ secrets.SAHA_SHEET_ID }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
+
       - name: Feromon Analizi
         run: python3 feromon_analiz.py
+
       - name: Feromon Haritasi Guncelleme
         run: python3 feromon_harita.py
+
       - name: Parazitlenme Analizi
         run: python3 parazitlenme_analiz.py
+
       - name: Saha Risk Eslestirme
         run: python3 saha_risk_eslestirme.py
+
       - name: Kalibrasyon Hazirlik Kontrolu
         run: python3 kalibrasyon_hazirlik.py
+
       - name: Bilimsel Hesaplama Testi
         if: github.event_name == 'workflow_dispatch'
         run: python3 bilimsel_test.py
-      - name: Saha Ozetini Olustur ve Kaydet
+
+      - name: Saha Ozetini Olustur
+        run: python3 saha_ozet.py
+
+      - name: Mahalle Bazli Parazitlenme Ozeti
+        shell: python
         run: |
-          python3 saha_ozet.py
+          import csv
+          import json
+          from pathlib import Path
+
+          alanlar = [
+              "Toplam Yumurta",
+              "Parazitlenmis",
+              "Parazitlenmemis",
+              "Belirsiz"
+          ]
+
+          gruplar = {}
+
+          with open(
+              "tekkekoy_parazitlenme_analiz.csv",
+              encoding="utf-8-sig"
+          ) as dosya:
+
+              for r in csv.DictReader(dosya):
+                  mahalle = r["Mahalle"].strip()
+                  tarih = r["Gozlem Tarihi"].strip()
+
+                  if not mahalle or not tarih:
+                      continue
+
+                  try:
+                      sayilar = [
+                          int(r[a]) for a in alanlar
+                      ]
+                  except (ValueError, TypeError):
+                      continue
+
+                  if min(sayilar) < 0:
+                      continue
+
+                  if sum(sayilar[1:]) != sayilar[0]:
+                      continue
+
+                  anahtar = (mahalle, tarih)
+
+                  if anahtar not in gruplar:
+                      gruplar[anahtar] = {
+                          "Mahalle": mahalle,
+                          "Gozlem Tarihi": tarih,
+                          **{a: 0 for a in alanlar}
+                      }
+
+                  for a, n in zip(alanlar, sayilar):
+                      gruplar[anahtar][a] += n
+
+          hedef = Path("saha_ozet.json")
+
+          veri = json.loads(
+              hedef.read_text(encoding="utf-8-sig")
+          )
+
+          veri["parazitlenme_mahalle"] = list(
+              gruplar.values()
+          )
+
+          hedef.write_text(
+              json.dumps(
+                  veri,
+                  ensure_ascii=False,
+                  indent=2,
+                  allow_nan=False
+              ),
+              encoding="utf-8"
+          )
+
+          print("MAHALLE BAZLI PARAZITLENME OZETI HAZIR")
+          print("Ozet kayit sayisi:", len(gruplar))
+
+      - name: Saha Ozetini ve Haritayi Kaydet
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
           tmp=$(mktemp -d)
           cp saha_ozet.json feromon.geojson "$tmp/"
+
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+
             cp "$tmp/saha_ozet.json" "$tmp/feromon.geojson" .
+
             git add saha_ozet.json feromon.geojson
+
             if git diff --cached --quiet; then
               exit 0
             fi
-            git commit -m 'Otomatik saha ozeti ve feromon haritasi'
+
+            git commit -m 'Otomatik saha ozeti ve mahalle bazli parazitlenme'
+
             if git push origin HEAD:main; then
               exit 0
             fi
+
             sleep 5
           done
+
           echo 'Kaydetme basarisiz: uc deneme tamamlandi.'
           exit 1
