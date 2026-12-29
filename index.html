@@ -43,7 +43,7 @@ font-weight:bold;
 cursor:pointer;
 white-space:nowrap;
 }
-#feromonKontrol,#ndviKontrol{
+#feromonKontrol,#ndviKontrol,#butunlesikKontrol{
 accent-color:#1565C0;
 width:16px;
 height:16px;
@@ -92,7 +92,7 @@ font-size:9px;
 min-height:24px;
 gap:4px;
 }
-#feromonKontrol,#ndviKontrol{
+#feromonKontrol,#ndviKontrol,#butunlesikKontrol{
 width:16px;
 height:16px;
 }
@@ -119,11 +119,12 @@ margin-right:3px;
 <p id="durum">Harita yükleniyor...</p>
 <p id="feromonDurum">Feromon verileri yükleniyor...</p>
 <p id="ndviDurum" hidden></p>
+<p id="butunlesikDurum" hidden role="status"></p>
 <div class="map-container">
 <div id="map"></div>
 <div class="kuzey">K<br>↑</div>
 <div class="legend">
-<strong>Biyolojik Risk Skalası</strong><br>
+<strong id="riskSkala">Biyolojik Risk Skalası</strong><br>
 <i style="background:#16803C"></i>0–20 Çok düşük<br>
 <i style="background:#8BC34A"></i>20–40 Düşük<br>
 <i style="background:#FDD835"></i>40–60 Orta<br>
@@ -138,6 +139,10 @@ Feromon Tuzakları
 <label class="feromon-kontrol">
 <input type="checkbox" id="ndviKontrol">
 NDVI İndeksi
+</label>
+<label class="feromon-kontrol">
+<input type="checkbox" id="butunlesikKontrol">
+Bütünleşik Erken Uyarı Sistemi
 </label>
 <div id="ndviLejant" hidden>
 <hr>
@@ -283,6 +288,7 @@ return popup;
 map.createPane('ndviPane');
 map.getPane('ndviPane').style.zIndex=390;
 
+let biyolojikKatman=null;
 // BIYOLOJIK RISK HARITASI
 fetch('./tekkekoy_gunluk_harita.geojson',{cache:'no-store'})
 .then(r=>{
@@ -338,6 +344,8 @@ opacity:1
 }
 }).addTo(map);
 
+biyolojikKatman=layer;
+if(butunlesikKatman && butunlesikKontrol.checked) map.removeLayer(layer);
 if(layer.getBounds().isValid())
 map.fitBounds(layer.getBounds(),{padding:[25,25]});
 
@@ -566,6 +574,81 @@ if(ndviKontrol.checked){
 ndviGuncelle();
 }
 },300000);
+
+
+// BUTUNLESIK ERKEN UYARI KATMANI
+const butunlesikKontrol=document.getElementById('butunlesikKontrol');
+const butunlesikDurum=document.getElementById('butunlesikDurum');
+let butunlesikKatman=null, butunlesikIstek=0;
+function butunlesikKapat(){
+  if(butunlesikKatman) map.removeLayer(butunlesikKatman);
+  butunlesikKatman=null;
+  if(biyolojikKatman) map.addLayer(biyolojikKatman);
+  document.getElementById('riskSkala').textContent='Biyolojik Risk Skalası';
+}
+function deger(v,birim=''){
+  return v==null||String(v).trim()===''?'Veri yok':String(v)+birim;
+}
+async function butunlesikGuncelle(){
+  const istek=++butunlesikIstek;
+  if(!butunlesikKontrol.checked){butunlesikKapat();butunlesikDurum.hidden=true;return;}
+  butunlesikDurum.hidden=false;
+  butunlesikDurum.textContent='Bütünleşik veriler yükleniyor...';
+  try{
+    const r=await fetch('./butunlesik_erken_uyari.geojson?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw Error('Veri bulunamadı');
+    const data=await r.json();
+    if(data.type!=='FeatureCollection'||data.features?.length!==50) throw Error('Eksik izleme verisi');
+    const yeni=L.geoJSON(data,{
+      pointToLayer:(f,ll)=>{
+        const n=puan({Biyolojik_Puan:f.properties?.Butunlesik_Puan});
+        return L.circleMarker(ll,{radius:8,color:'#fff',weight:1.5,fillOpacity:0.9,fillColor:n===null?'#9E9E9E':renkler[sinif(n)]});
+      },
+      onEachFeature:(f,l)=>{
+        const p=f.properties||{};
+        const n=puan({Biyolojik_Puan:p.Butunlesik_Puan});
+        l.bindPopup(popupOlustur([
+          'BÜTÜNLEŞİK ERKEN UYARI',p.Yerlesim||p.Nokta_ID||'',
+          'Veri tarihi: '+tarihYaz(p.Tarih),
+          'Bütünleşik risk: '+(n===null?'Değerlendirilmedi':siniflar[sinif(n)]),
+          'Bütünleşik puan: '+deger(n),
+          'Biyolojik puan: '+deger(p.Biyolojik_Puan),
+          'Sıcaklık: '+deger(p.Sicaklik_Ort_C,' °C'),
+          'Nem: '+deger(p.Nem_Ort_yuzde,'%'),
+          'Yağış: '+deger(p.Yagis_Toplam_mm,' mm'),
+          'Rüzgâr: '+deger(p.Ruzgar_Ort_kmh,' km/sa'),
+          'Birikimli derece-gün: '+ddGoster(p.Birikimli_DD),
+          '2020–2025 DD ortalaması: '+ddGoster(p.Gecmis_DD_Ort),
+          'DD sapması: '+ddGoster(p.DD_Sapma,true),
+          'NDVI: '+deger(p.NDVI), 'NDVI tarihi: '+tarihYaz(p.NDVI_Tarih),
+          'NDVI kalite: '+deger(p.NDVI_Kalite),
+          'Güncel yerel tuzak sayısı: '+deger(p.Feromon_Tuzak_Sayisi),
+          'Günlük yakalanma (tuzak başına): '+deger(p.Feromon_Gunluk_Ortalama),
+          'İncelenen yumurta: '+deger(p.Toplam_Yumurta),
+          'Doğrulanmış parazitlenme: '+deger(p.Parazitlenme_Yuzde,'%'),
+          'Belirsiz yumurta: '+deger(p.Belirsiz_Yumurta),
+          'Saha durumu: '+deger(p.Saha_Durumu),
+          'Model: '+deger(p.Model_Durumu),
+          'Deneysel değerlendirme; ilaçlama önerisi değildir.'
+        ]));
+        if(p.Yerlesim){const e=document.createElement('span');e.textContent=p.Yerlesim;l.bindTooltip(e,{permanent:true,direction:'top',offset:[0,-8],className:'koy-etiketi',opacity:1});}
+      }
+    });
+    if(istek!==butunlesikIstek||!butunlesikKontrol.checked)return;
+    if(butunlesikKatman)map.removeLayer(butunlesikKatman);
+    if(biyolojikKatman)map.removeLayer(biyolojikKatman);
+    butunlesikKatman=yeni.addTo(map);
+    document.getElementById('riskSkala').textContent='Bütünleşik Risk Skalası';
+    butunlesikDurum.textContent='Bütünleşik izleme: 50 nokta | '+guncellemeYaz(data.Guncelleme_Zamani)+' | Deneysel model';
+  }catch(e){
+    if(istek!==butunlesikIstek)return;
+    butunlesikKontrol.checked=false;butunlesikKapat();
+    butunlesikDurum.textContent='Bütünleşik veri yüklenemedi; biyolojik harita gösteriliyor.';
+    console.error(e);
+  }
+}
+butunlesikKontrol.addEventListener('change',butunlesikGuncelle);
+setInterval(()=>{if(butunlesikKontrol.checked)butunlesikGuncelle();},300000);
 
 </script>
 </body>
