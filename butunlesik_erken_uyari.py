@@ -45,7 +45,7 @@ def guncel(v, gun):
 risk = oku("tekkekoy_gunluk_harita.geojson")
 ndvi = oku("tekkekoy_ndvi_harita.geojson")
 feromon = oku("feromon.geojson")
-parazit = tablo("parazit = oku("saha_ozet.json")["parazitlenme_mahalle"]")
+parazit = oku("saha_ozet.json")["parazitlenme_mahalle"]
 
 noktalar = risk["features"]
 
