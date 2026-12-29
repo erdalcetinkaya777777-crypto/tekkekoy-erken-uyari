@@ -1,614 +1,84 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tekkeköy Erken Uyarı Sistemi</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-body{font-family:Arial,sans-serif;background:#f1f8e9;text-align:center;margin:0}
-header{background:#1b5e20;color:white;padding:20px}
-main{padding:12px}
-h2,#bugun{color:#1b5e20}
-#bugun{font-size:20px;font-weight:bold}
-.map-container{position:relative}
-#map{height:65vh;min-height:350px;border:2px solid #1b5e20;border-radius:8px}
-.legend{
-position:absolute;
-bottom:35px;
-right:10px;
-z-index:1000;
-background:white;
-padding:10px;
-border:1px solid #555;
-border-radius:6px;
-text-align:left;
-font-size:12px;
-line-height:23px;
-pointer-events:auto;
-}
-.legend i{
-display:inline-block;
-width:16px;
-height:16px;
-margin-right:6px;
-border:1px solid #555;
-box-sizing:border-box;
-}
-.feromon-kontrol{
-display:flex;
-align-items:center;
-gap:5px;
-font-weight:bold;
-cursor:pointer;
-white-space:nowrap;
-}
-#feromonKontrol,#ndviKontrol,#butunlesikKontrol{
-accent-color:#1565C0;
-width:16px;
-height:16px;
-margin:0;
-cursor:pointer;
-}
-.koy-etiketi{background:transparent;border:none;box-shadow:none;color:white;font-size:13px;font-weight:bold;text-shadow:-1px -1px 2px black,1px 1px 2px black,0 0 5px black}
-.koy-etiketi::before{display:none}
-.kuzey{position:absolute;top:15px;right:15px;z-index:1000;color:white;font-size:25px;font-weight:bold;text-shadow:1px 1px 4px black;pointer-events:none}
-.ndvi-section{margin-top:30px;padding:20px;border-top:2px solid #1b5e20;background:white;border-radius:8px}
-.ndvi-button{display:inline-block;background:#2e7d32;color:white;padding:14px 24px;margin:10px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:17px}
-.ndvi-note{color:#555;font-size:14px}
-.feromon-kare{display:block;width:20px;height:20px;background:#7B1FA2;border:2px solid white;box-sizing:border-box;box-shadow:0 0 3px black}
-#feromonDurum{color:#7B1FA2;font-weight:bold}
-#ndviDurum{color:#1b5e20;font-weight:bold}
-.ndvi-halka{
-display:inline-block;
-width:14px;
-height:14px;
-border:3px solid;
-border-radius:50%;
-box-sizing:border-box;
-margin-right:5px;
-vertical-align:middle;
-}
-/* MOBIL GORUNUM */
-@media screen and (max-width:768px){
-.legend{
-font-size:6px;
-line-height:11.5px;
-padding:5px;
-border-radius:3px;
-right:5px;
-bottom:35px;
-}
-.legend i{
-width:8px;
-height:8px;
-margin-right:3px;
-}
-.legend hr{
-margin:4px 0;
-}
-.feromon-kontrol{
-font-size:9px;
-min-height:24px;
-gap:4px;
-}
-#feromonKontrol,#ndviKontrol,#butunlesikKontrol{
-width:16px;
-height:16px;
-}
-.ndvi-halka{
-width:9px;
-height:9px;
-border-width:2px;
-margin-right:3px;
-}
-}
-</style>
-</head>
-<body>
-<header>
-<h1>Tekkeköy Erken Uyarı Sistemi</h1>
-<p>Kahverengi Kokarca İzleme ve Risk Değerlendirme</p>
-</header>
-<main>
-<h2>Üretici Bilgilendirme Portalı</h2>
-<h2>Biyolojik Risk Erken Uyarı Haritası</h2>
-<p>Meteorolojik koşullara ve biyolojik modele göre tahmini risk.</p>
-<p id="bugun"></p>
-<p id="guncelleme">Veriler yükleniyor...</p>
-<p id="durum">Harita yükleniyor...</p>
-<p id="feromonDurum">Feromon verileri yükleniyor...</p>
-<p id="ndviDurum" hidden></p>
-<p id="butunlesikDurum" hidden role="status"></p>
-<div class="map-container">
-<div id="map"></div>
-<div class="kuzey">K<br>↑</div>
-<div class="legend">
-<strong id="riskSkala">Biyolojik Risk Skalası</strong><br>
-<i style="background:#16803C"></i>0–20 Çok düşük<br>
-<i style="background:#8BC34A"></i>20–40 Düşük<br>
-<i style="background:#FDD835"></i>40–60 Orta<br>
-<i style="background:#FB8C00"></i>60–80 Yüksek<br>
-<i style="background:#D32F2F"></i>80–100 Çok yüksek<br>
-<i style="background:#9E9E9E"></i>Değerlendirilmedi
-<hr>
-<label class="feromon-kontrol">
-<input type="checkbox" id="feromonKontrol" checked>
-Feromon Tuzakları
-</label>
-<label class="feromon-kontrol">
-<input type="checkbox" id="ndviKontrol">
-NDVI İndeksi
-</label>
-<label class="feromon-kontrol">
-<input type="checkbox" id="butunlesikKontrol">
-Bütünleşik Erken Uyarı Sistemi
-</label>
-<div id="ndviLejant" hidden>
-<hr>
-<strong>NDVI Yeşillik İndeksi</strong><br>
-<span class="ndvi-halka" style="border-color:#e8e5d5"></span>Çok düşük<br>
-<span class="ndvi-halka" style="border-color:#c5e1a5"></span>Düşük<br>
-<span class="ndvi-halka" style="border-color:#7cb342"></span>Orta<br>
-<span class="ndvi-halka" style="border-color:#388e3c"></span>Yüksek<br>
-<span class="ndvi-halka" style="border-color:#004d00"></span>Çok yüksek<br>
-<span class="ndvi-halka" style="border-color:#9e9e9e"></span>Veri yok
-</div>
-</div>
-</div>
-<p>Deneysel erken uyarı sistemi</p>
-<section class="ndvi-section">
-<h2>72 Saatlik Biyolojik Risk Tahmini</h2>
-<p>Önümüzdeki üç gün için saatlik risk değerlendirmesi.</p>
-<a class="ndvi-button" href="./tahmin72.html">72 Saatlik Risk Haritasını Aç</a>
-</section>
-<section class="ndvi-section">
-<h2>Bitki Örtüsü ve Uydu İzleme</h2>
-<a class="ndvi-button" href="./ndvi.html">🌿 Sentinel-2 NDVI Haritası</a>
-<p class="ndvi-note">NDVI doğrudan kokarca riskini göstermez.</p>
-</section>
-<section class="ndvi-section">
-<h2>Feromon Tuzakları</h2>
-<a class="ndvi-button" href="./saha.html#feromonDurum" style="background:#1565C0;">Feromon Tuzağı Gözlemleri</a>
-</section>
-<section class="ndvi-section">
-<h2>Biyolojik Mücadele</h2>
-<a class="ndvi-button" href="./saha.html#parazitDurum" style="background:#7B1FA2;">Yumurta Parazitlenme Sonuçları</a>
-</section>
-<section class="ndvi-section">
-<h2>Saha Gözlem Paneli</h2>
-<a class="ndvi-button" href="./saha.html">Saha Gözlem Panelini Aç</a>
-</section>
-</main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const tarih=new Intl.DateTimeFormat('tr-TR',{
-day:'numeric',
-month:'long',
-year:'numeric',
-timeZone:'Europe/Istanbul'
-});
-const saat=new Intl.DateTimeFormat('tr-TR',{
-hour:'2-digit',
-minute:'2-digit',
-hourCycle:'h23',
-timeZone:'Europe/Istanbul'
-});
-function bugun(){
-const d=new Date();
-document.getElementById('bugun').textContent=tarih.format(d)+' – Saat '+saat.format(d);
-}
-bugun();
-setInterval(bugun,1000);
-
-function tarihYaz(v){
-const d=new Date(v);
-return !v||isNaN(d.getTime())?'Belirsiz':tarih.format(d);
-}
-
-function guncellemeYaz(v){
-if(!v)return 'Henüz kaydedilmedi';
-if(!/T\d{2}:\d{2}.*(Z|[+-]\d{2}:\d{2})$/.test(String(v)))
-return 'Kesin güncelleme saati kaydedilmedi';
-const d=new Date(v);
-return isNaN(d.getTime())?'Belirsiz':tarih.format(d)+' – Saat '+saat.format(d);
-}
-
-const map=L.map('map').setView([41.15,36.46],11);
-
-L.tileLayer(
-'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-{
-attribution:'Imagery &copy; Esri and imagery providers',
-maxZoom:19
-}
-).addTo(map);
-
-L.control.scale({imperial:false}).addTo(map);
-
-// MOBILDE ARTI VE EKSI SOL ALTTA
-const mobil=window.matchMedia('(max-width:768px)');
-
-function zoomKonumu(){
-map.zoomControl.setPosition(mobil.matches?'bottomleft':'topleft');
-}
-zoomKonumu();
-
-if(mobil.addEventListener){
-mobil.addEventListener('change',zoomKonumu);
-}else{
-mobil.addListener(zoomKonumu);
-}
-
-const renkler=[
-'#16803C',
-'#8BC34A',
-'#FDD835',
-'#FB8C00',
-'#D32F2F'
-];
-
-const siniflar=[
-'Çok düşük',
-'Düşük',
-'Orta',
-'Yüksek',
-'Çok yüksek'
-];
-
-function puan(p){
-const r=p.Biyolojik_Puan;
-if(r==null||String(r).trim()==='')return null;
-const n=Number(r);
-return Number.isFinite(n)&&n>=0&&n<=100?n:null;
-}
-
-function sinif(n){
-return Math.max(0,Math.min(4,Math.ceil(n/20)-1));
-}
-
-function ddGoster(v, signed=false, unit=' DD'){
-if(v==null || String(v).trim()==='') return 'Veri yok';
-const n=Number(v);
-if(!Number.isFinite(n)) return 'Veri yok';
-return (signed && n>0 ? '+' : '')+n.toFixed(2)+unit;
-}
-
-function popupOlustur(satirlar){
-const popup=document.createElement('div');
-satirlar.forEach(v=>{
-const e=document.createElement('div');
-e.textContent=v;
-popup.appendChild(e);
-});
-return popup;
-}
-
-// NDVI HALKALARI ICIN AYRI KATMAN
-map.createPane('ndviPane');
-map.getPane('ndviPane').style.zIndex=390;
-
-let biyolojikKatman=null;
-// BIYOLOJIK RISK HARITASI
-fetch('./tekkekoy_gunluk_harita.geojson',{cache:'no-store'})
-.then(r=>{
-if(!r.ok)throw Error('Veri bulunamadı');
-return r.json();
-})
-.then(data=>{
-const layer=L.geoJSON(data,{
-pointToLayer:(f,ll)=>{
-const n=puan(f.properties||{});
-return L.circleMarker(ll,{
-radius:8,
-color:'#fff',
-weight:1.5,
-fillOpacity:0.9,
-fillColor:n===null?'#9E9E9E':renkler[sinif(n)]
-});
-},
-onEachFeature:(f,l)=>{
-const p=f.properties||{};
-const n=puan(p);
-l.bindPopup(popupOlustur([
-p.Yerlesim||p.Nokta_ID,
-'Veri tarihi: '+tarihYaz(p.Tarih),
-'Sıcaklık: '+p.Sicaklik_Ort_C+' °C',
-'Nem: %'+p.Nem_Ort_yuzde,
-'Yağış: '+p.Yagis_Toplam_mm+' mm',
-'Rüzgâr: '+p.Ruzgar_Ort_kmh+' km/sa',
-'Son 7 gün derece-gün: '+ddGoster(p.Derece_Gun),
-'Yılbaşından itibaren birikimli DD: '+ddGoster(p.Birikimli_DD),
-'2020–2025 DD ortalaması: '+ddGoster(p.Gecmis_DD_Ort),
-'Geçmiş DD minimum: '+ddGoster(p.Gecmis_DD_Min),
-'Geçmiş DD maksimum: '+ddGoster(p.Gecmis_DD_Max),
-'Referans yıl sayısı: '+(p.Referans_Yil_Sayisi ?? 'Veri yok'),
-'DD sapması: '+ddGoster(p.DD_Sapma, true),
-'DD yüzdelik sapması: '+ddGoster(p.DD_Sapma_Yuzde, true, '%'),
-'Not: DD sapması doğrudan kokarca riskini göstermez.',
-'Biyolojik puan: '+(n===null?'Veri yok':n.toFixed(2)),
-'Biyolojik risk: '+(n===null?'Değerlendirilmedi':siniflar[sinif(n)]),
-'Risk uyarısı: '+p.Kritik_Uyari
-]));
-if(p.Yerlesim){
-const e=document.createElement('span');
-e.textContent=p.Yerlesim;
-l.bindTooltip(e,{
-permanent:true,
-direction:'top',
-offset:[0,-8],
-className:'koy-etiketi',
-opacity:1
-});
-}
-}
-}).addTo(map);
-
-biyolojikKatman=layer;
-if(butunlesikKatman && butunlesikKontrol.checked) map.removeLayer(layer);
-if(layer.getBounds().isValid())
-map.fitBounds(layer.getBounds(),{padding:[25,25]});
-
-document.getElementById('guncelleme').textContent=
-'Son veri güncellemesi: '+guncellemeYaz(data.Guncelleme_Zamani);
-
-document.getElementById('durum').textContent=
-'İzleme noktası: '+data.features.length+
-(tarihYaz(data.features[0]?.properties?.Tarih)!==tarih.format(new Date())?
-' | Dikkat: Veriler güncel olmayabilir.':'');
-})
-.catch(()=>{
-document.getElementById('durum').textContent='Harita verileri yüklenemedi.';
-document.getElementById('guncelleme').textContent='Son veri güncellemesi: Belirsiz';
-});
-
-// FEROMON TUZAKLARI
-const feromonLayer=L.layerGroup().addTo(map);
-const feromonKontrol=document.getElementById('feromonKontrol');
-
-function feromonGoster(){
-if(feromonKontrol.checked){
-map.addLayer(feromonLayer);
-}else{
-map.removeLayer(feromonLayer);
-}
-}
-
-feromonKontrol.addEventListener('change',feromonGoster);
-feromonGoster();
-
-fetch('./feromon.geojson',{cache:'no-store'})
-.then(r=>{
-if(!r.ok)throw Error('Feromon verisi bulunamadı');
-return r.json();
-})
-.then(data=>{
-if(data.type!=='FeatureCollection'||!Array.isArray(data.features))
-throw Error('Geçersiz feromon verisi');
-
-let gercek=0;
-
-L.geoJSON(data,{
-filter:f=>{
-const c=f.geometry?.coordinates;
-return f.properties?.Test_Kaydi===false&&
-f.geometry?.type==='Point'&&
-Array.isArray(c)&&
-Number.isFinite(c[0])&&
-Number.isFinite(c[1])&&
-Math.abs(c[0])<=180&&
-Math.abs(c[1])<=90;
-},
-pointToLayer:(f,ll)=>{
-gercek++;
-return L.marker(ll,{
-icon:L.divIcon({
-className:'feromon-icon',
-html:'<span class="feromon-kare"></span>',
-iconSize:[20,20],
-iconAnchor:[10,10]
-}),
-zIndexOffset:1000
-});
-},
-onEachFeature:(f,l)=>{
-const p=f.properties||{};
-l.bindPopup(popupOlustur([
-'FEROMON TUZAĞI',
-'Tuzak: '+(p.Tuzak_ID??'Belirsiz'),
-'Mahalle: '+(p.Yerlesim??'Belirsiz'),
-'Gözlem tarihi: '+(p.Tarih??'Belirsiz'),
-'Ergin: '+(p.Ergin??'Veri yok'),
-'Nimf: '+(p.Nimf??'Veri yok'),
-'Toplam: '+(p.Toplam??'Veri yok'),
-'Kontrol aralığı: '+(p.Kontrol_Gunu??'Belirsiz')+' gün',
-'Gerçek saha gözlemi'
-]));
-}
-}).addTo(feromonLayer);
-
-document.getElementById('feromonDurum').textContent=
-'Gerçek tuzak kaydı: '+gercek;
-})
-.catch(e=>{
-console.error(e);
-document.getElementById('feromonDurum').textContent=
-'Feromon verileri yüklenemedi.';
-});
-
-// SENTINEL-2 NDVI KATMANI
-const ndviLayer=L.layerGroup();
-const ndviKontrol=document.getElementById('ndviKontrol');
-const ndviLejant=document.getElementById('ndviLejant');
-const ndviDurum=document.getElementById('ndviDurum');
-
-let ndviYukleniyor=false;
-
-function ndviDeger(v){
-if(v==null||String(v).trim()==='')return null;
-const n=Number(v);
-return Number.isFinite(n)&&n>=-1&&n<=1?n:null;
-}
-
-function ndviRenk(v){
-const n=ndviDeger(v);
-if(n===null)return '#9e9e9e';
-if(n<0.2)return '#e8e5d5';
-if(n<0.4)return '#c5e1a5';
-if(n<0.6)return '#7cb342';
-if(n<0.8)return '#388e3c';
-return '#004d00';
-}
-
-function ndviSinif(v){
-const n=ndviDeger(v);
-if(n===null)return 'Veri yok';
-if(n<0.2)return 'Çok düşük';
-if(n<0.4)return 'Düşük';
-if(n<0.6)return 'Orta';
-if(n<0.8)return 'Yüksek';
-return 'Çok yüksek';
-}
-
-async function ndviGuncelle(){
-if(ndviYukleniyor)return;
-ndviYukleniyor=true;
-
-try{
-const response=await fetch(
-'./tekkekoy_ndvi_harita.geojson?t='+Date.now(),
-{cache:'no-store'}
-);
-
-if(!response.ok)
-throw Error('NDVI verisi alınamadı');
-
-const data=await response.json();
-
-if(data.type!=='FeatureCollection'||!Array.isArray(data.features))
-throw Error('Geçersiz NDVI verisi');
-
-let gecerli=0;
-let eksik=0;
-
-const yeniKatman=L.geoJSON(data,{
-filter:f=>{
-const c=f.geometry?.coordinates;
-return f.geometry?.type==='Point'&&
-Array.isArray(c)&&
-Number.isFinite(c[0])&&
-Number.isFinite(c[1])&&
-Math.abs(c[0])<=180&&
-Math.abs(c[1])<=90;
-},
-pointToLayer:(f,ll)=>{
-const n=ndviDeger(f.properties?.NDVI);
-
-if(n===null){
-eksik++;
-}else{
-gecerli++;
-}
-
-return L.circleMarker(ll,{
-pane:'ndviPane',
-radius:13,
-color:ndviRenk(n),
-weight:4,
-opacity:1,
-fill:false
-});
-},
-onEachFeature:(f,l)=>{
-const p=f.properties||{};
-const n=ndviDeger(p.NDVI);
-
-l.bindPopup(popupOlustur([
-'SENTINEL-2 NDVI',
-p.Yerlesim||p.Nokta_ID||'',
-'NDVI: '+(n===null?'Veri yok':n.toFixed(3)),
-'Yeşillik düzeyi: '+ndviSinif(n),
-'Uydu çekim tarihi: '+tarihYaz(p.Tarih),
-'Veri yaşı: '+(p.Veri_Yasi_Gun!=null?p.Veri_Yasi_Gun+' gün':'Bilinmiyor'),
-'Kalite: '+(p.Kalite||'Bilinmiyor'),
-'NDVI doğrudan kokarca riskini göstermez.'
-]));
-}
-});
-
-ndviLayer.clearLayers();
-yeniKatman.addTo(ndviLayer);
-
-ndviDurum.textContent=
-'Geçerli NDVI: '+gecerli+' | Eksik: '+eksik;
-
-}catch(e){
-console.error(e);
-ndviDurum.textContent=
-'NDVI verileri yenilenemedi.';
-}finally{
-ndviYukleniyor=false;
-}
-}
-
-function ndviGoster(){
-if(ndviKontrol.checked){
-map.addLayer(ndviLayer);
-ndviLejant.hidden=false;
-ndviDurum.hidden=false;
-ndviDurum.textContent='NDVI verileri yükleniyor...';
-ndviGuncelle();
-}else{
-map.removeLayer(ndviLayer);
-ndviLejant.hidden=true;
-ndviDurum.hidden=true;
-}
-}
-
-ndviKontrol.addEventListener('change',ndviGoster);
-ndviGoster();
-
-// NDVI ACIKKEN 5 DAKIKADA BIR VERI KONTROLU
-setInterval(()=>{
-if(ndviKontrol.checked){
-ndviGuncelle();
-}
-},300000);
-
-
 // BUTUNLESIK ERKEN UYARI KATMANI
 const butunlesikKontrol=document.getElementById('butunlesikKontrol');
 const butunlesikDurum=document.getElementById('butunlesikDurum');
+
+const butunlesikRenkler=[
+  '#FEE5D9',
+  '#FCAE91',
+  '#FB6A4A',
+  '#DE2D26',
+  '#99000D'
+];
+
 let butunlesikKatman=null, butunlesikIstek=0;
-function butunlesikKapat(){
-  if(butunlesikKatman) map.removeLayer(butunlesikKatman);
-  butunlesikKatman=null;
-  if(biyolojikKatman) map.addLayer(biyolojikKatman);
-  document.getElementById('riskSkala').textContent='Biyolojik Risk Skalası';
+
+function riskLejantiGuncelle(aktif){
+  const palet=aktif?butunlesikRenkler:renkler;
+  document.querySelectorAll('.legend i').forEach((e,i)=>{
+    if(i<5)e.style.background=palet[i];
+  });
+  document.getElementById('riskSkala').textContent=
+    aktif?'Bütünleşik Risk Skalası':'Biyolojik Risk Skalası';
 }
+
+function butunlesikKapat(){
+  if(butunlesikKatman)map.removeLayer(butunlesikKatman);
+  butunlesikKatman=null;
+  if(biyolojikKatman)map.addLayer(biyolojikKatman);
+  riskLejantiGuncelle(false);
+}
+
 function deger(v,birim=''){
   return v==null||String(v).trim()===''?'Veri yok':String(v)+birim;
 }
+
 async function butunlesikGuncelle(){
   const istek=++butunlesikIstek;
-  if(!butunlesikKontrol.checked){butunlesikKapat();butunlesikDurum.hidden=true;return;}
+
+  if(!butunlesikKontrol.checked){
+    butunlesikKapat();
+    butunlesikDurum.hidden=true;
+    return;
+  }
+
   butunlesikDurum.hidden=false;
   butunlesikDurum.textContent='Bütünleşik veriler yükleniyor...';
+
   try{
-    const r=await fetch('./butunlesik_erken_uyari.geojson?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw Error('Veri bulunamadı');
+    const r=await fetch(
+      './butunlesik_erken_uyari.geojson?t='+Date.now(),
+      {cache:'no-store'}
+    );
+
+    if(!r.ok)throw Error('Veri bulunamadı');
+
     const data=await r.json();
-    if(data.type!=='FeatureCollection'||data.features?.length!==50) throw Error('Eksik izleme verisi');
+
+    if(data.type!=='FeatureCollection'||data.features?.length!==50)
+      throw Error('Eksik izleme verisi');
+
     const yeni=L.geoJSON(data,{
       pointToLayer:(f,ll)=>{
-        const n=puan({Biyolojik_Puan:f.properties?.Butunlesik_Puan});
-        return L.circleMarker(ll,{radius:8,color:'#fff',weight:1.5,fillOpacity:0.9,fillColor:n===null?'#9E9E9E':renkler[sinif(n)]});
+        const n=puan({
+          Biyolojik_Puan:f.properties?.Butunlesik_Puan
+        });
+
+        return L.circleMarker(ll,{
+          radius:8,
+          color:'#fff',
+          weight:1.5,
+          fillOpacity:0.9,
+          fillColor:n===null?'#9E9E9E':butunlesikRenkler[sinif(n)]
+        });
       },
+
       onEachFeature:(f,l)=>{
         const p=f.properties||{};
         const n=puan({Biyolojik_Puan:p.Butunlesik_Puan});
+
         l.bindPopup(popupOlustur([
-          'BÜTÜNLEŞİK ERKEN UYARI',p.Yerlesim||p.Nokta_ID||'',
+          'BÜTÜNLEŞİK ERKEN UYARI',
+          p.Yerlesim||p.Nokta_ID||'',
           'Veri tarihi: '+tarihYaz(p.Tarih),
           'Bütünleşik risk: '+(n===null?'Değerlendirilmedi':siniflar[sinif(n)]),
           'Bütünleşik puan: '+deger(n),
@@ -620,7 +90,8 @@ async function butunlesikGuncelle(){
           'Birikimli derece-gün: '+ddGoster(p.Birikimli_DD),
           '2020–2025 DD ortalaması: '+ddGoster(p.Gecmis_DD_Ort),
           'DD sapması: '+ddGoster(p.DD_Sapma,true),
-          'NDVI: '+deger(p.NDVI), 'NDVI tarihi: '+tarihYaz(p.NDVI_Tarih),
+          'NDVI: '+deger(p.NDVI),
+          'NDVI tarihi: '+tarihYaz(p.NDVI_Tarih),
           'NDVI kalite: '+deger(p.NDVI_Kalite),
           'Güncel yerel tuzak sayısı: '+deger(p.Feromon_Tuzak_Sayisi),
           'Günlük yakalanma (tuzak başına): '+deger(p.Feromon_Gunluk_Ortalama),
@@ -631,24 +102,50 @@ async function butunlesikGuncelle(){
           'Model: '+deger(p.Model_Durumu),
           'Deneysel değerlendirme; ilaçlama önerisi değildir.'
         ]));
-        if(p.Yerlesim){const e=document.createElement('span');e.textContent=p.Yerlesim;l.bindTooltip(e,{permanent:true,direction:'top',offset:[0,-8],className:'koy-etiketi',opacity:1});}
+
+        if(p.Yerlesim){
+          const e=document.createElement('span');
+          e.textContent=p.Yerlesim;
+          l.bindTooltip(e,{
+            permanent:true,
+            direction:'top',
+            offset:[0,-8],
+            className:'koy-etiketi',
+            opacity:1
+          });
+        }
       }
     });
+
     if(istek!==butunlesikIstek||!butunlesikKontrol.checked)return;
+
     if(butunlesikKatman)map.removeLayer(butunlesikKatman);
     if(biyolojikKatman)map.removeLayer(biyolojikKatman);
+
     butunlesikKatman=yeni.addTo(map);
-    document.getElementById('riskSkala').textContent='Bütünleşik Risk Skalası';
-    butunlesikDurum.textContent='Bütünleşik izleme: 50 nokta | '+guncellemeYaz(data.Guncelleme_Zamani)+' | Deneysel model';
+
+    riskLejantiGuncelle(true);
+
+    butunlesikDurum.textContent=
+      'Bütünleşik izleme: 50 nokta | '+
+      guncellemeYaz(data.Guncelleme_Zamani)+
+      ' | Deneysel model';
+
   }catch(e){
     if(istek!==butunlesikIstek)return;
-    butunlesikKontrol.checked=false;butunlesikKapat();
-    butunlesikDurum.textContent='Bütünleşik veri yüklenemedi; biyolojik harita gösteriliyor.';
+    butunlesikKontrol.checked=false;
+    butunlesikKapat();
+    butunlesikDurum.textContent=
+      'Bütünleşik veri yüklenemedi; biyolojik harita gösteriliyor.';
     console.error(e);
   }
 }
+
 butunlesikKontrol.addEventListener('change',butunlesikGuncelle);
-setInterval(()=>{if(butunlesikKontrol.checked)butunlesikGuncelle();},300000);
+
+setInterval(()=>{
+  if(butunlesikKontrol.checked)butunlesikGuncelle();
+},300000);
 
 </script>
 </body>
