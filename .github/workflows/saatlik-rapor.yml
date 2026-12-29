@@ -1,32 +1,27 @@
+
 name: Tekkekoy Erken Uyari
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *'
-
 permissions:
   contents: write
   pages: write
   id-token: write
-
 concurrency:
   group: tekkekoy-erken-uyari
   cancel-in-progress: false
-
 jobs:
   rapor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       TZ: Europe/Istanbul
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - run: pip install pandas requests matplotlib
 
       - name: Meteoroloji
@@ -67,13 +62,33 @@ jobs:
       - name: Otomatik harita
         run: python otomatik_harita.py
 
+      - name: Butunlesik Erken Uyari Sistemi
+        id: butunlesik
+        continue-on-error: true
+        run: |
+          rm -f butunlesik_erken_uyari.geojson
+          python butunlesik_erken_uyari.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          dosya = Path('butunlesik_erken_uyari.geojson')
+          veri = json.loads(dosya.read_text(encoding='utf-8'))
+          assert veri['type'] == 'FeatureCollection'
+          assert len(veri['features']) == 50
+          print('Butunlesik izleme noktasi: 50')
+          print('Butunlesik veri dosyasi hazir.')
+          PY
+
       - name: 72 Saatlik Biyolojik Risk Tahmini
         continue-on-error: true
         run: python risk_tahmin_72saat.py
 
       - name: Web haritasi
         shell: python
+        env:
+          BUTUNLESIK_DURUM: ${{ steps.butunlesik.outcome }}
         run: |
+          import os
           import json
           import shutil
           import pandas as pd
@@ -122,6 +137,19 @@ jobs:
                   shutil.copy2(f, 'web')
               else:
                   print('UYARI: Portal dosyasi hazir degil:', f)
+
+          hedef = Path('web/butunlesik_erken_uyari.geojson')
+          hedef.unlink(missing_ok=True)
+
+          if (
+              os.environ.get('BUTUNLESIK_DURUM') == 'success'
+              and Path('butunlesik_erken_uyari.geojson').exists()
+          ):
+              shutil.copy2('butunlesik_erken_uyari.geojson', hedef)
+              print('Butunlesik erken uyari haritasi yayima hazir.')
+          else:
+              print('UYARI: Butunlesik harita hazir degil.')
+              print('Mevcut portal yayimina devam ediliyor.')
 
           print('Toplam izleme noktasi:', len(features))
           print('Guncelleme:', veri.get('Guncelleme_Zamani'))
