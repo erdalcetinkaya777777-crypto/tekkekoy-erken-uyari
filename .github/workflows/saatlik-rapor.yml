@@ -1,4 +1,3 @@
-
 name: Tekkekoy Erken Uyari
 on:
   workflow_dispatch:
@@ -125,6 +124,54 @@ jobs:
                   shutil.copy2(f, 'web')
               else:
                   print('UYARI: Portal dosyasi hazir degil:', f)
+
+          # Pilot gozlemler yalnizca anonim mahalle ozeti olarak yayimlanir.
+          pilot_hedef = Path('web/pilot_gozlem.json')
+          pilot_hedef.unlink(missing_ok=True)
+          try:
+              pilot = json.loads(Path('pilot_gozlem.json').read_text(encoding='utf-8-sig'))
+              assert pilot['veri_turu'] == 'PILOT'
+              assert pilot['gercek_riske_dahil'] is False
+              assert pilot['bilimsel_kalibrasyon'] is False
+              kayitlar = []
+              alanlar = ('gozlem_sayisi', 'feromon_gozlem_sayisi',
+                         'parazitlenme_gozlem_sayisi', 'diger_gozlem_sayisi')
+              def sayi(n):
+                  assert type(n) is int and n >= 0
+                  return n
+              for x in pilot['mahalleler']:
+                  assert isinstance(x['mahalle'], str) and x['mahalle'].strip()
+                  assert x['veri_turu'] == 'PILOT'
+                  assert x['risk_puani'] is None
+                  assert x['risk_sinifi'] == 'Değerlendirilmedi'
+                  a = {k: sayi(x[k]) for k in alanlar}
+                  assert a['gozlem_sayisi'] == sum(a[k] for k in alanlar[1:])
+                  kayitlar.append({
+                      'mahalle': x['mahalle'].strip(),
+                      **a,
+                      'veri_turu': 'PILOT',
+                      'risk_puani': None,
+                      'risk_sinifi': 'Değerlendirilmedi'
+                  })
+              toplam = sayi(pilot['toplam_pilot_gozlem'])
+              eksik = sayi(pilot['eksik_mahalle_kaydi'])
+              assert sayi(pilot['mahalle_sayisi']) == len(kayitlar)
+              assert sum(x['gozlem_sayisi'] for x in kayitlar) + eksik == toplam
+              pilot_hedef.write_text(json.dumps({
+                  'veri_turu': 'PILOT',
+                  'gercek_riske_dahil': False,
+                  'bilimsel_kalibrasyon': False,
+                  'mahalle_sayisi': len(kayitlar),
+                  'eksik_mahalle_kaydi': eksik,
+                  'toplam_pilot_gozlem': toplam,
+                  'mahalleler': kayitlar
+              }, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+              print('PILOT GOZLEM JSON YAYIMA HAZIR.')
+              print('Pilot gozlem:', toplam)
+          except (OSError, ValueError, KeyError, TypeError, AssertionError):
+              pilot_hedef.unlink(missing_ok=True)
+              print('UYARI: Pilot JSON eksik veya gecersiz; diger portal dosyalari yayimlanacak.')
+
           hedef = Path('web/butunlesik_erken_uyari.geojson')
           hedef.unlink(missing_ok=True)
           if (
