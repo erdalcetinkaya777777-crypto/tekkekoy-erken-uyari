@@ -1,4 +1,3 @@
-
 import os
 import csv
 import json
@@ -15,6 +14,7 @@ token = os.environ.get("GOOGLE_ACCESS_TOKEN")
 
 if not sheet_id:
     raise SystemExit("SAHA_SHEET_ID eksik.")
+
 if not token:
     raise SystemExit("GOOGLE_ACCESS_TOKEN eksik.")
 
@@ -32,11 +32,13 @@ def veri_al(bicim):
         url + "?valueRenderOption=" + bicim,
         headers={"Authorization": "Bearer " + token}
     )
+
     try:
         with urllib.request.urlopen(
             request, timeout=60
         ) as response:
             return json.load(response).get("values", [])
+
     except urllib.error.HTTPError as error:
         raise SystemExit(
             "Google Sheets HTTP hata: " + str(error.code)
@@ -57,7 +59,8 @@ zorunlu = [
     "Gözlem Türü",
     "Enlem (Latitude)",
     "Boylam (Longitude)",
-    "Kayıt Niteliği"
+    "Kayıt Niteliği",
+    "Mahalle Adı"
 ]
 
 for baslik in zorunlu:
@@ -134,20 +137,109 @@ for i, row in enumerate(rows[1:], start=1):
     else:
         records.append(row)
 
+
 def csv_yaz(dosya, veriler):
+
     output = BASE / dosya
 
     with output.open(
         "w", encoding="utf-8-sig", newline=""
     ) as file:
+
         writer = csv.writer(file)
         writer.writerow(headers)
         writer.writerows(veriler)
 
     print("Olusturulan dosya:", output.name)
 
+
 csv_yaz("tekkekoy_saha_verileri.csv", records)
 csv_yaz("tekkekoy_pilot_verileri.csv", pilot_records)
+
+
+# BAGIMSIZ PILOT GOZLEM JSON DOSYASI
+
+pilot_ozet = {}
+pilot_eksik = 0
+
+for row in pilot_records:
+
+    kayit = dict(zip(headers, row))
+
+    mahalle = str(
+        kayit.get("Mahalle Adı", "")
+    ).strip()
+
+    if not mahalle:
+        pilot_eksik += 1
+        continue
+
+    anahtar = normalize(mahalle)
+
+    if anahtar not in pilot_ozet:
+
+        pilot_ozet[anahtar] = {
+            "mahalle": mahalle,
+            "gozlem_sayisi": 0,
+            "feromon_gozlem_sayisi": 0,
+            "parazitlenme_gozlem_sayisi": 0,
+            "diger_gozlem_sayisi": 0,
+            "veri_turu": "PILOT",
+            "risk_puani": None,
+            "risk_sinifi": "Değerlendirilmedi",
+            "renk": "#808080"
+        }
+
+    ozet = pilot_ozet[anahtar]
+
+    ozet["gozlem_sayisi"] += 1
+
+    gozlem_turu = normalize(
+        kayit.get("Gözlem Türü", "")
+    )
+
+    if gozlem_turu == normalize("Feromon Tuzağı Sayımı"):
+
+        ozet["feromon_gozlem_sayisi"] += 1
+
+    elif gozlem_turu == normalize(
+        "Yumurta Parazitlenme Gözlemi"
+    ):
+
+        ozet["parazitlenme_gozlem_sayisi"] += 1
+
+    else:
+
+        ozet["diger_gozlem_sayisi"] += 1
+
+
+pilot_json = {
+    "surum": "1.0",
+    "veri_turu": "PILOT",
+    "bilimsel_kalibrasyon": False,
+    "gercek_riske_dahil": False,
+    "uyari": (
+        "Deneysel pilot gözlemler. "
+        "Gerçek biyolojik risk değerlendirmesine dahil değildir."
+    ),
+    "toplam_pilot_gozlem": len(pilot_records),
+    "eksik_mahalle_kaydi": pilot_eksik,
+    "mahalle_sayisi": len(pilot_ozet),
+    "mahalleler": list(pilot_ozet.values())
+}
+
+with (BASE / "pilot_gozlem.json").open(
+    "w", encoding="utf-8"
+) as file:
+
+    json.dump(
+        pilot_json,
+        file,
+        ensure_ascii=False,
+        indent=2,
+        allow_nan=False
+    )
+
 
 print("SAHA VERILERI BASARIYLA AKTARILDI")
 print("Sutun sayisi:", len(headers))
@@ -157,6 +249,12 @@ print("Pilot gozlem:", len(pilot_records))
 print("Sistem test kaydi:", test)
 print("Belirsiz kayit:", belirsiz)
 print("Gecersiz koordinat hucresi:", gecersiz_koordinat)
+
 print("KOORDINAT HASSASIYETI KORUNDU")
 print("PILOT VERILER AYRI DOSYAYA AKTARILDI")
 print("SISTEM TESTLERI ANALIZ DISI BIRAKILDI")
+
+print("PILOT JSON DOSYASI OLUSTURULDU")
+print("Pilot mahalle sayisi:", len(pilot_ozet))
+print("Eksik pilot mahalle kaydi:", pilot_eksik)
+print("PILOT VERILER GERCEK RISK HESABINA DAHIL EDILMEDI")
