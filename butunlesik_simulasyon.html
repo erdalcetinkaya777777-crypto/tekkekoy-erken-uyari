@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -68,6 +67,25 @@ select {
 #durum {
     padding: 8px;
     font-size: 13px;
+}
+
+/* Mahalle isimleri */
+.mahalle-etiketi {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow:
+        1px 1px 3px black,
+        -1px -1px 3px black,
+        1px -1px 3px black,
+        -1px 1px 3px black;
+    pointer-events: none;
+}
+.mahalle-etiketi::before {
+    display: none;
 }
 </style>
 </head>
@@ -219,6 +237,7 @@ function goster() {
         Parazitlenme: %${s.Parazitlenme_Yuzde}<br>
 
         <hr>
+
         Sıcaklık: Senaryoda tanımlanmadı<br>
         Nem: Senaryoda tanımlanmadı<br>
         Yağış: Senaryoda tanımlanmadı<br>
@@ -226,6 +245,7 @@ function goster() {
         Derece-gün: Senaryoda tanımlanmadı<br>
 
         <hr>
+
         <b>Deneme ağırlıkları</b><br>
         Biyolojik: %${agirliklar.biyolojik * 100}<br>
         Feromon: %${agirliklar.feromon * 100}<br>
@@ -233,9 +253,11 @@ function goster() {
         Parazitlenme: %${agirliklar.parazitlenme * 100}<br>
 
         <hr>
+
         Enlem: ${n.lat.toFixed(6)}<br>
         Boylam: ${n.lon.toFixed(6)}<br>
         Bilimsel kalibrasyon: Bekleniyor
+
         </div>`;
 
         L.circleMarker([n.lat, n.lon], {
@@ -249,6 +271,16 @@ function goster() {
             maxWidth: 290,
             maxHeight: 350
         })
+
+        // Mahalle isimlerini kalıcı göster
+        .bindTooltip(temizle(n.ad), {
+            permanent: true,
+            direction: "top",
+            offset: [0, -8],
+            className: "mahalle-etiketi",
+            opacity: 1
+        })
+
         .addTo(katman);
 
         sinirlar.push([n.lat, n.lon]);
@@ -271,12 +303,15 @@ async function baslat() {
     try {
 
         const [csv, json] = await Promise.all([
+
             fetch("tekkekoy_50_koordinat.csv", {
                 cache: "no-store"
             }),
+
             fetch("butunlesik_simulasyon.json", {
                 cache: "no-store"
             })
+
         ]);
 
         if (!csv.ok) {
@@ -298,6 +333,7 @@ async function baslat() {
         });
 
         noktalar = tablo.data.map((r, i) => ({
+
             ad: deger(r, [
                 "mahalle", "mahalleadı", "mahalleadi",
                 "ad", "nokta", "yerlesim", "name"
@@ -327,10 +363,14 @@ async function baslat() {
         secim.innerHTML = "";
 
         senaryolar.forEach((s, i) => {
+
             const option = document.createElement("option");
+
             option.value = i;
+
             option.textContent =
                 `${s.Senaryo}: ${s.Senaryo_Adi}`;
+
             secim.appendChild(option);
         });
 
@@ -339,7 +379,9 @@ async function baslat() {
         goster();
 
     } catch (hata) {
+
         durum.textContent = "UYARI: " + hata.message;
+
     }
 }
 
