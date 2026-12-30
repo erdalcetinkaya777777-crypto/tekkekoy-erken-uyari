@@ -1,29 +1,5 @@
 {
   "type": "FeatureCollection",
-  "Guncelleme_Zamani": "2026-12-30T02:44:12.993381+00:00",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          36.48149,
-          41.10949
-        ]
-      },
-      "properties": {
-        "Tuzak_ID": "Tuzak 01",
-        "Yerlesim": "sarıyurt",
-        "Tarih": "29.12.2026 10:00",
-        "Ergin": 45,
-        "Nimf": 24,
-        "Toplam": 69,
-        "Kontrol_Gunu": 4,
-        "Gunluk_Ortalama": 17.25,
-        "Risk_Puani": null,
-        "Test_Kaydi": false,
-        "Veri_Durumu": "Gerçek Gözlem"
-      }
-    }
-  ]
+  "Guncelleme_Zamani": "2026-12-30T03:22:39.832391+00:00",
+  "features": []
 }
