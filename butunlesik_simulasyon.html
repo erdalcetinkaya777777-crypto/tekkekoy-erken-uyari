@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -68,22 +69,26 @@ select {
     padding: 8px;
     font-size: 13px;
 }
-.mahalle-etiketi {
+.mahalle-ikon {
     background: transparent;
     border: none;
-    box-shadow: none;
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    text-shadow:
-        1px 1px 3px black,
-        -1px -1px 3px black,
-        1px -1px 3px black,
-        -1px 1px 3px black;
-    pointer-events: none;
+    overflow: visible !important;
+    pointer-events: none !important;
 }
-.mahalle-etiketi::before {
-    display: none;
+.mahalle-yazi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.70);
+    padding: 2px 4px;
+    border-radius: 3px;
+    text-shadow: 1px 1px 2px black;
+    pointer-events: none;
 }
 </style>
 </head>
@@ -93,6 +98,7 @@ select {
 <header>
 <h2>Tekkeköy Bütünleşik Erken Uyarı</h2>
 <div>Bağımsız Simülasyon Haritası</div>
+<div>Mahalle Etiketleri — Sürüm 2.0</div>
 </header>
 
 <div class="uyari">
@@ -130,13 +136,21 @@ L.tileLayer(
     }
 ).addTo(map);
 
+// Bağımsız mahalle isimleri katmanı
+
+map.createPane("mahallePane");
+map.getPane("mahallePane").style.zIndex = 650;
+map.getPane("mahallePane").style.pointerEvents = "none";
+
 const katman = L.layerGroup().addTo(map);
+const isimKatmani = L.layerGroup().addTo(map);
 
 const lejant = L.control({
     position: "bottomright"
 });
 
 lejant.onAdd = function() {
+
     const div = L.DomUtil.create("div", "lejant");
 
     const renkler = [
@@ -188,9 +202,14 @@ function anahtar(s) {
 }
 
 function deger(satir, adlar) {
-    for (const [k, v] of Object.entries(satir)) {
-        if (adlar.includes(anahtar(k))) {
-            return v;
+    for (const ad of adlar) {
+        for (const [k, v] of Object.entries(satir)) {
+            if (
+                anahtar(k) === ad &&
+                String(v ?? "").trim() !== ""
+            ) {
+                return v;
+            }
         }
     }
     return "";
@@ -210,6 +229,7 @@ function goster() {
     if (!s) return;
 
     katman.clearLayers();
+    isimKatmani.clearLayers();
 
     const sinirlar = [];
 
@@ -235,7 +255,6 @@ function goster() {
         Parazitlenme: %${s.Parazitlenme_Yuzde}<br>
 
         <hr>
-
         Sıcaklık: Senaryoda tanımlanmadı<br>
         Nem: Senaryoda tanımlanmadı<br>
         Yağış: Senaryoda tanımlanmadı<br>
@@ -243,7 +262,6 @@ function goster() {
         Derece-gün: Senaryoda tanımlanmadı<br>
 
         <hr>
-
         <b>Deneme ağırlıkları</b><br>
         Biyolojik: %${agirliklar.biyolojik * 100}<br>
         Feromon: %${agirliklar.feromon * 100}<br>
@@ -251,12 +269,12 @@ function goster() {
         Parazitlenme: %${agirliklar.parazitlenme * 100}<br>
 
         <hr>
-
         Enlem: ${n.lat.toFixed(6)}<br>
         Boylam: ${n.lon.toFixed(6)}<br>
         Bilimsel kalibrasyon: Bekleniyor
-
         </div>`;
+
+        // Mevcut renkli risk noktası
 
         L.circleMarker([n.lat, n.lon], {
             radius: 8,
@@ -269,26 +287,42 @@ function goster() {
             maxWidth: 290,
             maxHeight: 350
         })
-        .bindTooltip(temizle(n.ad), {
-            permanent: true,
-            direction: "top",
-            offset: [0, -8],
-            className: "mahalle-etiketi",
-            opacity: 1
-        })
         .addTo(katman);
 
+        // Kalıcı ve bağımsız mahalle ismi
+
+        const mahalleIkonu = L.divIcon({
+            className: "mahalle-ikon",
+            html: `<span class="mahalle-yazi">${temizle(n.ad)}</span>`,
+            iconSize: [1, 1],
+            iconAnchor: [0, 12]
+        });
+
+        L.marker([n.lat, n.lon], {
+            icon: mahalleIkonu,
+            pane: "mahallePane",
+            interactive: false,
+            keyboard: false
+        }).addTo(isimKatmani);
+
         sinirlar.push([n.lat, n.lon]);
+
     });
 
     if (sinirlar.length) {
         map.fitBounds(sinirlar, {
-            padding: [25, 25]
+            padding: [35, 35]
         });
     }
 
+    const eksikIsim = noktalar.filter(
+        n => n.isimEksik
+    ).length;
+
     durum.textContent =
         `Nokta: ${noktalar.length}/50 | ` +
+        `Etiket: ${isimKatmani.getLayers().length} | ` +
+        `Eksik mahalle adı: ${eksikIsim} | ` +
         `Senaryo: ${s.Senaryo_Adi} | ` +
         `Deneme puanı: ${s.Simulasyon_Puani}`;
 }
@@ -298,23 +332,24 @@ async function baslat() {
     try {
 
         const [csv, json] = await Promise.all([
-
             fetch("tekkekoy_50_koordinat.csv", {
                 cache: "no-store"
             }),
-
             fetch("butunlesik_simulasyon.json", {
                 cache: "no-store"
             })
-
         ]);
 
         if (!csv.ok) {
-            throw new Error("Koordinat dosyası okunamadı.");
+            throw new Error(
+                "Koordinat dosyası okunamadı."
+            );
         }
 
         if (!json.ok) {
-            throw new Error("Simülasyon JSON dosyası henüz hazır değil.");
+            throw new Error(
+                "Simülasyon JSON dosyası henüz hazır değil."
+            );
         }
 
         const veri = await json.json();
@@ -322,27 +357,49 @@ async function baslat() {
         senaryolar = veri.senaryolar;
         agirliklar = veri.agirliklar;
 
+        if (!Array.isArray(senaryolar) || !senaryolar.length) {
+            throw new Error(
+                "Simülasyon senaryoları bulunamadı."
+            );
+        }
+
         const tablo = Papa.parse(await csv.text(), {
             header: true,
             skipEmptyLines: "greedy"
         });
 
-        noktalar = tablo.data.map((r, i) => ({
+        noktalar = tablo.data.map((r, i) => {
 
-            ad: deger(r, [
-                "mahalle", "mahalleadi",
-                "ad", "nokta", "yerlesim", "name"
-            ]) || `Nokta ${i + 1}`,
+            const mahalleAdi = String(deger(r, [
+                "mahalleadi",
+                "mahalleismi",
+                "mahalle",
+                "yerlesimadi",
+                "yerlesim",
+                "noktaadi",
+                "ad",
+                "isim",
+                "name",
+                "nokta"
+            ])).trim();
 
-            lat: sayi(deger(r, [
-                "enlem", "latitude", "lat"
-            ])),
+            return {
 
-            lon: sayi(deger(r, [
-                "boylam", "longitude", "lon", "lng"
-            ]))
+                ad: mahalleAdi || `Nokta ${i + 1}`,
 
-        })).filter(n =>
+                isimEksik: !mahalleAdi,
+
+                lat: sayi(deger(r, [
+                    "enlem", "latitude", "lat"
+                ])),
+
+                lon: sayi(deger(r, [
+                    "boylam", "longitude", "lon", "lng"
+                ]))
+
+            };
+
+        }).filter(n =>
             Number.isFinite(n.lat) &&
             Number.isFinite(n.lon) &&
             Math.abs(n.lat) <= 90 &&
@@ -367,6 +424,7 @@ async function baslat() {
                 `${s.Senaryo}: ${s.Senaryo_Adi}`;
 
             secim.appendChild(option);
+
         });
 
         secim.addEventListener("change", goster);
