@@ -1,3 +1,4 @@
+
 name: Butunlesik Erken Uyari Simulasyonu
 
 on:
@@ -20,5 +21,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Simulasyonu calistir
+      - name: Uc Senaryo Testi
         run: python -u butunlesik_senaryo_testi.py
+
+      - name: Dort Haftalik Simulasyon
+        run: python -u butunlesik_4_haftalik_simulasyon.py
