@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   simulasyon:
@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Python kurulumu
         uses: actions/setup-python@v5
@@ -26,3 +28,24 @@ jobs:
 
       - name: Dort Haftalik Simulasyon
         run: python -u butunlesik_4_haftalik_simulasyon.py
+
+      - name: Butunlesik Renk Simulasyonu
+        run: python -u butunlesik_renk_simulasyonu.py
+
+      - name: JSON Dosyasini Kontrol Et
+        run: python -m json.tool butunlesik_simulasyon.json
+
+      - name: Simulasyon Verisini Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add butunlesik_simulasyon.json
+
+          if git diff --cached --quiet; then
+            echo "Degisiklik yok."
+          else
+            git commit -m "Butunlesik simulasyon verisi guncellendi"
+            git pull --rebase origin main
+            git push origin main
+          fi
