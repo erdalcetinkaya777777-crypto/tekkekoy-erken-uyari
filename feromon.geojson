@@ -1,14 +1,14 @@
 {
   "type": "FeatureCollection",
-  "Guncelleme_Zamani": "2026-12-30T02:30:08.082004+00:00",
+  "Guncelleme_Zamani": "2026-12-30T02:44:12.993381+00:00",
   "features": [
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
         "coordinates": [
-          36.0,
-          41.0
+          36.48149,
+          41.10949
         ]
       },
       "properties": {
