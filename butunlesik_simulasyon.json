@@ -1,0 +1,131 @@
+{
+  "uyari": "Bilimsel olmayan simulasyon",
+  "agirliklar": {
+    "biyolojik": 0.4,
+    "feromon": 0.3,
+    "ndvi": 0.15,
+    "parazitlenme": 0.15
+  },
+  "senaryolar": [
+    {
+      "Senaryo": 1,
+      "Senaryo_Adi": "Dusuk baski",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 15,
+      "Haftalik_Ergin": 2,
+      "Gunluk_Yakalanma": 0.286,
+      "NDVI": 0.45,
+      "Parazitlenme_Yuzde": 70,
+      "Bilesenler": {
+        "biyolojik": 15,
+        "feromon": 4.0,
+        "ndvi": 45.0,
+        "parazitlenme": 30
+      },
+      "Simulasyon_Puani": 18.45,
+      "Simulasyon_Riski": "Dusuk",
+      "Renk": "#8BC34A",
+      "Bilimsel_Kalibrasyon": false
+    },
+    {
+      "Senaryo": 2,
+      "Senaryo_Adi": "Orta baski",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 50,
+      "Haftalik_Ergin": 10,
+      "Gunluk_Yakalanma": 1.429,
+      "NDVI": 0.55,
+      "Parazitlenme_Yuzde": 50,
+      "Bilesenler": {
+        "biyolojik": 50,
+        "feromon": 20.0,
+        "ndvi": 55.00000000000001,
+        "parazitlenme": 50
+      },
+      "Simulasyon_Puani": 41.75,
+      "Simulasyon_Riski": "Orta",
+      "Renk": "#FDD835",
+      "Bilimsel_Kalibrasyon": false
+    },
+    {
+      "Senaryo": 3,
+      "Senaryo_Adi": "Yuksek baski",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 75,
+      "Haftalik_Ergin": 25,
+      "Gunluk_Yakalanma": 3.571,
+      "NDVI": 0.65,
+      "Parazitlenme_Yuzde": 30,
+      "Bilesenler": {
+        "biyolojik": 75,
+        "feromon": 50.0,
+        "ndvi": 65.0,
+        "parazitlenme": 70
+      },
+      "Simulasyon_Puani": 65.25,
+      "Simulasyon_Riski": "Orta",
+      "Renk": "#FDD835",
+      "Bilimsel_Kalibrasyon": false
+    },
+    {
+      "Senaryo": 4,
+      "Senaryo_Adi": "Cok yuksek baski",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 86,
+      "Haftalik_Ergin": 50,
+      "Gunluk_Yakalanma": 7.143,
+      "NDVI": 0.75,
+      "Parazitlenme_Yuzde": 10,
+      "Bilesenler": {
+        "biyolojik": 86,
+        "feromon": 100,
+        "ndvi": 75.0,
+        "parazitlenme": 90
+      },
+      "Simulasyon_Puani": 89.15,
+      "Simulasyon_Riski": "Cok yuksek",
+      "Renk": "#D32F2F",
+      "Bilimsel_Kalibrasyon": false
+    },
+    {
+      "Senaryo": 5,
+      "Senaryo_Adi": "Dusuk biyolojik yuksek feromon",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 20,
+      "Haftalik_Ergin": 45,
+      "Gunluk_Yakalanma": 6.429,
+      "NDVI": 0.7,
+      "Parazitlenme_Yuzde": 10,
+      "Bilesenler": {
+        "biyolojik": 20,
+        "feromon": 90.0,
+        "ndvi": 70.0,
+        "parazitlenme": 90
+      },
+      "Simulasyon_Puani": 59.0,
+      "Simulasyon_Riski": "Orta",
+      "Renk": "#FDD835",
+      "Bilimsel_Kalibrasyon": false
+    },
+    {
+      "Senaryo": 6,
+      "Senaryo_Adi": "Yuksek biyolojik dusuk feromon",
+      "Veri_Turu": "SIMULASYON",
+      "Biyolojik_Puan": 85,
+      "Haftalik_Ergin": 2,
+      "Gunluk_Yakalanma": 0.286,
+      "NDVI": 0.5,
+      "Parazitlenme_Yuzde": 80,
+      "Bilesenler": {
+        "biyolojik": 85,
+        "feromon": 4.0,
+        "ndvi": 50.0,
+        "parazitlenme": 20
+      },
+      "Simulasyon_Puani": 45.7,
+      "Simulasyon_Riski": "Orta",
+      "Renk": "#FDD835",
+      "Bilimsel_Kalibrasyon": false
+    }
+  ]
+}
