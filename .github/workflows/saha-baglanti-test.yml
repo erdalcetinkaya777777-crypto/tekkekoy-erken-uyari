@@ -42,6 +42,67 @@ jobs:
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 saha_veri_guncelle.py
 
+      - name: Pilot Gozlem JSON Kontrolu
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+
+          hedef = Path("pilot_gozlem.json")
+          veri = json.loads(hedef.read_text(encoding="utf-8-sig"))
+          assert veri["veri_turu"] == "PILOT"
+          assert veri["gercek_riske_dahil"] is False
+          assert veri["bilimsel_kalibrasyon"] is False
+          assert isinstance(veri["mahalleler"], list)
+
+          def sayi(n):
+              assert type(n) is int and n >= 0
+              return n
+
+          alanlar = (
+              "gozlem_sayisi",
+              "feromon_gozlem_sayisi",
+              "parazitlenme_gozlem_sayisi",
+              "diger_gozlem_sayisi"
+          )
+          mahalleler = []
+          for x in veri["mahalleler"]:
+              mahalle = x["mahalle"]
+              assert isinstance(mahalle, str) and mahalle.strip()
+              adetler = {a: sayi(x[a]) for a in alanlar}
+              assert adetler["gozlem_sayisi"] == sum(adetler[a] for a in alanlar[1:])
+              assert x["veri_turu"] == "PILOT"
+              assert x["risk_puani"] is None
+              assert x["risk_sinifi"] == "Değerlendirilmedi"
+              mahalleler.append({
+                  "mahalle": mahalle.strip(),
+                  **adetler,
+                  "veri_turu": "PILOT",
+                  "risk_puani": None,
+                  "risk_sinifi": "Değerlendirilmedi"
+              })
+
+          eksik = sayi(veri["eksik_mahalle_kaydi"])
+          toplam = sayi(veri["toplam_pilot_gozlem"])
+          assert sayi(veri["mahalle_sayisi"]) == len(mahalleler)
+          assert sum(x["gozlem_sayisi"] for x in mahalleler) + eksik == toplam
+
+          # Yalnizca mahalle bazli ozet yayimlanir.
+          # Ham saha CSV, kisi bilgisi ve kesin gozlem koordinatlari dahil edilmez.
+          hedef.write_text(json.dumps({
+              "veri_turu": "PILOT",
+              "gercek_riske_dahil": False,
+              "bilimsel_kalibrasyon": False,
+              "mahalle_sayisi": len(mahalleler),
+              "eksik_mahalle_kaydi": eksik,
+              "toplam_pilot_gozlem": toplam,
+              "mahalleler": mahalleler
+          }, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+
+          print("PILOT JSON YAYIMA HAZIR")
+          print("Pilot gozlem:", toplam)
+          print("Pilot mahalle:", len(mahalleler))
+
       - name: Feromon Analizi
         run: python3 feromon_analiz.py
 
@@ -150,24 +211,26 @@ jobs:
 
       - name: Saha Ozetini ve Haritayi Kaydet
         run: |
+          set -e
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
           tmp=$(mktemp -d)
-          cp saha_ozet.json feromon.geojson "$tmp/"
+          trap 'rm -rf "$tmp"' EXIT
+          cp saha_ozet.json feromon.geojson pilot_gozlem.json "$tmp/"
 
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            cp "$tmp/saha_ozet.json" "$tmp/feromon.geojson" .
+            cp "$tmp/saha_ozet.json" "$tmp/feromon.geojson" "$tmp/pilot_gozlem.json" .
 
-            git add saha_ozet.json feromon.geojson
+            git add saha_ozet.json feromon.geojson pilot_gozlem.json
 
             if git diff --cached --quiet; then
               exit 0
             fi
 
-            git commit -m 'Otomatik saha ozeti ve mahalle bazli parazitlenme'
+            git commit -m 'Otomatik saha ozeti, pilot gozlem ve mahalle bazli parazitlenme'
 
             if git push origin HEAD:main; then
               exit 0
