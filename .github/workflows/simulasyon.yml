@@ -21,4 +21,4 @@ jobs:
           python-version: '3.12'
 
       - name: Simulasyonu calistir
-        run: python -u butunlesik_simulasyon.py
+        run: python -u butunlesik_senaryo_testi.py
