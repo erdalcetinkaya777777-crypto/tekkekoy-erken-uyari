@@ -1,3 +1,4 @@
+
 import os
 import csv
 import json
@@ -14,13 +15,11 @@ token = os.environ.get("GOOGLE_ACCESS_TOKEN")
 
 if not sheet_id:
     raise SystemExit("SAHA_SHEET_ID eksik.")
-
 if not token:
     raise SystemExit("GOOGLE_ACCESS_TOKEN eksik.")
 
 alan = urllib.parse.quote(
-    "'Form Yanıtları 1'!A:AB",
-    safe=""
+    "'Form Yanıtları 1'!A:AB", safe=""
 )
 
 url = (
@@ -33,13 +32,11 @@ def veri_al(bicim):
         url + "?valueRenderOption=" + bicim,
         headers={"Authorization": "Bearer " + token}
     )
-
     try:
         with urllib.request.urlopen(
             request, timeout=60
         ) as response:
             return json.load(response).get("values", [])
-
     except urllib.error.HTTPError as error:
         raise SystemExit(
             "Google Sheets HTTP hata: " + str(error.code)
@@ -73,10 +70,18 @@ enlem_idx = headers.index("Enlem (Latitude)")
 boylam_idx = headers.index("Boylam (Longitude)")
 nitelik_idx = headers.index("Kayıt Niteliği")
 
+def normalize(value):
+    return " ".join(
+        str(value).strip()
+        .replace("İ", "i")
+        .replace("I", "ı")
+        .casefold().split()
+    )
+
 records = []
+pilot_records = []
 
 toplam = 0
-pilot = 0
 test = 0
 belirsiz = 0
 gecersiz_koordinat = 0
@@ -91,17 +96,16 @@ for i, row in enumerate(rows[1:], start=1):
     row = row[:len(headers)]
     row += [""] * (len(headers) - len(row))
 
-    nitelik = str(row[nitelik_idx]).strip()
+    nitelik = normalize(row[nitelik_idx])
 
-    if nitelik == "Pilot gözlem":
-        pilot += 1
-        continue
-
-    if nitelik == "Sistem test kaydı":
+    if nitelik == "sistem test kaydı":
         test += 1
         continue
 
-    if nitelik != "Gerçek saha gözlemi":
+    if nitelik not in [
+        "gerçek saha gözlemi",
+        "pilot gözlem"
+    ]:
         belirsiz += 1
         continue
 
@@ -125,26 +129,34 @@ for i, row in enumerate(rows[1:], start=1):
             row[idx] = ""
             gecersiz_koordinat += 1
 
-    records.append(row)
+    if nitelik == "pilot gözlem":
+        pilot_records.append(row)
+    else:
+        records.append(row)
 
-output = BASE / "tekkekoy_saha_verileri.csv"
+def csv_yaz(dosya, veriler):
+    output = BASE / dosya
 
-with output.open(
-    "w", encoding="utf-8-sig", newline=""
-) as file:
+    with output.open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as file:
+        writer = csv.writer(file)
+        writer.writerow(headers)
+        writer.writerows(veriler)
 
-    writer = csv.writer(file)
-    writer.writerow(headers)
-    writer.writerows(records)
+    print("Olusturulan dosya:", output.name)
+
+csv_yaz("tekkekoy_saha_verileri.csv", records)
+csv_yaz("tekkekoy_pilot_verileri.csv", pilot_records)
 
 print("SAHA VERILERI BASARIYLA AKTARILDI")
 print("Sutun sayisi:", len(headers))
 print("Toplam gozlem:", toplam)
 print("Gercek saha gozlemi:", len(records))
-print("Pilot gozlem:", pilot)
+print("Pilot gozlem:", len(pilot_records))
 print("Sistem test kaydi:", test)
 print("Belirsiz kayit:", belirsiz)
 print("Gecersiz koordinat hucresi:", gecersiz_koordinat)
-print("Olusturulan dosya:", output.name)
 print("KOORDINAT HASSASIYETI KORUNDU")
-print("PILOT VE TEST KAYITLARI ANALIZ DISI BIRAKILDI")
+print("PILOT VERILER AYRI DOSYAYA AKTARILDI")
+print("SISTEM TESTLERI ANALIZ DISI BIRAKILDI")
