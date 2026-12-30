@@ -1,445 +1,68 @@
-
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekkeköy Bütünleşik Simülasyon</title>
-
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
-}
-header {
-    background: #173b2a;
-    color: white;
-    padding: 12px;
-    text-align: center;
-}
-header h2 {
-    font-size: 18px;
-    margin: 5px;
-}
-.panel {
-    padding: 10px;
-    background: white;
-}
-select {
-    width: 100%;
-    padding: 10px;
-    font-size: 15px;
-}
-#map {
-    height: 68vh;
-    min-height: 350px;
-    border: 2px solid #c62828;
-}
-.uyari {
-    background: #fff3cd;
-    padding: 10px;
-    font-size: 13px;
-}
-.lejant {
-    background: white;
-    padding: 8px;
-    border-radius: 5px;
-    font-size: 11px;
-    line-height: 19px;
-}
-.nokta {
-    display: inline-block;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    margin-right: 5px;
-}
-.popup {
-    font-size: 13px;
-    line-height: 1.6;
-}
-#durum {
-    padding: 8px;
-    font-size: 13px;
-}
-.mahalle-ikon {
-    background: transparent;
-    border: none;
-    overflow: visible !important;
-    pointer-events: none !important;
-}
-.mahalle-yazi {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform: translate(-50%, -100%);
-    white-space: nowrap;
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    background: rgba(0, 0, 0, 0.70);
-    padding: 2px 4px;
-    border-radius: 3px;
-    text-shadow: 1px 1px 2px black;
-    pointer-events: none;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h2>Tekkeköy Bütünleşik Erken Uyarı</h2>
-<div>Bağımsız Simülasyon Haritası</div>
-<div>Mahalle Etiketleri — Sürüm 2.0</div>
-</header>
-
-<div class="uyari">
-SIMÜLASYON — Gerçek saha verisi değildir.
-Ağırlıklar bilimsel olarak kalibre edilmemiştir.
-</div>
-
-<div class="panel">
-<label for="senaryo">Simülasyon senaryosu:</label>
-<select id="senaryo"></select>
-</div>
-
-<div id="durum">Veriler yükleniyor...</div>
-<div id="map"></div>
-
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5}header{background:#173b2a;color:white;padding:12px;text-align:center}h2{font-size:18px;margin:5px}.panel{padding:10px;background:white}select{width:100%;padding:10px;font-size:15px;margin-bottom:6px}#map{height:68vh;min-height:350px;border:2px solid #c62828}.uyari{background:#fff3cd;padding:10px;font-size:13px}.lejant{background:white;padding:8px;border-radius:5px;font-size:11px;line-height:19px}.nokta{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.popup{font-size:13px;line-height:1.6}#durum{padding:8px;font-size:13px}.mahalle-ikon{background:transparent;border:none;overflow:visible!important;pointer-events:none!important}.mahalle-yazi{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:white;font-size:12px;font-weight:bold;background:rgba(0,0,0,.7);padding:2px 4px;border-radius:3px;pointer-events:none}
+</style></head><body>
+<header><h2>Tekkeköy Bütünleşik Erken Uyarı</h2>Bağımsız Simülasyon ve Pilot Gözlem Haritası — Sürüm 3.0</header>
+<div class="uyari">Senaryolar varsayımsaldır. Ağırlıklar bilimsel olarak kalibre edilmemiştir. Pilot gözlemler gerçek risk hesabına dahil değildir.</div>
+<div class="panel"><label for="gorunum">Harita görünümü:</label><select id="gorunum"><option value="sim">Simülasyon senaryoları</option><option value="pilot">Bağımsız pilot gözlemler</option></select><label for="senaryo">Simülasyon senaryosu:</label><select id="senaryo"></select></div>
+<div id="durum">Veriler yükleniyor...</div><div id="map"></div>
 <script>
-
-const map = L.map("map", {
-    zoomControl: false
-}).setView([41.21, 36.46], 11);
-
-L.control.zoom({
-    position: "bottomleft"
-}).addTo(map);
-
-L.control.scale({
-    imperial: false
-}).addTo(map);
-
-L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {
-        attribution: "Esri World Imagery",
-        maxZoom: 19
-    }
-).addTo(map);
-
-// Bağımsız mahalle isimleri katmanı
-
-map.createPane("mahallePane");
-map.getPane("mahallePane").style.zIndex = 650;
-map.getPane("mahallePane").style.pointerEvents = "none";
-
-const katman = L.layerGroup().addTo(map);
-const isimKatmani = L.layerGroup().addTo(map);
-
-const lejant = L.control({
-    position: "bottomright"
-});
-
-lejant.onAdd = function() {
-
-    const div = L.DomUtil.create("div", "lejant");
-
-    const renkler = [
-        ["#16803C", "Çok düşük"],
-        ["#8BC34A", "Düşük"],
-        ["#FDD835", "Orta"],
-        ["#FB8C00", "Yüksek"],
-        ["#D32F2F", "Çok yüksek"],
-        ["#808080", "Değerlendirilmedi"]
-    ];
-
-    div.innerHTML = "<b>Simülasyon riski</b><br>";
-
-    renkler.forEach(([renk, ad]) => {
-        div.innerHTML +=
-            `<span class="nokta" style="background:${renk}"></span>${ad}<br>`;
-    });
-
-    return div;
-};
-
-lejant.addTo(map);
-
-let noktalar = [];
-let senaryolar = [];
-let agirliklar = {};
-
-const secim = document.getElementById("senaryo");
-const durum = document.getElementById("durum");
-
-function temizle(s) {
-    return String(s ?? "")
-        .replace(/[&<>"']/g, c => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[c]));
+const map=L.map("map",{zoomControl:false}).setView([41.21,36.46],11);
+L.control.zoom({position:"bottomleft"}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"Esri World Imagery",maxZoom:19}).addTo(map);
+map.createPane("mahallePane");map.getPane("mahallePane").style.zIndex=650;map.getPane("mahallePane").style.pointerEvents="none";
+const katman=L.layerGroup().addTo(map), isim=L.layerGroup().addTo(map);
+const gorunum=document.getElementById("gorunum"), secim=document.getElementById("senaryo"), durum=document.getElementById("durum");
+const lejant=L.control({position:"bottomright"});lejant.onAdd=function(){this.div=L.DomUtil.create("div","lejant");return this.div};lejant.addTo(map);
+let noktalar=[],senaryolar=[],agirliklar={},pilot=null,pilotHata="Pilot veri henüz yüklenmedi",kayitlar=new Map();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=s=>String(s??"").toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+function deger(r,adlar){for(const ad of adlar)for(const [k,v] of Object.entries(r))if(key(k)===ad&&String(v??"").trim())return v;return ""}
+const sayi=v=>String(v??"").trim()?Number(String(v).trim().replace(",",".")):NaN;
+async function al(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error(url+" erişilebilir değil ("+r.status+")");return r}
+async function pilotYukle(){try{
+ const v=await (await al("pilot_gozlem.json")).json();
+ if(v.veri_turu!=="PILOT"||v.gercek_riske_dahil!==false||v.bilimsel_kalibrasyon!==false||!Array.isArray(v.mahalleler))throw Error("Pilot JSON doğrulanamadı");
+ const m=new Map();let toplam=0;
+ for(const x of v.mahalleler){const k=key(x.mahalle), a=[x.gozlem_sayisi,x.feromon_gozlem_sayisi,x.parazitlenme_gozlem_sayisi,x.diger_gozlem_sayisi];
+ if(!k||m.has(k)||x.veri_turu!=="PILOT"||x.risk_puani!==null||x.risk_sinifi!=="Değerlendirilmedi"||!a.every(n=>Number.isInteger(n)&&n>=0)||a[0]!==a[1]+a[2]+a[3])throw Error("Geçersiz pilot kayıt");
+ m.set(k,x);toplam+=a[0]}
+ if(m.size!==v.mahalle_sayisi||!Number.isInteger(v.eksik_mahalle_kaydi)||v.eksik_mahalle_kaydi<0||toplam+v.eksik_mahalle_kaydi!==v.toplam_pilot_gozlem)throw Error("Pilot toplamları uyuşmuyor");
+ pilot=v;kayitlar=m;pilotHata="";
+ }catch(e){pilot=null;kayitlar.clear();pilotHata=e.message}}
+function goster(){
+ const p=gorunum.value==="pilot",s=senaryolar[Number(secim.value)];secim.disabled=p;if(!p&&!s)return;
+ katman.clearLayers();isim.clearLayers();
+ const renkler=p?[["#1976D2","Pilot gözlem var"],["#808080",pilot?"Kayıt yok / eşleşmedi":"Veri erişilemiyor"]]:[["#16803C","Çok düşük"],["#8BC34A","Düşük"],["#FDD835","Orta"],["#FB8C00","Yüksek"],["#D32F2F","Çok yüksek"],["#808080","Değerlendirilmedi"]];
+ lejant.div.innerHTML="<b>"+(p?"Pilot gözlem durumu":"Simülasyon riski")+"</b><br>"+renkler.map(([r,a])=>`<span class="nokta" style="background:${r}"></span>${a}<br>`).join("");
+ const eslesen=new Set();
+ for(const n of noktalar){
+ const k=key(n.ad),x=n.eksik?null:kayitlar.get(k),varMi=!!(pilot&&x&&x.gozlem_sayisi>0);
+ if(p&&varMi)eslesen.add(k);
+ const renk=p?(varMi?"#1976D2":"#808080"):(/^#[0-9a-f]{6}$/i.test(s.Renk)?s.Renk:"#808080");
+ let icerik=p?`<b>PİLOT GÖZLEM</b><hr>Durum: ${!pilot?"Veri erişilemiyor":n.eksik?"Mahalle adı eksik":varMi?"Pilot gözlem mevcut":"Eşleşen kayıt yok"}<br>${varMi?`Toplam gözlem: ${x.gozlem_sayisi}<br>Feromon gözlemi: ${x.feromon_gozlem_sayisi}<br>Parazitlenme gözlemi: ${x.parazitlenme_gozlem_sayisi}<br>Diğer: ${x.diger_gozlem_sayisi}<br>`:""}<hr>Risk puanı: Hesaplanmadı<br>Risk sınıfı: Değerlendirilmedi<br>Gerçek riske dahil: Hayır<br>Konum mahalle referansıdır; kesin gözlem koordinatı değildir.`:
+ `<b>VARSAYIMSAL SİMÜLASYON</b><hr>Senaryo: ${esc(s.Senaryo_Adi)}<br>Deneme puanı: ${esc(s.Simulasyon_Puani)}/100<br>Risk: ${esc(s.Simulasyon_Riski)}<hr>Biyolojik puan: ${esc(s.Biyolojik_Puan)}<br>Haftalık ergin: ${esc(s.Haftalik_Ergin)}<br>Günlük yakalanma: ${esc(s.Gunluk_Yakalanma)}<br>NDVI: ${esc(s.NDVI)}<br>Parazitlenme: %${esc(s.Parazitlenme_Yuzde)}<hr>Sıcaklık, nem, yağış, rüzgâr, derece-gün: Senaryoda tanımlanmadı<hr>Deneme ağırlıkları:<br>Biyolojik: %${agirliklar.biyolojik*100}<br>Feromon: %${agirliklar.feromon*100}<br>NDVI: %${agirliklar.ndvi*100}<br>Parazitlenme: %${agirliklar.parazitlenme*100}`;
+ L.circleMarker([n.lat,n.lon],{radius:8,color:"#222",weight:1,fillColor:renk,fillOpacity:.95}).bindPopup(`<div class="popup"><b>${esc(n.ad)}</b><br>${icerik}<hr>Enlem: ${n.lat.toFixed(6)}<br>Boylam: ${n.lon.toFixed(6)}<br>Bilimsel kalibrasyon: Bekleniyor</div>`,{maxWidth:290,maxHeight:350}).addTo(katman);
+ L.marker([n.lat,n.lon],{icon:L.divIcon({className:"mahalle-ikon",html:`<span class="mahalle-yazi">${esc(n.ad)}</span>`,iconSize:[1,1],iconAnchor:[0,12]}),pane:"mahallePane",interactive:false,keyboard:false}).addTo(isim);
+ }
+ durum.textContent=`Nokta: ${noktalar.length}/50 | Etiket: ${isim.getLayers().length} | Eksik mahalle adı: ${noktalar.filter(n=>n.eksik).length} | `+(p?(pilot?`Pilot gözlem: ${pilot.toplam_pilot_gozlem} | Eşleşen mahalle: ${eslesen.size} | Eşleşmeyen kayıtlı mahalle: ${[...kayitlar].filter(([k,v])=>v.gozlem_sayisi>0&&!eslesen.has(k)).length} | Risk hesaplanmadı`:`${pilotHata} | Risk hesaplanmadı`):`Senaryo: ${s.Senaryo_Adi} | Deneme puanı: ${s.Simulasyon_Puani}`);
 }
-
-function anahtar(s) {
-    return String(s)
-        .toLocaleLowerCase("tr")
-        .replace(/ı/g, "i")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/g, "");
-}
-
-function deger(satir, adlar) {
-    for (const ad of adlar) {
-        for (const [k, v] of Object.entries(satir)) {
-            if (
-                anahtar(k) === ad &&
-                String(v ?? "").trim() !== ""
-            ) {
-                return v;
-            }
-        }
-    }
-    return "";
-}
-
-function sayi(v) {
-    if (String(v ?? "").trim() === "") {
-        return NaN;
-    }
-    return Number(String(v).trim().replace(",", "."));
-}
-
-function goster() {
-
-    const s = senaryolar[Number(secim.value)];
-
-    if (!s) return;
-
-    katman.clearLayers();
-    isimKatmani.clearLayers();
-
-    const sinirlar = [];
-
-    noktalar.forEach(n => {
-
-        const pencere = `
-        <div class="popup">
-        <b>${temizle(n.ad)}</b><br>
-        <b>SIMÜLASYON</b><hr>
-
-        Senaryo: ${temizle(s.Senaryo_Adi)}<br>
-
-        <b style="color:${s.Renk}">
-        Bütünleşik deneme puanı:
-        ${s.Simulasyon_Puani}/100<br>
-        Risk: ${temizle(s.Simulasyon_Riski)}
-        </b><hr>
-
-        Biyolojik puan: ${s.Biyolojik_Puan}<br>
-        Haftalık ergin: ${s.Haftalik_Ergin}<br>
-        Günlük yakalanma: ${s.Gunluk_Yakalanma}<br>
-        NDVI: ${s.NDVI}<br>
-        Parazitlenme: %${s.Parazitlenme_Yuzde}<br>
-
-        <hr>
-        Sıcaklık: Senaryoda tanımlanmadı<br>
-        Nem: Senaryoda tanımlanmadı<br>
-        Yağış: Senaryoda tanımlanmadı<br>
-        Rüzgâr: Senaryoda tanımlanmadı<br>
-        Derece-gün: Senaryoda tanımlanmadı<br>
-
-        <hr>
-        <b>Deneme ağırlıkları</b><br>
-        Biyolojik: %${agirliklar.biyolojik * 100}<br>
-        Feromon: %${agirliklar.feromon * 100}<br>
-        NDVI: %${agirliklar.ndvi * 100}<br>
-        Parazitlenme: %${agirliklar.parazitlenme * 100}<br>
-
-        <hr>
-        Enlem: ${n.lat.toFixed(6)}<br>
-        Boylam: ${n.lon.toFixed(6)}<br>
-        Bilimsel kalibrasyon: Bekleniyor
-        </div>`;
-
-        // Mevcut renkli risk noktası
-
-        L.circleMarker([n.lat, n.lon], {
-            radius: 8,
-            color: "#222222",
-            weight: 1,
-            fillColor: s.Renk,
-            fillOpacity: 0.95
-        })
-        .bindPopup(pencere, {
-            maxWidth: 290,
-            maxHeight: 350
-        })
-        .addTo(katman);
-
-        // Kalıcı ve bağımsız mahalle ismi
-
-        const mahalleIkonu = L.divIcon({
-            className: "mahalle-ikon",
-            html: `<span class="mahalle-yazi">${temizle(n.ad)}</span>`,
-            iconSize: [1, 1],
-            iconAnchor: [0, 12]
-        });
-
-        L.marker([n.lat, n.lon], {
-            icon: mahalleIkonu,
-            pane: "mahallePane",
-            interactive: false,
-            keyboard: false
-        }).addTo(isimKatmani);
-
-        sinirlar.push([n.lat, n.lon]);
-
-    });
-
-    if (sinirlar.length) {
-        map.fitBounds(sinirlar, {
-            padding: [35, 35]
-        });
-    }
-
-    const eksikIsim = noktalar.filter(
-        n => n.isimEksik
-    ).length;
-
-    durum.textContent =
-        `Nokta: ${noktalar.length}/50 | ` +
-        `Etiket: ${isimKatmani.getLayers().length} | ` +
-        `Eksik mahalle adı: ${eksikIsim} | ` +
-        `Senaryo: ${s.Senaryo_Adi} | ` +
-        `Deneme puanı: ${s.Simulasyon_Puani}`;
-}
-
-async function baslat() {
-
-    try {
-
-        const [csv, json] = await Promise.all([
-            fetch("tekkekoy_50_koordinat.csv", {
-                cache: "no-store"
-            }),
-            fetch("butunlesik_simulasyon.json", {
-                cache: "no-store"
-            })
-        ]);
-
-        if (!csv.ok) {
-            throw new Error(
-                "Koordinat dosyası okunamadı."
-            );
-        }
-
-        if (!json.ok) {
-            throw new Error(
-                "Simülasyon JSON dosyası henüz hazır değil."
-            );
-        }
-
-        const veri = await json.json();
-
-        senaryolar = veri.senaryolar;
-        agirliklar = veri.agirliklar;
-
-        if (!Array.isArray(senaryolar) || !senaryolar.length) {
-            throw new Error(
-                "Simülasyon senaryoları bulunamadı."
-            );
-        }
-
-        const tablo = Papa.parse(await csv.text(), {
-            header: true,
-            skipEmptyLines: "greedy"
-        });
-
-        noktalar = tablo.data.map((r, i) => {
-
-            const mahalleAdi = String(deger(r, [
-                "mahalleadi",
-                "mahalleismi",
-                "mahalle",
-                "yerlesimadi",
-                "yerlesim",
-                "noktaadi",
-                "ad",
-                "isim",
-                "name",
-                "nokta"
-            ])).trim();
-
-            return {
-
-                ad: mahalleAdi || `Nokta ${i + 1}`,
-
-                isimEksik: !mahalleAdi,
-
-                lat: sayi(deger(r, [
-                    "enlem", "latitude", "lat"
-                ])),
-
-                lon: sayi(deger(r, [
-                    "boylam", "longitude", "lon", "lng"
-                ]))
-
-            };
-
-        }).filter(n =>
-            Number.isFinite(n.lat) &&
-            Number.isFinite(n.lon) &&
-            Math.abs(n.lat) <= 90 &&
-            Math.abs(n.lon) <= 180
-        );
-
-        if (noktalar.length !== 50) {
-            throw new Error(
-                `50 koordinat bekleniyor, ${noktalar.length} bulundu.`
-            );
-        }
-
-        secim.innerHTML = "";
-
-        senaryolar.forEach((s, i) => {
-
-            const option = document.createElement("option");
-
-            option.value = i;
-
-            option.textContent =
-                `${s.Senaryo}: ${s.Senaryo_Adi}`;
-
-            secim.appendChild(option);
-
-        });
-
-        secim.addEventListener("change", goster);
-
-        goster();
-
-    } catch (hata) {
-
-        durum.textContent = "UYARI: " + hata.message;
-
-    }
-}
-
+async function baslat(){try{
+ const [c,j]=await Promise.all([al("tekkekoy_50_koordinat.csv"),al("butunlesik_simulasyon.json")]);
+ const v=await j.json();senaryolar=v.senaryolar;agirliklar=v.agirliklar;
+ if(!Array.isArray(senaryolar)||!senaryolar.length||!agirliklar)throw Error("Simülasyon verisi eksik");
+ const t=Papa.parse(await c.text(),{header:true,skipEmptyLines:"greedy"});
+ noktalar=t.data.map((r,i)=>{const ad=String(deger(r,["mahalleadi","mahalleismi","mahalle","yerlesimadi","yerlesim","noktaadi","ad","isim","name","nokta"])).trim();return {ad:ad||`Nokta ${i+1}`,eksik:!ad,lat:sayi(deger(r,["enlem","latitude","lat"])),lon:sayi(deger(r,["boylam","longitude","lon","lng"]))}}).filter(n=>Number.isFinite(n.lat)&&Number.isFinite(n.lon)&&Math.abs(n.lat)<=90&&Math.abs(n.lon)<=180);
+ if(noktalar.length!==50)throw Error(`50 koordinat bekleniyor, ${noktalar.length} bulundu`);
+ senaryolar.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${s.Senaryo}: ${s.Senaryo_Adi}`;secim.appendChild(o)});
+ map.fitBounds(noktalar.map(n=>[n.lat,n.lon]),{padding:[35,35]});
+ secim.addEventListener("change",goster);gorunum.addEventListener("change",goster);goster();await pilotYukle();goster();
+ }catch(e){durum.textContent="UYARI: "+e.message}}
 baslat();
-
-</script>
-</body>
-</html>
+</script></body></html>
