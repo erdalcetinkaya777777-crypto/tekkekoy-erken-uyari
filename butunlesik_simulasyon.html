@@ -68,8 +68,6 @@ select {
     padding: 8px;
     font-size: 13px;
 }
-
-/* Mahalle isimleri */
 .mahalle-etiketi {
     background: transparent;
     border: none;
@@ -271,8 +269,6 @@ function goster() {
             maxWidth: 290,
             maxHeight: 350
         })
-
-        // Mahalle isimlerini kalıcı göster
         .bindTooltip(temizle(n.ad), {
             permanent: true,
             direction: "top",
@@ -280,7 +276,6 @@ function goster() {
             className: "mahalle-etiketi",
             opacity: 1
         })
-
         .addTo(katman);
 
         sinirlar.push([n.lat, n.lon]);
@@ -335,7 +330,7 @@ async function baslat() {
         noktalar = tablo.data.map((r, i) => ({
 
             ad: deger(r, [
-                "mahalle", "mahalleadı", "mahalleadi",
+                "mahalle", "mahalleadi",
                 "ad", "nokta", "yerlesim", "name"
             ]) || `Nokta ${i + 1}`,
 
