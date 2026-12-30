@@ -1,0 +1,20 @@
+{
+  "veri_turu": "PILOT",
+  "gercek_riske_dahil": false,
+  "bilimsel_kalibrasyon": false,
+  "mahalle_sayisi": 1,
+  "eksik_mahalle_kaydi": 0,
+  "toplam_pilot_gozlem": 2,
+  "mahalleler": [
+    {
+      "mahalle": "sarıyurt",
+      "gozlem_sayisi": 2,
+      "feromon_gozlem_sayisi": 2,
+      "parazitlenme_gozlem_sayisi": 0,
+      "diger_gozlem_sayisi": 0,
+      "veri_turu": "PILOT",
+      "risk_puani": null,
+      "risk_sinifi": "Değerlendirilmedi"
+    }
+  ]
+}
