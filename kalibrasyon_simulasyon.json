@@ -1,0 +1,224 @@
+{
+  "veri_turu": "SIMULASYON",
+  "gercek_riske_dahil": false,
+  "bilimsel_kalibrasyon": false,
+  "uyari": "Yapay gozlemlerle yazilim testi; bilimsel model dogrulamasi degildir.",
+  "senaryo_sayisi": 7,
+  "basarili_senaryo_sayisi": 7,
+  "senaryolar": [
+    {
+      "senaryo": "Bos veri",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 0,
+        "kalibrasyon_durumu": "Gercek eslesen veri bekleniyor"
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 0,
+        "gecerli_gozlem": 0,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 0,
+        "kalibrasyon_adayi_gozlem": 0,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {},
+        "verili_tuzak_sayisi": 0,
+        "izleme_suresi_gun": null,
+        "risk_siniflari": {},
+        "minimum_risk": null,
+        "maksimum_risk": null,
+        "ortalama_gunluk_yakalanma": null,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Gercek eslesen veri bekleniyor"
+      }
+    },
+    {
+      "senaryo": "Eksik veri kapsama",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 0,
+        "gecersiz_risk_gozlemi": 1
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 1,
+        "gecerli_gozlem": 1,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 0,
+        "kalibrasyon_adayi_gozlem": 0,
+        "gecersiz_risk_gozlemi": 1,
+        "eslesme_durumlari": {
+          "Tam eslesme": 1
+        },
+        "verili_tuzak_sayisi": 0,
+        "izleme_suresi_gun": null,
+        "risk_siniflari": {},
+        "minimum_risk": null,
+        "maksimum_risk": null,
+        "ortalama_gunluk_yakalanma": null,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Gercek eslesen veri bekleniyor"
+      }
+    },
+    {
+      "senaryo": "Cakisan kontrol araliklari",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 0,
+        "cakisan_kontrol_araligi": 1,
+        "cakismadan_etkilenen_gozlem": 2
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 2,
+        "gecerli_gozlem": 2,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 2,
+        "kalibrasyon_adayi_gozlem": 0,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {
+          "Tam eslesme": 2
+        },
+        "verili_tuzak_sayisi": 0,
+        "izleme_suresi_gun": null,
+        "risk_siniflari": {},
+        "minimum_risk": null,
+        "maksimum_risk": null,
+        "ortalama_gunluk_yakalanma": null,
+        "cakisan_kontrol_araligi": 1,
+        "cakismadan_etkilenen_gozlem": 2,
+        "kalibrasyon_durumu": "Gercek eslesen veri bekleniyor"
+      }
+    },
+    {
+      "senaryo": "Sabit biyolojik risk",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 2,
+        "kalibrasyon_durumu": "Risk degiskenligi yetersiz"
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 2,
+        "gecerli_gozlem": 2,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 2,
+        "kalibrasyon_adayi_gozlem": 2,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {
+          "Tam eslesme": 2
+        },
+        "verili_tuzak_sayisi": 2,
+        "izleme_suresi_gun": 0,
+        "risk_siniflari": {
+          "Orta": 2
+        },
+        "minimum_risk": 35.0,
+        "maksimum_risk": 35.0,
+        "ortalama_gunluk_yakalanma": 1.5,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Risk degiskenligi yetersiz"
+      }
+    },
+    {
+      "senaryo": "Sabit yakalanma",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 2,
+        "kalibrasyon_durumu": "Yakalanma degiskenligi yetersiz"
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 2,
+        "gecerli_gozlem": 2,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 2,
+        "kalibrasyon_adayi_gozlem": 2,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {
+          "Tam eslesme": 2
+        },
+        "verili_tuzak_sayisi": 2,
+        "izleme_suresi_gun": 0,
+        "risk_siniflari": {
+          "Dusuk": 1,
+          "Yuksek": 1
+        },
+        "minimum_risk": 25.0,
+        "maksimum_risk": 75.0,
+        "ortalama_gunluk_yakalanma": 1.0,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Yakalanma degiskenligi yetersiz"
+      }
+    },
+    {
+      "senaryo": "Uc tuzak ve degisken gozlemler",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "kalibrasyon_adayi_gozlem": 6,
+        "verili_tuzak_sayisi": 3,
+        "cakisan_kontrol_araligi": 0,
+        "kalibrasyon_durumu": "Bilimsel degerlendirme gerekli"
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 6,
+        "gecerli_gozlem": 6,
+        "gecersiz_gozlem": 0,
+        "tam_eslesen_gozlem": 6,
+        "kalibrasyon_adayi_gozlem": 6,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {
+          "Tam eslesme": 6
+        },
+        "verili_tuzak_sayisi": 3,
+        "izleme_suresi_gun": 7,
+        "risk_siniflari": {
+          "Dusuk": 1,
+          "Orta": 2,
+          "Yuksek": 1,
+          "Cok yuksek": 2
+        },
+        "minimum_risk": 20.0,
+        "maksimum_risk": 90.0,
+        "ortalama_gunluk_yakalanma": 2.5,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Bilimsel degerlendirme gerekli"
+      }
+    },
+    {
+      "senaryo": "Gecersiz tuzak ve negatif yakalanma",
+      "veri_turu": "SIMULASYON",
+      "test_basarili": true,
+      "beklenen": {
+        "gecersiz_gozlem": 2,
+        "kalibrasyon_adayi_gozlem": 0
+      },
+      "hazirlik_raporu": {
+        "toplam_islenen_gozlem": 2,
+        "gecerli_gozlem": 0,
+        "gecersiz_gozlem": 2,
+        "tam_eslesen_gozlem": 0,
+        "kalibrasyon_adayi_gozlem": 0,
+        "gecersiz_risk_gozlemi": 0,
+        "eslesme_durumlari": {
+          "Tam eslesme": 2
+        },
+        "verili_tuzak_sayisi": 0,
+        "izleme_suresi_gun": null,
+        "risk_siniflari": {},
+        "minimum_risk": null,
+        "maksimum_risk": null,
+        "ortalama_gunluk_yakalanma": null,
+        "cakisan_kontrol_araligi": 0,
+        "cakismadan_etkilenen_gozlem": 0,
+        "kalibrasyon_durumu": "Gercek eslesen veri bekleniyor"
+      }
+    }
+  ]
+}
