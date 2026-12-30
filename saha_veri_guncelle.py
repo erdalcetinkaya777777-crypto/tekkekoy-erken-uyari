@@ -16,10 +16,10 @@ if not sheet_id:
     raise SystemExit("SAHA_SHEET_ID eksik.")
 
 if not token:
-    raise SystemExit("Google erisim belirteci eksik.")
+    raise SystemExit("GOOGLE_ACCESS_TOKEN eksik.")
 
 alan = urllib.parse.quote(
-    "'Form Yanıtları 1'!A:U",
+    "'Form Yanıtları 1'!A:AB",
     safe=""
 )
 
@@ -48,21 +48,37 @@ def veri_al(bicim):
 rows = veri_al("FORMATTED_VALUE")
 raw_rows = veri_al("UNFORMATTED_VALUE")
 
-if not rows:
+if not rows or not raw_rows:
     raise SystemExit("Google Sheets tablosu bos.")
 
 headers = rows[0]
 
-if "Gözlem Türü" not in headers:
-    raise SystemExit("Beklenen saha tablosu bulunamadi.")
-
 if len(rows) != len(raw_rows) or headers != raw_rows[0]:
     raise SystemExit("Ham ve bicimli tablo uyumsuz.")
 
+zorunlu = [
+    "Gözlem Türü",
+    "Enlem (Latitude)",
+    "Boylam (Longitude)",
+    "Kayıt Niteliği"
+]
+
+for baslik in zorunlu:
+    if headers.count(baslik) != 1:
+        raise SystemExit(
+            "Eksik veya tekrar eden sutun: " + baslik
+        )
+
 enlem_idx = headers.index("Enlem (Latitude)")
 boylam_idx = headers.index("Boylam (Longitude)")
+nitelik_idx = headers.index("Kayıt Niteliği")
 
 records = []
+
+toplam = 0
+pilot = 0
+test = 0
+belirsiz = 0
 gecersiz_koordinat = 0
 
 for i, row in enumerate(rows[1:], start=1):
@@ -70,8 +86,24 @@ for i, row in enumerate(rows[1:], start=1):
     if not any(str(value).strip() for value in row):
         continue
 
+    toplam += 1
+
     row = row[:len(headers)]
     row += [""] * (len(headers) - len(row))
+
+    nitelik = str(row[nitelik_idx]).strip()
+
+    if nitelik == "Pilot gözlem":
+        pilot += 1
+        continue
+
+    if nitelik == "Sistem test kaydı":
+        test += 1
+        continue
+
+    if nitelik != "Gerçek saha gözlemi":
+        belirsiz += 1
+        continue
 
     raw = raw_rows[i]
 
@@ -107,7 +139,12 @@ with output.open(
 
 print("SAHA VERILERI BASARIYLA AKTARILDI")
 print("Sutun sayisi:", len(headers))
-print("Gozlem sayisi:", len(records))
+print("Toplam gozlem:", toplam)
+print("Gercek saha gozlemi:", len(records))
+print("Pilot gozlem:", pilot)
+print("Sistem test kaydi:", test)
+print("Belirsiz kayit:", belirsiz)
 print("Gecersiz koordinat hucresi:", gecersiz_koordinat)
 print("Olusturulan dosya:", output.name)
 print("KOORDINAT HASSASIYETI KORUNDU")
+print("PILOT VE TEST KAYITLARI ANALIZ DISI BIRAKILDI")
