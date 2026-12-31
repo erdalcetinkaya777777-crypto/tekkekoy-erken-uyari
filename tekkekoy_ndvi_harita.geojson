@@ -41,12 +41,12 @@
         "Boylam": 36.4373477437,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.7067,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.4822,
         "SCL": 5.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -65,12 +65,12 @@
         "Boylam": 36.46181104073333,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.5937,
-        "SCL": 4.0,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.486,
+        "SCL": 5.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -89,12 +89,12 @@
         "Boylam": 36.5107376348,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.7032,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.6661,
         "SCL": 4.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -118,7 +118,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -142,7 +142,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2B_MSIL2A_20261205T082229_R121_T36TYL_20261205T122011",
-        "Veri_Yasi_Gun": 25.0
+        "Veri_Yasi_Gun": 26.0
       }
     },
     {
@@ -166,7 +166,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -190,7 +190,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -214,7 +214,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -238,7 +238,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -262,7 +262,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -286,7 +286,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -310,7 +310,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -334,7 +334,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -358,7 +358,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -382,7 +382,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -406,7 +406,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -430,7 +430,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -454,7 +454,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -478,7 +478,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -502,7 +502,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -521,12 +521,12 @@
         "Boylam": 36.39003,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.5984,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.6416,
         "SCL": 4.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -550,7 +550,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -598,7 +598,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -622,7 +622,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -646,7 +646,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -670,7 +670,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -694,7 +694,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -718,7 +718,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -742,7 +742,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -766,7 +766,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -790,7 +790,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -814,7 +814,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -838,7 +838,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -862,7 +862,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -886,7 +886,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2B_MSIL2A_20261218T083259_R021_T37TBF_20261218T110108",
-        "Veri_Yasi_Gun": 12.0
+        "Veri_Yasi_Gun": 13.0
       }
     },
     {
@@ -910,7 +910,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -934,7 +934,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -958,7 +958,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -982,7 +982,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -1006,7 +1006,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -1030,7 +1030,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -1049,12 +1049,12 @@
         "Boylam": 36.54569,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.6268,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.5695,
         "SCL": 4.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -1073,12 +1073,12 @@
         "Boylam": 36.45495,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.6146,
-        "SCL": 4.0,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.3539,
+        "SCL": 5.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -1092,17 +1092,17 @@
       },
       "properties": {
         "Nokta_ID": "M032",
-        "Yerlesim": "Yaylaköy",
+        "Yerlesim": "M032",
         "Enlem": 41.06123,
         "Boylam": 36.39916,
         "Ilce_Siniri_Durumu": "Kayıtlı poligon içinde",
         "Saha_Dogrulama": "Bekliyor",
-        "Tarih": "2026-12-22",
-        "NDVI": 0.632,
+        "Tarih": "2026-12-30",
+        "NDVI": 0.6356,
         "SCL": 4.0,
         "Kalite": "Gecerli",
-        "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Uydu_ID": "S2C_MSIL2A_20261230T082341_R121_T37TBF_20261230T110845",
+        "Veri_Yasi_Gun": 1.0
       }
     },
     {
@@ -1126,7 +1126,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2C_MSIL2A_20261210T082331_R121_T37TBF_20261210T111102",
-        "Veri_Yasi_Gun": 20.0
+        "Veri_Yasi_Gun": 21.0
       }
     },
     {
@@ -1150,7 +1150,7 @@
         "SCL": 4.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     },
     {
@@ -1174,7 +1174,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261125T083211_R021_T37TBF_20261125T120407",
-        "Veri_Yasi_Gun": 35.0
+        "Veri_Yasi_Gun": 36.0
       }
     },
     {
@@ -1198,7 +1198,7 @@
         "SCL": 5.0,
         "Kalite": "Gecerli",
         "Uydu_ID": "S2A_MSIL2A_20261222T082251_R121_T36TYL_20261222T121444",
-        "Veri_Yasi_Gun": 8.0
+        "Veri_Yasi_Gun": 9.0
       }
     }
   ]
