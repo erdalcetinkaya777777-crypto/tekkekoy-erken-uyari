@@ -41,4 +41,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add tekkekoy_birlesik_sicaklik.csv tekkekoy_birikimli_dd_*.csv tekkekoy_derece_gun_*.csv
           git add tekkekoy_biyolojik_risk.csv tekkekoy_gunluk_harita.geojson butunlesik_erken_uyari.geojson
-          if [ -d risk_arsiv ]; then
+          git add risk_arsiv
