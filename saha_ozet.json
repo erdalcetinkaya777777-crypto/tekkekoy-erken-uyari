@@ -1,15 +1,15 @@
 {
   "ilce": "Tekkekoy",
-  "guncelleme_zamani": "2027-01-01T18:56:53+03:00",
+  "guncelleme_zamani": "2027-01-01T19:40:15+03:00",
   "kapsam": "Tum gecerli saha gozlemleri",
   "feromon": {
     "gozlem_sayisi": 2,
     "toplam_tuzak": 3,
     "verili_tuzak": 1,
-    "toplam_ergin": 90,
+    "toplam_ergin": 0,
     "toplam_nimf": 9,
     "tuzak_gunu": 8,
-    "gunluk_ortalama": 12.38
+    "gunluk_ortalama": 1.12
   },
   "parazitlenme": {
     "gozlem_sayisi": 0,
