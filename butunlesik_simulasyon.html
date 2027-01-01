@@ -8,9 +8,9 @@
 body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5}header{background:#173b2a;color:white;padding:12px;text-align:center}h2{font-size:18px;margin:5px}.panel{padding:10px;background:white}select{width:100%;padding:10px;font-size:15px;margin-bottom:6px}#map{height:68vh;min-height:350px;border:2px solid #c62828}.uyari{background:#fff3cd;padding:10px;font-size:13px}.lejant{background:white;padding:8px;border-radius:5px;font-size:11px;line-height:19px}.nokta{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.popup{font-size:13px;line-height:1.6}#durum{padding:8px;font-size:13px}.mahalle-ikon{background:transparent;border:none;overflow:visible!important;pointer-events:none!important}.mahalle-yazi{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:white;font-size:12px;font-weight:bold;background:rgba(0,0,0,.7);padding:2px 4px;border-radius:3px;pointer-events:none}
 .kal-panel{margin:16px auto;padding:18px;max-width:1050px;background:white;border:1px solid #dde5df;border-radius:12px;color:#203529;box-sizing:border-box}.kal-panel h2{margin:0 0 8px}.kal-aciklama{font-size:14px;line-height:1.5;color:#52645a}.kal-ozet{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0}.kal-sayi{font-size:34px;font-weight:bold;color:#173b2a}.kal-ilerleme{height:10px;background:#e7ece9;border-radius:6px;overflow:hidden}.kal-ilerleme>div{height:100%;background:#16803c;width:0}.kal-tablo{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}.kal-tablo th,.kal-tablo td{text-align:left;border-bottom:1px solid #e3e9e5;padding:12px 8px;vertical-align:top}.kal-tablo th{background:#f1f6f2}.kal-basari{font-weight:bold;color:#16803c}.kal-hata{font-weight:bold;color:#c62828}.kal-alt{font-size:13px;background:#fff3cd;padding:12px;border-radius:6px;margin-bottom:0}.tablo-kaydir{overflow-x:auto}.kal-tablo td:last-child{white-space:nowrap}@media(max-width:600px){.kal-panel{margin:8px;padding:12px}.kal-tablo{font-size:12px}.kal-tablo th,.kal-tablo td{padding:8px 5px}}
 </style></head><body>
-<header><h2>Tekkeköy Bütünleşik Erken Uyarı</h2>Bağımsız Simülasyon ve Pilot Gözlem Haritası — Sürüm 4.0</header>
+<header><h2>Tekkeköy Bütünleşik Erken Uyarı</h2>Bağımsız Simülasyon ve Pilot Gözlem Haritası — Sürüm 4.1</header>
 <div class="uyari">Senaryolar varsayımsaldır. Ağırlıklar bilimsel olarak kalibre edilmemiştir. Pilot gözlemler gerçek risk hesabına dahil değildir.</div>
-<div class="panel"><label for="gorunum">Harita görünümü:</label><select id="gorunum"><option value="sim">Simülasyon senaryoları</option><option value="pilot">Bağımsız pilot gözlemler</option></select><label for="senaryo">Simülasyon senaryosu:</label><select id="senaryo"></select></div>
+<div class="panel"><label for="gorunum">Harita görünümü:</label><select id="gorunum"><option value="sim">Simülasyon senaryoları</option><option value="pilot">Bağımsız pilot gözlemler</option><option value="pilot-feromon" selected>Pilot feromon gözlemleri</option></select><label for="senaryo">Simülasyon senaryosu:</label><select id="senaryo"></select></div>
 <div id="durum">Veriler yükleniyor...</div><div id="map"></div>
 
 <section class="kal-panel" aria-labelledby="kal-baslik">
@@ -42,6 +42,7 @@ const lejant=L.control({position:"bottomright"});lejant.onAdd=function(){this.di
 let noktalar=[],senaryolar=[],agirliklar={},pilot=null,pilotHata="Pilot veri henüz yüklenmedi",kayitlar=new Map();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=s=>String(s??"").toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const mahalleKey=s=>key(s).replace(/(?:mahallesi|mahall|mahalle)$/,"");
 function deger(r,adlar){for(const ad of adlar)for(const [k,v] of Object.entries(r))if(key(k)===ad&&String(v??"").trim())return v;return ""}
 const sayi=v=>String(v??"").trim()?Number(String(v).trim().replace(",",".")):NaN;
 async function al(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error(url+" erişilebilir değil ("+r.status+")");return r}
@@ -49,34 +50,37 @@ async function pilotYukle(){try{
  const v=await (await al("pilot_gozlem.json")).json();
  if(v.veri_turu!=="PILOT"||v.gercek_riske_dahil!==false||v.bilimsel_kalibrasyon!==false||!Array.isArray(v.mahalleler))throw Error("Pilot JSON doğrulanamadı");
  const m=new Map();let toplam=0;
- for(const x of v.mahalleler){const k=key(x.mahalle), a=[x.gozlem_sayisi,x.feromon_gozlem_sayisi,x.parazitlenme_gozlem_sayisi,x.diger_gozlem_sayisi];
+ for(const x of v.mahalleler){const k=mahalleKey(x.mahalle), a=[x.gozlem_sayisi,x.feromon_gozlem_sayisi,x.parazitlenme_gozlem_sayisi,x.diger_gozlem_sayisi];
  if(!k||m.has(k)||x.veri_turu!=="PILOT"||x.risk_puani!==null||x.risk_sinifi!=="Değerlendirilmedi"||!a.every(n=>Number.isInteger(n)&&n>=0)||a[0]!==a[1]+a[2]+a[3])throw Error("Geçersiz pilot kayıt");
  m.set(k,x);toplam+=a[0]}
  if(m.size!==v.mahalle_sayisi||!Number.isInteger(v.eksik_mahalle_kaydi)||v.eksik_mahalle_kaydi<0||toplam+v.eksik_mahalle_kaydi!==v.toplam_pilot_gozlem)throw Error("Pilot toplamları uyuşmuyor");
  pilot=v;kayitlar=m;pilotHata="";
  }catch(e){pilot=null;kayitlar.clear();pilotHata=e.message}}
 function goster(){
- const p=gorunum.value==="pilot",s=senaryolar[Number(secim.value)];secim.disabled=p;if(!p&&!s)return;
+ const f=gorunum.value==="pilot-feromon",p=f||gorunum.value==="pilot",s=senaryolar[Number(secim.value)];secim.disabled=p;if(!p&&!s)return;
  katman.clearLayers();isim.clearLayers();
- const renkler=p?[["#1976D2","Pilot gözlem var"],["#808080",pilot?"Kayıt yok / eşleşmedi":"Veri erişilemiyor"]]:[["#16803C","Çok düşük"],["#8BC34A","Düşük"],["#FDD835","Orta"],["#FB8C00","Yüksek"],["#D32F2F","Çok yüksek"],["#808080","Değerlendirilmedi"]];
- lejant.div.innerHTML="<b>"+(p?"Pilot gözlem durumu":"Simülasyon riski")+"</b><br>"+renkler.map(([r,a])=>'<span class="nokta" style="background:'+r+'"></span>'+a+'<br>').join("");
+ const renkler=p?(f?[["#7B1FA2","Pilot feromon gözlemi var"],["#808080",pilot?"Feromon kaydı yok / eşleşmedi":"Veri erişilemiyor"]]:[["#1976D2","Pilot gözlem var"],["#808080",pilot?"Kayıt yok / eşleşmedi":"Veri erişilemiyor"]]):[["#16803C","Çok düşük"],["#8BC34A","Düşük"],["#FDD835","Orta"],["#FB8C00","Yüksek"],["#D32F2F","Çok yüksek"],["#808080","Değerlendirilmedi"]];
+ lejant.div.innerHTML="<b>"+(f?"Pilot feromon durumu":p?"Pilot gözlem durumu":"Simülasyon riski")+"</b><br>"+renkler.map(([r,a])=>'<span class="nokta" style="background:'+r+'"></span>'+a+'<br>').join("");
  const eslesen=new Set();
  for(const n of noktalar){
- const k=key(n.ad),x=n.eksik?null:kayitlar.get(k),varMi=!!(pilot&&x&&x.gozlem_sayisi>0);
+ const k=mahalleKey(n.ad),x=n.eksik?null:kayitlar.get(k),varMi=!!(pilot&&x&&(f?x.feromon_gozlem_sayisi:x.gozlem_sayisi)>0);
  if(p&&varMi)eslesen.add(k);
- const renk=p?(varMi?"#1976D2":"#808080"):(/^#[0-9a-f]{6}$/i.test(s.Renk)?s.Renk:"#808080");
+ const renk=p?(varMi?(f?"#7B1FA2":"#1976D2"):"#808080"):(/^#[0-9a-f]{6}$/i.test(s.Renk)?s.Renk:"#808080");
  let icerik;
  if(p){
-  icerik="<b>PİLOT GÖZLEM</b><hr>Durum: "+(!pilot?"Veri erişilemiyor":n.eksik?"Mahalle adı eksik":varMi?"Pilot gözlem mevcut":"Eşleşen kayıt yok")+"<br>";
+  icerik="<b>"+(f?"PİLOT FEROMON GÖZLEMİ":"PİLOT GÖZLEM")+"</b><hr>Durum: "+(!pilot?"Veri erişilemiyor":n.eksik?"Mahalle adı eksik":varMi?(f?"Pilot feromon gözlemi mevcut":"Pilot gözlem mevcut"):(f?"Eşleşen feromon kaydı yok":"Eşleşen kayıt yok"))+"<br>";
   if(varMi)icerik+="Toplam gözlem: "+x.gozlem_sayisi+"<br>Feromon gözlemi: "+x.feromon_gozlem_sayisi+"<br>Parazitlenme gözlemi: "+x.parazitlenme_gozlem_sayisi+"<br>Diğer: "+x.diger_gozlem_sayisi+"<br>";
-  icerik+="<hr>Risk puanı: Hesaplanmadı<br>Risk sınıfı: Değerlendirilmedi<br>Gerçek riske dahil: Hayır<br>Konum mahalle referansıdır; kesin gözlem koordinatı değildir.";
+  icerik+="<hr>Risk puanı: Hesaplanmadı<br>Risk sınıfı: Değerlendirilmedi<br>Gerçek riske dahil: Hayır<br>Konum mahalle referansıdır; kesin tuzak veya gözlem koordinatı değildir.";
  }else{
   icerik="<b>VARSAYIMSAL SİMÜLASYON</b><hr>Senaryo: "+esc(s.Senaryo_Adi)+"<br>Deneme puanı: "+esc(s.Simulasyon_Puani)+"/100<br>Risk: "+esc(s.Simulasyon_Riski)+"<hr>Biyolojik puan: "+esc(s.Biyolojik_Puan)+"<br>Haftalık ergin: "+esc(s.Haftalik_Ergin)+"<br>Günlük yakalanma: "+esc(s.Gunluk_Yakalanma)+"<br>NDVI: "+esc(s.NDVI)+"<br>Parazitlenme: %"+esc(s.Parazitlenme_Yuzde)+"<hr>Sıcaklık, nem, yağış, rüzgâr, derece-gün: Senaryoda tanımlanmadı<hr>Deneme ağırlıkları:<br>Biyolojik: %"+agirliklar.biyolojik*100+"<br>Feromon: %"+agirliklar.feromon*100+"<br>NDVI: %"+agirliklar.ndvi*100+"<br>Parazitlenme: %"+agirliklar.parazitlenme*100;
  }
- L.circleMarker([n.lat,n.lon],{radius:8,color:"#222",weight:1,fillColor:renk,fillOpacity:.95}).bindPopup('<div class="popup"><b>'+esc(n.ad)+'</b><br>'+icerik+'<hr>Enlem: '+n.lat.toFixed(6)+'<br>Boylam: '+n.lon.toFixed(6)+'<br>Bilimsel kalibrasyon: Bekleniyor</div>',{maxWidth:290,maxHeight:350}).addTo(katman);
+ L.circleMarker([n.lat,n.lon],{radius:f&&varMi?13:8,color:f&&varMi?"#fff":"#222",weight:f&&varMi?3:1,fillColor:renk,fillOpacity:.95}).bindPopup('<div class="popup"><b>'+esc(n.ad)+'</b><br>'+icerik+'<hr>Enlem: '+n.lat.toFixed(6)+'<br>Boylam: '+n.lon.toFixed(6)+'<br>Bilimsel kalibrasyon: Bekleniyor</div>',{maxWidth:290,maxHeight:350}).addTo(katman);
  L.marker([n.lat,n.lon],{icon:L.divIcon({className:"mahalle-ikon",html:'<span class="mahalle-yazi">'+esc(n.ad)+'</span>',iconSize:[1,1],iconAnchor:[0,12]}),pane:"mahallePane",interactive:false,keyboard:false}).addTo(isim);
  }
- durum.textContent="Nokta: "+noktalar.length+"/50 | Etiket: "+isim.getLayers().length+" | Eksik mahalle adı: "+noktalar.filter(n=>n.eksik).length+" | "+(p?(pilot?"Pilot gözlem: "+pilot.toplam_pilot_gozlem+" | Eşleşen mahalle: "+eslesen.size+" | Eşleşmeyen kayıtlı mahalle: "+[...kayitlar].filter(([k,v])=>v.gozlem_sayisi>0&&!eslesen.has(k)).length+" | Risk hesaplanmadı":pilotHata+" | Risk hesaplanmadı"):"Senaryo: "+s.Senaryo_Adi+" | Deneme puanı: "+s.Simulasyon_Puani);
+ const kayitli=[...kayitlar].filter(([k,v])=>(f?v.feromon_gozlem_sayisi:v.gozlem_sayisi)>0);
+ const eslesmeyen=kayitli.filter(([k])=>!eslesen.has(k)).map(([k,v])=>v.mahalle);
+ const toplam=f?kayitli.reduce((t,[k,v])=>t+v.feromon_gozlem_sayisi,0):pilot?.toplam_pilot_gozlem;
+ durum.textContent="Nokta: "+noktalar.length+"/50 | Etiket: "+isim.getLayers().length+" | Eksik mahalle adı: "+noktalar.filter(n=>n.eksik).length+" | "+(p?(pilot?(f?"Pilot feromon gözlemi (mahalleli): ":"Pilot gözlem: ")+toplam+" | Eşleşen mahalle: "+eslesen.size+" | Eşleşmeyen kayıtlı mahalle: "+eslesmeyen.length+(eslesmeyen.length?" ("+eslesmeyen.join(", ")+")":"")+" | Risk hesaplanmadı":pilotHata+" | Risk hesaplanmadı"):"Senaryo: "+s.Senaryo_Adi+" | Deneme puanı: "+s.Simulasyon_Puani);
 }
 async function baslat(){try{
  const [c,j]=await Promise.all([al("tekkekoy_50_koordinat.csv"),al("butunlesik_simulasyon.json")]);
