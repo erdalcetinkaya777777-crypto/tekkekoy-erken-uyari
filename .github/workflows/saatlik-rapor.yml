@@ -1,40 +1,55 @@
 name: Tekkekoy Erken Uyari
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *'
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency:
   group: tekkekoy-erken-uyari
   cancel-in-progress: false
+
 jobs:
   rapor:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       TZ: Europe/Istanbul
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - run: pip install pandas requests matplotlib
+
       - name: Meteoroloji
         run: |
           python open_meteo_50_nokta_7gun.py
           python birikimli_dd_guncelle.py
+
       - name: Biyolojik risk hesaplama
         run: python saatlik_bildirim.py
+
       - name: Biyolojik Risk Arsivi
         continue-on-error: true
         run: python biyolojik_risk_arsiv.py
+
       - name: Biyolojik Harita Guncelleme
         run: python otomatik_harita.py
+
       - name: Butunlesik Erken Uyari
         run: python -u butunlesik_erken_uyari.py
+
       - name: Verileri GitHub'a Kaydet
         run: |
           git config user.name 'github-actions[bot]'
@@ -42,3 +57,36 @@ jobs:
           git add tekkekoy_birlesik_sicaklik.csv tekkekoy_birikimli_dd_*.csv tekkekoy_derece_gun_*.csv
           git add tekkekoy_biyolojik_risk.csv tekkekoy_gunluk_harita.geojson butunlesik_erken_uyari.geojson
           git add risk_arsiv
+          if ! git diff --cached --quiet; then
+            git commit -m "Saatlik erken uyari verilerini guncelle"
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - name: Portal dosyalarini hazirla
+        run: |
+          mkdir -p "$RUNNER_TEMP/portal"
+          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.geojson' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' \) -exec cp {} "$RUNNER_TEMP/portal/" \;
+          for f in saha_ozet.json risk_tahmin_72saat.json; do
+            if [ -f "$f" ]; then
+              cp "$f" "$RUNNER_TEMP/portal/"
+            fi
+          done
+          test -f "$RUNNER_TEMP/portal/index.html"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/portal
+
+  yayinla:
+    needs: rapor
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: GitHub Pages Yayinla
+        id: deployment
+        uses: actions/deploy-pages@v4
